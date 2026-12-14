@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:13 -->
+<!-- 更新：2026/12/14 21:36 -->
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -98,6 +98,15 @@
   footer a{color:var(--blue-dark)}
   .footer-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:10px}
   @media (max-width:480px){ .card{padding:20px 16px} .ribbon{right:16px} }
+
+/* 結果シェアボタン */
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;max-width:100%;box-sizing:border-box}
+.share-actions .btn{flex:1 1 42%;min-height:48px;padding:10px 12px;font-size:.95rem;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.share-actions .btn.pink{background:#fff1f5;border-color:#eda9c0;color:#8f3d5c}
+.share-fallback{margin-top:12px;max-width:100%;box-sizing:border-box}
+.share-fallback p{font-size:.9rem;margin:0 0 6px}
+.share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+@media (max-width:360px){.share-actions .btn{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -170,8 +179,8 @@
     <p class="note">読む楽しみを、作る楽しみにもつなげたいときに。無理のない範囲でどうぞ。</p>
     <div class="reco" id="reco"></div>
 
+    <div class="share-actions"><a class="btn " id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn blue" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn ghost" id="share-other">その他のアプリでシェア</button><button type="button" class="btn blue" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>
     <div class="actions">
-      <button class="btn blue" id="copy-btn" type="button">結果をコピーしてシェア</button>
       <button class="btn ghost" id="retry-btn" type="button">もう一度診断する</button>
     </div>
     <p class="copied" id="copied-msg"></p>
@@ -189,7 +198,19 @@
 
 <script>
 "use strict";
-/* 更新：2026/12/14 21:13
+/* 結果シェア（X／Bluesky／その他アプリ／コピー）。シェア文は各ページの既存生成をそのまま使う */
+function showShareFallback(text){var box=document.getElementById("share-fallback");if(!box)return;var ta=box.querySelector("textarea");box.hidden=false;if(ta){ta.value=text;ta.focus();ta.select();}}
+function copyText(text,onCopied){
+function done(){if(onCopied)onCopied();else if(typeof toast==="function")toast("結果をコピーしました");}
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}document.body.removeChild(ta);if(ok)done();else showShareFallback(text);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}
+function wireShare(getText,onCopied){
+var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(c)c.addEventListener("click",function(){copyText(getText(),onCopied);});}
+/* 更新：2026/12/14 21:36
    判定：各選択肢に主タイプ3点・副タイプ1点。
    同点のときは主タイプとして選んだ回数、次に直近の質問で主タイプに選んだ方を優先。
    分布（DIST）は6問4択＝4096パターンを全列挙して算出した実数値。 */
@@ -447,21 +468,12 @@ $("retry-btn").addEventListener("click", function(){
   showQuestion();
   window.scrollTo({ top:0, behavior:"smooth" });
 });
-$("copy-btn").addEventListener("click", function(){
-  if(!lastResult) return;
-  var text="わたしの読書タイプは「"+lastResult.type.name+"」でした（この診断の回答パターン全体で約"+lastResult.pct.toFixed(1)+"%、100人いたら約"+lastResult.per100+"人くらい）。2番目に近かったのは"+lastResult.second.name+"。\nインプット・読書タイプ診断｜しおり｜本棚の奥の事件簿\nhttps://shiori-ho.github.io/input-diagnosis/";
-  function done(){ $("copied-msg").textContent="コピーしました。そのまま貼ってシェアできます。"; }
-  function fallback(){
-    var ta=document.createElement("textarea");
-    ta.value=text; ta.style.position="fixed"; ta.style.opacity="0";
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); done(); }
-    catch(e){ $("copied-msg").textContent="コピーできませんでした。お手数ですが手動でお願いします。"; }
-    document.body.removeChild(ta);
-  }
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(done, fallback);
-  } else { fallback(); }
+function shareText(){
+  if(!lastResult) return "";
+  return "わたしの読書タイプは「"+lastResult.type.name+"」でした（この診断の回答パターン全体で約"+lastResult.pct.toFixed(1)+"%、100人いたら約"+lastResult.per100+"人くらい）。2番目に近かったのは"+lastResult.second.name+"。\nインプット・読書タイプ診断｜しおり｜本棚の奥の事件簿\nhttps://shiori-ho.github.io/input-diagnosis/ #本棚の奥の事件簿 #読書タイプ診断";
+}
+wireShare(shareText, function(){
+  $("copied-msg").textContent="コピーしました。そのまま貼ってシェアできます。";
 });
 </script>
 </body>
