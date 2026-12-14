@@ -1,0 +1,615 @@
+<!-- 更新：2026/12/14 21:07 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<link rel="icon" href="data:," />
+<title>媒体別 告知文変換メーカー｜しおり</title>
+<meta name="description" content="作品名やURLを入れると、X・Bluesky・note・BOOTH向けの告知文をまとめて作れる無料ツールです。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box;}
+:root{
+--cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+--sky:#5aa9c9; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+--pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+--line:#e8dcc8; --warn:#b4552d; --warn-bg:#fdf0e4;
+--radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+--radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth;}
+body{
+margin:0; color:var(--ink);
+font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+background:
+radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+var(--cream);
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button{ font:inherit; cursor:pointer; min-height:42px;}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible{
+outline:3px solid var(--sky); outline-offset:2px;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:20px 18px 64px;}
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px;}
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.brand{
+font-family:"Yomogi",cursive; font-size:1.02rem; color:#4a7d94;
+background:var(--sky-soft); padding:2px 14px 4px;
+border:2px solid #a8d4e8; border-radius:var(--radius-wobble);
+}
+h1{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+font-size:clamp(1.9rem,5.2vw,3rem); line-height:1.3; margin:16px 0 8px; letter-spacing:.01em;
+}
+.hl-sky{ background:linear-gradient(transparent 62%, var(--sky-soft) 62%); padding:0.08em;}
+.lead{ max-width:42em; margin:0; color:var(--ink-soft);}
+.doodles{ position:absolute; right:2px; top:14px; width:168px; pointer-events:none;}
+@media (max-width:760px){.doodles{ width:104px; top:6px; opacity:.92;}.lead{ padding-right:56px;}}
+
+/* ---------- layout ---------- */
+.layout{ display:grid; grid-template-columns:400px 1fr; gap:26px; align-items:start; margin-top:26px;}
+@media (max-width:920px){.layout{ grid-template-columns:1fr;}}
+.panel{
+background:var(--paper); border:2px solid var(--line);
+border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+padding:22px 22px 24px;
+}
+.form-panel{ position:sticky; top:16px;}
+@media (max-width:920px){.form-panel{ position:static;}}
+.panel h2{
+font-family:"Zen Maru Gothic",sans-serif; font-size:1.25rem; margin:0 0 4px;
+display:flex; align-items:center; gap:9px;
+}
+.num{
+display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+background:var(--sky); color:#fff; font-size:.95rem;
+border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+}
+.sub{ margin:0 0 16px; color:var(--ink-soft); font-size:.92rem;}
+
+label.field{ display:block; margin-bottom:16px;}
+.lab{
+display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1rem; margin-bottom:5px;
+}
+.req{ font-size:.72rem; font-weight:700; color:#fff; background:var(--pink); border-radius:999px; padding:1px 9px; line-height:1.7;}
+.opt{ font-size:.72rem; font-weight:700; color:#4a7d94; background:var(--sky-soft); border-radius:999px; padding:1px 9px; line-height:1.7;}
+.hint{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400; font-family:"Noto Sans JP",sans-serif;}
+input[type="text"], input[type="url"], textarea, select{
+width:100%; font:inherit; color:var(--ink); background:#fff;
+border:2px solid #d9e6ec; border-radius:14px 16px 13px 17px/16px 13px 17px 14px;
+padding:10px 13px; min-height:46px; resize:vertical;
+}
+input:focus, textarea:focus, select:focus{ border-color:var(--sky); outline:none; box-shadow:0 0 0 3px var(--sky-soft);}
+::placeholder{ color:#a9b6c0;}
+.field.missing input{ border-color:var(--pink); background:var(--pink-pale);}
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:480px){.row2{ grid-template-columns:1fr;}}
+
+.sample-row{ display:flex; gap:9px; flex-wrap:wrap; margin:2px 0 16px;}
+.btn{
+border:2px solid var(--ink); border-radius:var(--radius-wobble);
+padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+background:#fff; color:var(--ink); transition:transform.12s ease, background.12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg);}
+.btn:active{ transform:translateY(1px);}
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:#2f637c;}
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c;}
+.btn.primary{
+width:100%; font-size:1.12rem; padding:13px 18px; color:#fff;
+background:linear-gradient(135deg,#6db6d6,#e58bab); border-color:#4a7d94;
+box-shadow:0 4px 0 #4a7d94;
+}
+.btn.primary:active{ box-shadow:0 1px 0 #4a7d94;}
+.btn.small{ min-height:38px; padding:4px 14px; font-size:.9rem;}
+.promise{
+margin:14px 0 0; font-size:.86rem; color:var(--ink-soft);
+background:var(--sky-pale); border:1.5px dashed #a8d4e8; border-radius:14px; padding:10px 13px;
+}
+.form-msg{ display:none; margin:12px 0 0; color:var(--warn); background:var(--warn-bg); border-radius:12px; padding:9px 13px; font-size:.9rem;}
+.form-msg.show{ display:block;}
+
+/* ---------- results ---------- */
+.toolbar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;}
+.toolbar h2{ font-family:"Zen Maru Gothic",sans-serif; font-size:1.35rem; margin:0; display:flex; align-items:center; gap:9px;}
+.count-note{ color:var(--ink-soft); font-size:.9rem;}
+.cards{ display:grid; gap:16px;}
+.card{
+background:var(--paper); border:2px solid var(--line);
+border-radius:20px 24px 18px 26px/24px 18px 26px 20px;
+padding:18px 18px 16px; box-shadow:0 2px 0 #efe2c8;
+}
+.card-head{ display:flex; align-items:center; gap:11px; flex-wrap:wrap; margin-bottom:4px;}
+.type-badge{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.02rem;
+padding:3px 16px 5px; border:2px solid; white-space:nowrap;
+border-radius:var(--radius-wobble2); background:var(--sky-soft);
+color:#2f637c; border-color:#7dbcd8;
+}
+.card:nth-child(even).type-badge{ background:var(--pink-soft); color:#8f3d5c; border-color:#eda9c0;}
+.why-short{ color:var(--ink-soft); font-size:.88rem;}
+.card textarea{
+margin-top:10px; line-height:1.8; background:#fff;
+border-color:#e3d9c4; font-size:.98rem;
+}
+.card-actions{ display:flex; align-items:center; gap:10px; margin-top:12px; flex-wrap:wrap;}
+.chars{
+margin-left:auto; font-size:.86rem; font-weight:700; color:#4a7d94;
+background:var(--sky-pale); border:1.5px solid #c6e4f1; border-radius:999px; padding:2px 13px;
+}
+.chars.over{ color:var(--warn); background:var(--warn-bg); border-color:#eec3a8;}
+.over-note{ display:none; font-size:.86rem; color:var(--warn); font-weight:700;}
+.over-note.show{ display:inline;}
+.btn.copy{ background:var(--sky-pale); border-color:#a8d4e8; color:#2f637c;}
+.edit-note{ margin:14px 2px 0; font-size:.86rem; color:var(--ink-soft);}
+
+.caution-panel{ margin-top:22px;}
+.caution-panel.num{ background:var(--pink);}
+.caution-panel ul{ margin:8px 0 0; padding-left:1.3em;}
+.caution-panel li{ margin-bottom:6px;}
+
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.92rem;}
+footer.hand{ font-family:"Yomogi",cursive; font-size:1.05rem; color:#4a7d94; margin:0 0 6px;}
+footer a{ color:#2f637c; font-weight:700;}
+.toast{
+position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+transform:translate(-50%,16px); opacity:0; pointer-events:none;
+background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+padding:10px 22px; border-radius:999px; transition:opacity.2s ease, transform.2s ease; z-index:20;
+max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0);}
+@media (prefers-reduced-motion: reduce){
+*{ transition:none!important;} html{ scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<!-- 主役モチーフ：メガホン・封筒・掲示板（手描き風SVG、文字なし） -->
+<svg class="doodles" viewBox="0 0 180 130" aria-hidden="true">
+<!-- 掲示板 -->
+<rect x="98" y="14" width="68" height="54" rx="7" fill="#fffdf7" stroke="#5aa9c9" stroke-width="3"/>
+<rect x="108" y="25" width="30" height="22" rx="3" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" transform="rotate(-4 123 36)"/>
+<rect x="140" y="30" width="18" height="26" rx="3" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5" transform="rotate(5 149 43)"/>
+<circle cx="123" cy="27" r="3.2" fill="#e07a9b"/>
+<circle cx="149" cy="32" r="3.2" fill="#5aa9c9"/>
+<path d="M112 78 l-4 18 M152 78 l4 18" stroke="#5aa9c9" stroke-width="3" stroke-linecap="round"/>
+<!-- メガホン -->
+<path d="M22 52 L74 30 q6-2 6 5 L80 78 q0 7-7 5 L24 66 q-5-1-5-7 Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 38 q14 10 0 36" fill="none" stroke="#e07a9b" stroke-width="3" stroke-linecap="round"/>
+<path d="M90 32 q20 16 0 48" fill="none" stroke="#f2b8cc" stroke-width="3" stroke-linecap="round"/>
+<path d="M34 66 l4 20 q1 6 8 5 l4-1 q6-1 5-8 l-3-14" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<!-- 封筒 -->
+<rect x="86" y="92" width="56" height="34" rx="5" fill="#fffdf7" stroke="#e07a9b" stroke-width="3"/>
+<path d="M88 95 L114 114 L140 95" fill="none" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="34" cy="106" r="4" fill="#bfe3f2"/>
+<path d="M14 96 q8-7 16 0" fill="none" stroke="#5aa9c9" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="brandline">
+<span class="brand">しおり｜本棚の奥の事件簿</span>
+</div>
+<h1>告知文を、<span class="hl-sky">媒体ごと</span>に<br>変換する。</h1>
+<p class="lead">作品名やURLを一度入れるだけで、X・Bluesky・note・BOOTH向けの告知文をまとめて作ります。媒体ごとに書き直す手間を減らして、出す前の確認に時間を使えるようにする道具です。</p>
+</header>
+
+<div class="layout">
+<!-- ===== form ===== -->
+<section class="panel form-panel" aria-labelledby="form-title">
+<h2 id="form-title"><span class="num">1</span>告知の材料を入れる</h2>
+<p class="sub">入力すると右側（スマホでは下）の告知文がその場で変わります。</p>
+
+<div class="sample-row">
+<button type="button" class="btn sky small" id="sample-new">サンプル：新作</button>
+<button type="button" class="btn pink small" id="sample-free">サンプル：無料配布</button>
+<button type="button" class="btn small" id="clear-btn">全部消す</button>
+</div>
+
+<form id="announce-form" novalidate>
+<label class="field" id="field-title">
+<span class="lab">作品名 <span class="req">必須</span></span>
+<input type="text" id="in-title" placeholder="例：雨上がりの図書室" autocomplete="off">
+</label>
+
+<label class="field">
+<span class="lab">告知の種類</span>
+<select id="in-kind">
+<option value="new">新作（発売・公開）</option>
+<option value="update">更新（改訂・追加）</option>
+<option value="event">イベント参加</option>
+<option value="free">無料配布</option>
+<option value="reserve">予約・受付開始</option>
+<option value="restock">再販・再公開</option>
+</select>
+</label>
+
+<label class="field">
+<span class="lab">一言紹介</span>
+<span class="hint">作品の中身が分かる一文で。文の終わりの「。」はあってもなくても大丈夫です</span>
+<textarea id="in-intro" rows="3" placeholder="例：雨の日の図書室を舞台にした、2人で読む短い物語です"></textarea>
+</label>
+
+<label class="field">
+<span class="lab">URL</span>
+<span class="hint">作品ページや販売ページのURL。空欄なら告知文にURLの行は入りません</span>
+<input type="url" id="in-url" placeholder="作品ページのURLを貼ってください" autocomplete="off" inputmode="url">
+</label>
+
+<div class="row2">
+<label class="field">
+<span class="lab">発売日／公開日 <span class="opt">任意</span></span>
+<input type="text" id="in-date" placeholder="例：12月20日" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">価格 <span class="opt">任意</span></span>
+<input type="text" id="in-price" placeholder="例：500円／無料" autocomplete="off">
+</label>
+</div>
+
+<label class="field">
+<span class="lab">ハッシュタグ <span class="opt">任意</span></span>
+<span class="hint">スペース区切りで。「#」は付けても付けなくても大丈夫です</span>
+<input type="text" id="in-tags" placeholder="例：創作 読み合わせ" autocomplete="off">
+</label>
+
+<button type="submit" class="btn primary">告知文を作る</button>
+<p class="form-msg" id="form-msg" role="alert"></p>
+<p class="promise">入力した内容はこの画面の中だけで使います。外部へ送信したり、保存したりすることはありません。</p>
+</form>
+</section>
+
+<!-- ===== results ===== -->
+<div>
+<section aria-labelledby="result-title" id="results-section">
+<div class="toolbar">
+<h2 id="result-title"><span class="num">2</span>媒体別の告知文</h2>
+<span class="count-note">4形式・各コピー付き</span>
+</div>
+<div class="cards" id="cards"></div>
+<p class="edit-note">各告知文はその場で書き換えられます。ただし左側の入力を変えると、書き換えた内容は作り直されて消えます。大事な文は先にコピーしておいてください。文字数はURLも含めた単純な数え方で、投稿先の数え方とは少しずれることがあります。</p>
+</section>
+
+<section class="panel caution-panel" aria-labelledby="caution-title">
+<h2 id="caution-title"><span class="num">3</span>出す前の確認</h2>
+<ul>
+<li>価格・日付・URLが実際のページと合っているか、投稿前に一度見比べてください。</li>
+<li>入力にない数字や実績（販売数・順位・感想など）は、このツールでは足しません。書く場合は、実際に確認できたものだけにしてください。</li>
+<li>煽る表現や、本文・商品ページで答えられない約束は入れていません。書き換えるときも、そのままの温度感がおすすめです。</li>
+<li>ハッシュタグは、投稿先のルールやイベントの指定がある場合はそちらに合わせてください。</li>
+</ul>
+</section>
+</div>
+</div>
+
+<footer>
+<p class="hand">告知は、届けたい人に届く形で。</p>
+<p>創作の道具はほかにもあります。</p>
+<p><a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+<p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+純粋ロジック（Node照合テストでもそのまま使える形）
+============================================================ */
+
+var KINDS = {
+"new": { label:"新作", head:"［新作］", noun:"新作のお知らせ", dateLabel:"発売日"},
+"update": { label:"更新", head:"［更新］", noun:"更新のお知らせ", dateLabel:"更新日"},
+"event": { label:"イベント参加", head:"［イベント］", noun:"イベント参加のお知らせ", dateLabel:"開催日"},
+"free": { label:"無料配布", head:"［無料配布］", noun:"無料配布のお知らせ", dateLabel:"配布開始日"},
+"reserve": { label:"予約・受付開始", head:"［受付開始］", noun:"予約・受付開始のお知らせ", dateLabel:"受付開始日"},
+"restock": { label:"再販・再公開", head:"［再販］", noun:"再販・再公開のお知らせ", dateLabel:"再販日"}
+};
+
+function cleanText(s){
+return String(s == null? "": s).trim().replace(/\s+/g, " ");
+}
+/* 一言紹介を一文にする（末尾の句点などを整える） */
+function asSentence(s){
+var t = cleanText(s).replace(/[。．.]+$/, "");
+return t? t + "。": "";
+}
+/* 価格：数字だけなら「円」を付ける。無料・円付きはそのまま */
+function formatPrice(s){
+var t = cleanText(s);
+if (!t) return "";
+if (/^[0-9０-９,，]+$/.test(t)) return t + "円";
+return t;
+}
+/* ハッシュタグ：「#」の有無をそろえてスペース区切りに */
+function formatTags(s){
+return cleanText(s)
+.split(/[\s、,・]+/)
+.map(function(w){ return w.replace(/^#+/, "");})
+.filter(Boolean)
+.map(function(w){ return "#" + w;})
+.join(" ");
+}
+function countChars(text){
+return Array.from(String(text == null? "": text)).length;
+}
+function joinLines(lines){
+return lines.filter(function(l){ return l!== "";}).join("\n");
+}
+/* 段落（文字列または行の配列）を空行でつなぐ。空の段落は落とす */
+function joinParagraphs(paras){
+return paras.map(function(p){
+return Array.isArray(p) ? joinLines(p) : p;
+}).filter(function(p){ return p!== "";}).join("\n\n");
+}
+
+/*
+data: { title, kind, intro, url, date, price, tags}
+戻り値: { x, bluesky, note, booth}（すべて文字列）
+入力にない数字・実績・煽り表現は足さない。
+*/
+function buildAnnouncements(data){
+data = data || {};
+var title = cleanText(data.title);
+var kind = KINDS[data.kind] || KINDS["new"];
+var intro = asSentence(data.intro);
+var url = cleanText(data.url);
+var date = cleanText(data.date);
+var price = formatPrice(data.price);
+var tags = formatTags(data.tags);
+
+var metaParts = [];
+if (date) metaParts.push(kind.dateLabel + "：" + date);
+if (price) metaParts.push("価格：" + price);
+var metaLine = metaParts.join("／");
+
+/* --- X用（140字目安・短く） --- */
+var x = joinLines([
+kind.head + "『" + title + "』",
+intro,
+metaLine,
+url,
+tags
+]);
+
+/* --- Bluesky用（300字目安・少し言葉を足す） --- */
+var bluesky = joinParagraphs([
+"『" + title + "』" + kind.noun + "です。",
+[intro, metaLine],
+url? "詳しくはこちらからどうぞ。\n" + url: "",
+tags
+]);
+
+/* --- note冒頭用（少し丁寧な導入文） --- */
+var noteDetail = "";
+if (date || price){
+var detail = [];
+if (date) detail.push(kind.dateLabel + "は" + date);
+if (price) detail.push("価格は" + price);
+noteDetail = detail.join("、") + "です。";
+}
+var note = joinParagraphs([
+"今回は、" + kind.noun + "です。",
+["『" + title + "』" + (intro? "についてご紹介します。": "のお知らせです。"), intro],
+noteDetail,
+[url
+? "詳しい内容は、下のリンク先でご覧いただけます。気になる方は、のぞいてみてください。"
+: "詳しい内容は、この記事の中でご紹介します。気になる方は、最後まで読んでみてください。",
+url],
+tags
+]);
+
+/* --- BOOTH説明冒頭用（商品説明の書き出し） --- */
+var booth = joinParagraphs([
+"『" + title + "』のページをご覧いただき、ありがとうございます。",
+[intro, metaLine],
+"内容や仕様の詳しい説明は、この下にまとめています。購入前にご確認いただけると安心です。",
+tags
+]);
+
+return { x: x, bluesky: bluesky, note: note, booth: booth};
+}
+
+var FORMATS = [
+{ key:"x", name:"X用", why:"140字目安。短く、リンクと一緒に", limit:140, rows:6},
+{ key:"bluesky", name:"Bluesky用", why:"300字目安。少し言葉を添えて", limit:300, rows:8},
+{ key:"note", name:"note冒頭用", why:"記事の書き出しに。少し丁寧な導入文", limit:0, rows:10},
+{ key:"booth", name:"BOOTH説明冒頭用", why:"商品説明の書き出しに", limit:0, rows:9}
+];
+
+/* Node照合テスト用（ブラウザでは無視される） */
+if (typeof module!== "undefined" && module.exports){
+module.exports = {
+KINDS: KINDS, FORMATS: FORMATS,
+cleanText: cleanText, asSentence: asSentence,
+formatPrice: formatPrice, formatTags: formatTags,
+countChars: countChars, buildAnnouncements: buildAnnouncements
+};
+}
+
+/* ============================================================
+画面まわり（ブラウザでのみ動く）
+============================================================ */
+if (typeof document!== "undefined"){
+(function(){
+var $ = function(id){ return document.getElementById(id);};
+var inputs = {
+title: $("in-title"), kind: $("in-kind"), intro: $("in-intro"),
+url: $("in-url"), date: $("in-date"), price: $("in-price"), tags: $("in-tags")
+};
+
+var SAMPLES = {
+"new": {
+title:"雨上がりの図書室", kind:"new",
+intro:"雨の日の図書室を舞台にした、2人で読む短い物語です",
+url:"", date:"12月20日", price:"500", tags:"創作 読み合わせ"
+},
+"free": {
+title:"無料お試し版サンプル集", kind:"free",
+intro:"創作の道具を少しずつ試せる、無料のサンプル集です",
+url:"https://shiorihondana.booth.pm/items/9306055",
+date:"", price:"無料", tags:"創作支援 無料配布"
+}
+};
+
+/* ---- toast ---- */
+var toastTimer = null;
+function toast(msg){
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2200);
+}
+function copyText(text, doneMsg){
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); toast(doneMsg);}
+catch(e){ toast("コピーできませんでした。長押しで選んでください");}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ toast(doneMsg);}, fallback);
+} else { fallback();}
+}
+
+/* ---- 結果カードを先に作る ---- */
+var cardsBox = $("cards");
+var cardEls = {};
+FORMATS.forEach(function(fmt){
+var card = document.createElement("article");
+card.className = "card";
+card.innerHTML =
+'<div class="card-head">' +
+'<span class="type-badge"></span>' +
+'<span class="why-short"></span>' +
+'</div>' +
+'<textarea aria-label=""></textarea>' +
+'<div class="card-actions">' +
+'<button type="button" class="btn small copy">コピー</button>' +
+'<span class="over-note" role="alert"></span>' +
+'<span class="chars"></span>' +
+'</div>';
+card.querySelector(".type-badge").textContent = fmt.name;
+card.querySelector(".why-short").textContent = fmt.why;
+var ta = card.querySelector("textarea");
+ta.rows = fmt.rows;
+ta.setAttribute("aria-label", fmt.name + "の告知文（書き換えできます）");
+var charsEl = card.querySelector(".chars");
+var overEl = card.querySelector(".over-note");
+
+function refreshCount(){
+var n = countChars(ta.value);
+if (fmt.limit > 0){
+charsEl.textContent = n + " / " + fmt.limit + "字";
+var over = n > fmt.limit;
+charsEl.classList.toggle("over", over);
+overEl.textContent = over? (n - fmt.limit) + "字オーバーしています": "";
+overEl.classList.toggle("show", over);
+} else {
+charsEl.textContent = n + "字";
+charsEl.classList.remove("over");
+overEl.classList.remove("show");
+}
+}
+ta.addEventListener("input", refreshCount);
+card.querySelector(".copy").addEventListener("click", function(){
+if (!ta.value.trim()){ toast("まだ告知文がありません"); return;}
+copyText(ta.value, fmt.name + "の告知文をコピーしました");
+});
+
+cardsBox.appendChild(card);
+cardEls[fmt.key] = { textarea: ta, refreshCount: refreshCount};
+});
+
+function readData(){
+return {
+title: inputs.title.value, kind: inputs.kind.value,
+intro: inputs.intro.value, url: inputs.url.value,
+date: inputs.date.value, price: inputs.price.value, tags: inputs.tags.value
+};
+}
+
+function render(){
+var data = readData();
+var msg = $("form-msg");
+if (!cleanText(data.title)){
+$("field-title").classList.add("missing");
+msg.textContent = "作品名を入れると告知文が作れます。サンプルボタンから始めても大丈夫です。";
+msg.classList.add("show");
+FORMATS.forEach(function(fmt){
+cardEls[fmt.key].textarea.value = "";
+cardEls[fmt.key].refreshCount();
+});
+return false;
+}
+$("field-title").classList.remove("missing");
+msg.classList.remove("show");
+var out = buildAnnouncements(data);
+FORMATS.forEach(function(fmt){
+cardEls[fmt.key].textarea.value = out[fmt.key];
+cardEls[fmt.key].refreshCount();
+});
+return true;
+}
+
+Object.keys(inputs).forEach(function(k){
+inputs[k].addEventListener("input", render);
+inputs[k].addEventListener("change", render);
+});
+
+$("announce-form").addEventListener("submit", function(e){
+e.preventDefault();
+if (render()){
+toast("4形式の告知文を作りました");
+$("results-section").scrollIntoView({ behavior:"smooth", block:"start"});
+} else {
+inputs.title.focus();
+}
+});
+
+function fillSample(key, silent){
+var s = SAMPLES[key];
+inputs.title.value = s.title;
+inputs.kind.value = s.kind;
+inputs.intro.value = s.intro;
+inputs.url.value = s.url;
+inputs.date.value = s.date;
+inputs.price.value = s.price;
+inputs.tags.value = s.tags;
+render();
+if (!silent) toast("サンプルを入れました。言葉を書き換えて使えます");
+}
+$("sample-new").addEventListener("click", function(){ fillSample("new");});
+$("sample-free").addEventListener("click", function(){ fillSample("free");});
+$("clear-btn").addEventListener("click", function(){
+Object.keys(inputs).forEach(function(k){
+if (k === "kind") inputs[k].value = "new";
+else inputs[k].value = "";
+});
+render();
+inputs.title.focus();
+});
+
+/* 初期表示：サンプルで即デモ */
+fillSample("new", true);
+})();
+}
+</script>
+</body>
+</html>
