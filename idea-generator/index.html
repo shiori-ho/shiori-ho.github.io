@@ -1,0 +1,541 @@
+<!-- 更新：2026/12/14 20:32 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<link rel="icon" href="data:," />
+<title>創作お題メーカー｜しおり｜本棚の奥の事件簿</title>
+<meta name="description" content="場所×物×出来事×気持ちの組み合わせで、物語のきっかけになるお題を引ける無料ツールです。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+:root{
+  --cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+  --sky:#5aa9c9; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+  --pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+  --line:#e8dcc8;
+  --radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+  --radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+  background:
+    radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+    var(--cream);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button{ font:inherit; cursor:pointer; min-height:42px; }
+button:focus-visible, a:focus-visible{ outline:3px solid var(--sky); outline-offset:2px; }
+.wrap{ max-width:980px; margin:0 auto; padding:20px 18px 56px; }
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px; }
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.brand{
+  font-family:"Yomogi",cursive; font-size:1.02rem; color:#a04a68;
+  background:var(--pink-soft); padding:2px 14px 4px;
+  border:2px solid #f2b8cc; border-radius:var(--radius-wobble);
+}
+h1{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+  font-size:clamp(1.9rem,5.2vw,3rem); line-height:1.3; margin:16px 0 8px; letter-spacing:.01em;
+}
+h1 .hl-pink{ background:linear-gradient(transparent 62%, var(--pink-soft) 62%); padding:0.08em; }
+h1 .hl-sky{ background:linear-gradient(transparent 62%, var(--sky-soft) 62%); padding:0.08em; }
+.lead{ max-width:42em; margin:0; color:var(--ink-soft); }
+.doodles{ position:absolute; right:2px; top:14px; width:150px; pointer-events:none; }
+@media (max-width:760px){ .doodles{ width:92px; top:6px; opacity:.9; } .lead{ padding-right:64px; } }
+
+/* ---------- panels ---------- */
+.panel{
+  background:var(--paper); border:2px solid var(--line);
+  border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+  box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+  padding:22px 22px 24px; margin-top:26px;
+}
+.panel h2{
+  font-family:"Zen Maru Gothic",sans-serif; font-size:1.25rem; margin:0 0 4px;
+  display:flex; align-items:center; gap:9px; flex-wrap:wrap;
+}
+.panel h2 .num{
+  display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+  background:var(--pink); color:#fff; font-size:.95rem; border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+}
+.panel .sub{ margin:0 0 16px; color:var(--ink-soft); font-size:.92rem; }
+
+/* ---------- genre chips ---------- */
+.chips{ display:flex; gap:8px; flex-wrap:wrap; margin:4px 0 6px; }
+.chip{
+  min-height:42px; padding:5px 18px; border-radius:999px; background:#fff;
+  border:2px solid #f2c9d8; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  font-size:.95rem; color:#a04a68; transition:transform .12s ease, background .12s ease;
+}
+.chip:hover{ transform:translateY(-1px) rotate(-.3deg); }
+.chip[aria-pressed="true"]{ background:var(--pink); border-color:var(--pink); color:#fff; }
+
+/* ---------- element cards ---------- */
+.cards{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; }
+@media (max-width:640px){ .cards{ grid-template-columns:1fr; } }
+.card{
+  background:#fff; border:2px solid var(--line);
+  border-radius:20px 24px 18px 26px/24px 18px 26px 20px;
+  padding:16px 18px 14px; display:flex; flex-direction:column; gap:8px;
+  box-shadow:0 2px 0 #efe2c8;
+}
+.card.locked{ border-color:#eda9c0; background:var(--pink-pale); }
+.card-head{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.cat-badge{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:.98rem;
+  padding:2px 15px 4px; border:2px solid; border-radius:var(--radius-wobble2); background:#fff;
+}
+.cat-badge.place{ color:#8f3d5c; background:var(--pink-soft); border-color:#eda9c0; }
+.cat-badge.item{ color:#2f637c; background:var(--sky-soft); border-color:#7dbcd8; }
+.cat-badge.event{ color:#8f3d5c; background:var(--pink-soft); border-color:#eda9c0; }
+.cat-badge.feeling{ color:#2f637c; background:var(--sky-soft); border-color:#7dbcd8; }
+.genre-tag{ font-size:.78rem; color:var(--ink-soft); }
+.lock-state{ margin-left:auto; font-size:.8rem; font-weight:700; color:#a04a68; }
+.value{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1.22rem;
+  line-height:1.6; margin:2px 0 4px; overflow-wrap:anywhere; min-height:1.6em;
+}
+.card-actions{ display:flex; gap:9px; flex-wrap:wrap; margin-top:auto; }
+.btn{
+  border:2px solid var(--ink); border-radius:var(--radius-wobble);
+  padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  background:#fff; color:var(--ink); transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg); }
+.btn:active{ transform:translateY(1px); }
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:#2f637c; }
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c; }
+.btn.small{ min-height:40px; padding:4px 15px; font-size:.92rem; }
+.btn.lock[aria-pressed="true"]{ background:var(--pink); border-color:var(--pink); color:#fff; }
+.btn.primary{
+  width:100%; font-size:1.15rem; padding:14px 18px; color:#fff; margin-top:20px;
+  background:linear-gradient(135deg,#e58bab,#6db6d6); border-color:#a04a68;
+  box-shadow:0 4px 0 #a04a68;
+}
+.btn.primary:active{ box-shadow:0 1px 0 #a04a68; }
+.note{
+  margin:14px 0 0; font-size:.86rem; color:var(--ink-soft);
+  background:var(--pink-pale); border:1.5px dashed #eda9c0; border-radius:14px; padding:10px 13px;
+}
+
+/* ---------- sentence ---------- */
+.sentence-box{
+  background:var(--pink-pale); border:2px solid #f2c9d8;
+  border-radius:20px 24px 18px 26px/24px 18px 26px 20px;
+  padding:20px 22px; margin-top:6px;
+}
+.sentence{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1.28rem;
+  line-height:1.8; margin:0; overflow-wrap:anywhere;
+}
+.sentence-actions{ display:flex; gap:9px; flex-wrap:wrap; margin-top:16px; }
+
+/* ---------- favorites ---------- */
+.fav-panel h2 .num{ background:var(--sky); }
+.count-note{ color:var(--ink-soft); font-size:.9rem; font-family:"Noto Sans JP",sans-serif; font-weight:400; }
+.fav-list{ list-style:none; margin:6px 0 0; padding:0; display:grid; gap:10px; }
+.fav-item{
+  display:flex; gap:12px; align-items:flex-start; background:#fff;
+  border:2px solid #f2d7e1; border-radius:16px 19px 15px 20px/19px 15px 20px 16px; padding:12px 15px;
+}
+.fav-item .txt{ flex:1; min-width:0; }
+.fav-item .txt p{ margin:0; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; overflow-wrap:anywhere; }
+.fav-item .txt span{ font-size:.8rem; color:var(--ink-soft); }
+.fav-item .acts{ display:flex; gap:7px; flex:none; flex-wrap:wrap; }
+.fav-empty{ color:var(--ink-soft); margin:4px 0 0; font-size:.94rem; }
+.fav-actions{ display:flex; gap:9px; flex-wrap:wrap; margin-top:16px; }
+.fav-actions[hidden]{ display:none; }
+
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.92rem; }
+footer .hand{ font-family:"Yomogi",cursive; font-size:1.05rem; color:#a04a68; }
+footer a{ color:#2f637c; }
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translate(-50%,16px); opacity:0; pointer-events:none;
+  background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  padding:10px 22px; border-radius:999px; transition:opacity .2s ease, transform .2s ease; z-index:20;
+  max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none!important; } html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<svg class="doodles" viewBox="0 0 160 130" aria-hidden="true">
+  <!-- おみくじ箱 -->
+  <path d="M52 34 l5-22 M70 32 l1-24 M88 34 l-4-22" stroke="#e07a9b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M52 12 h5 M69 8 h5 M82 12 h5" stroke="#5aa9c9" stroke-width="5" stroke-linecap="round"/>
+  <path d="M38 36 q32-8 64 0 l-5 62 q-27 7-54 0Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="70" cy="38" rx="31" ry="7" fill="#fff" stroke="#e07a9b" stroke-width="3"/>
+  <path d="M70 58 l3.5 8 8.5 1-6 6 1.5 8.5-7.5-4-7.5 4L64 73l-6-6 8.5-1Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- しおりリボン -->
+  <path d="M122 52 l7 34 7-9 7 9 3-34" fill="#bfe3f2" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="28" cy="96" r="5" fill="#f2b8cc"/>
+  <circle cx="126" cy="108" r="3.5" fill="#bfe3f2"/>
+  <path d="M14 62 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="brandline">
+<span class="brand">しおり｜本棚の奥の事件簿</span>
+</div>
+<h1>くじを引いて、<br><span class="hl-pink">物語のきっかけ</span>を<span class="hl-sky">ひとつ</span>。</h1>
+<p class="lead">「場所 × 物 × 出来事 × 気持ち」の組み合わせで、創作のお題を引くツールです。気に入った要素は固定して、残りだけ引き直せます。短編の種にも、書き出しの練習にもどうぞ。</p>
+</header>
+
+<!-- ===== draw ===== -->
+<section class="panel" aria-labelledby="draw-title">
+<h2 id="draw-title"><span class="num">1</span>ジャンルを選んで引く</h2>
+<p class="sub">ジャンルを変えると、固定していない要素がそのジャンルの言葉で引き直されます。「おまかせ」は全ジャンルから混ざって出ます。</p>
+
+<div class="chips" id="genre-chips" role="group" aria-label="ジャンルを選ぶ"></div>
+
+<div class="cards" id="cards"></div>
+
+<button type="button" class="btn primary" id="draw-all">全部引き直す</button>
+<p class="note">固定した要素は、全部引き直しても・ジャンルを変えても残ります。引いたお題とお気に入りはこの端末のブラウザの中だけに保存され、外部へ送信されることはありません。</p>
+</section>
+
+<!-- ===== sentence ===== -->
+<section class="panel" aria-labelledby="sentence-title">
+<h2 id="sentence-title"><span class="num">2</span>お題の一文</h2>
+<p class="sub">組み合わせを一文に整えました。そのままコピーして、メモや原稿の冒頭に貼れます。</p>
+<div class="sentence-box">
+<p class="sentence" id="sentence" aria-live="polite"></p>
+</div>
+<div class="sentence-actions">
+<button type="button" class="btn sky" id="copy-sentence">お題をコピー</button>
+<button type="button" class="btn pink" id="save-fav">お気に入りに保存</button>
+</div>
+</section>
+
+<!-- ===== favorites ===== -->
+<section class="panel fav-panel" aria-labelledby="fav-title">
+<h2 id="fav-title"><span class="num">3</span>お気に入りのお題 <span class="count-note" id="fav-count"></span></h2>
+<p class="sub">この端末のブラウザに保存されます（最大50件）。別の端末やブラウザには引き継がれないので、大事なお題はコピーして持ち帰ってください。</p>
+<ul class="fav-list" id="fav-list"></ul>
+<p class="fav-empty" id="fav-empty">まだありません。気に入ったお題が出たら「お気に入りに保存」を押してください。</p>
+<div class="fav-actions" id="fav-actions" hidden>
+<button type="button" class="btn sky small" id="fav-copy-all">全部コピー</button>
+<button type="button" class="btn small" id="fav-clear">全部消す</button>
+</div>
+</section>
+
+<footer>
+<p class="hand">引いたくじの先に、小さな物語がありますように。</p>
+<p>創作の道具はほかにもあります。よかったら覗いてみてください。<br>
+<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+<p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- 要素プール ----------
+   place: 場所（名詞句） / item: 物（名詞句）
+   event: 出来事（動詞で終わる節） / feeling: 気持ち（名詞句）
+   文型にそのまま入れて日本語が破綻しない形にそろえてある */
+var GENRES = [
+{ id:"daily", name:"日常", pool:{
+  place:["雨上がりの商店街","放課後の図書室","朝の台所","駅前のベンチ","引っ越し前のアパート","日曜の公園","小さな喫茶店の窓際","夕方の河原","洗濯物が揺れるベランダ","コンビニの駐車場","祖母の家の縁側","終電間際のホーム"],
+  item:["色あせた手紙","欠けたマグカップ","忘れられた傘","古いレシピノート","使いかけの切手","小さな鍵","写真の入った封筒","編みかけのマフラー","止まった腕時計","名前のないメモ","空っぽのお弁当箱","押し花のしおり"],
+  event:["誰かがそっと嘘をつく","約束の時間が過ぎていく","思いがけない再会が訪れる","小さな約束が守られる","言いかけた言葉が飲み込まれる","なくしたはずのものが見つかる","隣の人の秘密に気づいてしまう","予定が静かに狂っていく","誰かの優しさに救われる","ささいな誤解が広がっていく","帰り道がいつもより長く感じられる","新しい習慣が始まる"],
+  feeling:["あたたかな後悔","言い出せない感謝","ほんの少しの勇気","懐かしい寂しさ","くすぐったい照れ","静かな決意","置いていかれたような不安","ふわりとした安心感","言葉にならない愛おしさ","明日への小さな期待","取り戻せない時間への憧れ","そっと芽生えた自信"]
+}},
+{ id:"fantasy", name:"ファンタジー", pool:{
+  place:["月明かりの森の奥","空に浮かぶ小さな島","魔法学校の図書塔","竜の眠る洞窟","星屑の降る丘","人魚の歌が聞こえる入り江","忘れられた王国の城門","雲の上の市場","妖精の住む花畑","時計塔のてっぺん","雪に閉ざされた村","地下に広がる水晶の湖"],
+  item:["光る羽根ペン","話す鏡","願いをひとつ叶える鈴","地図にない場所を示すコンパス","竜のうろこ","封印された魔法の本","星の欠片","透明な鍵","歌う貝殻","未来を映す水晶玉","魔法の種","持ち主を選ぶ剣"],
+  event:["禁じられた扉が開いてしまう","魔法が思わぬ形で暴走する","姿を消したはずの友が現れる","古い予言が動き始める","敵同士が手を組むことになる","大切な記憶がひとつ消えてしまう","小さな勇者が旅に出る","眠っていた力が目を覚ます","約束の代償が求められる","世界の端への道が見つかる","嘘の魔法が本当になってしまう","星がひとつ落ちてくる"],
+  feeling:["冒険へのときめき","失くしたものへの郷愁","運命に抗う決意","魔法への畏れ","仲間への信頼","帰る場所への憧れ","未知への好奇心","守りたいという願い","取り返しのつかない過ちへの悔い","新しい世界への希望","孤独な王の寂しさ","小さな奇跡への感謝"]
+}},
+{ id:"mystery", name:"ミステリ", pool:{
+  place:["雨の夜の洋館","終電後の駅舎","閉館間際の美術館","霧に包まれた港町","誰もいない会議室","古い旅館の一室","深夜の書庫","人気のない路地裏","雪で閉ざされた山荘","廃校の音楽室","停電したオフィス","祭りのあとの神社"],
+  item:["宛名のない封筒","壊れた懐中時計","片方だけの手袋","暗号の書かれたメモ","濡れた足跡の写真","鍵のかかった引き出し","嘘の証言を録ったテープ","持ち主不明の傘","破れた招待状","指紋のついたグラス","隠された日記","音のしないオルゴール"],
+  event:["全員の証言が少しずつ食い違う","消えたはずの人物の影が見える","アリバイが静かに崩れていく","誰かが大切な証拠を隠す","予想外の人物が名乗り出る","過去の事件とつながりが見えてくる","嘘をつく理由が明らかになる","密室の鍵が内側から見つかる","犯人のはずの人が事件を防ごうとする","真実が思わぬ形で明かされる","小さな違和感が大きな謎につながる","関係者全員に秘密があることが分かる"],
+  feeling:["真実への執着","拭えない疑念","誰かを信じたい気持ち","暴かれることへの恐れ","過去への後悔","正義と情のあいだの迷い","静かな怒り","解けない謎への焦り","守るための嘘への罪悪感","真相に近づく高揚感","失われた信頼への寂しさ","もう一度やり直したいという願い"]
+}},
+{ id:"romance", name:"恋愛", pool:{
+  place:["桜並木の帰り道","夏祭りの屋台の前","雨宿りしたバス停","夕焼けの見える屋上","本屋の詩集のコーナー","初雪の公園","海辺の小さなカフェ","放課後の音楽室","イルミネーションの通り","朝のパン屋の前","星空の見える丘","閉店間際の花屋"],
+  item:["渡せなかった手紙","おそろいのキーホルダー","借りたままの本","一輪の白い花","思い出の写真","温かい缶コーヒー","忘れられたイヤホン","小さな誕生日ケーキ","書きかけのメッセージカード","雨に濡れた傘","待ち合わせのメモ","ふたりで選んだ指輪"],
+  event:["言いかけた言葉が風に消える","偶然の再会が心を揺らす","すれ違いが静かにほどけていく","勇気を出して一歩近づく","隠していた気持ちがこぼれてしまう","別れの予感が近づいてくる","何気ない優しさに気づいてしまう","約束が思わぬ形で守られる","嫉妬が本心を暴いてしまう","ふたりだけの秘密が生まれる","帰り道が名残惜しくなる","小さな告白が始まる"],
+  feeling:["胸の奥のときめき","言えないままの好意","触れられそうで触れられない距離感","幸せな照れくささ","失うことへの不安","選ばれたいという願い","懐かしい初恋の痛み","そばにいたいという気持ち","言葉より先に伝わる温もり","明日も会いたいという期待","すれ違いへの切なさ","静かに深まる愛情"]
+}},
+{ id:"sf", name:"SF", pool:{
+  place:["軌道ステーションの展望室","未来都市の地下街","火星の観測基地","時間の止まった研究所","AIが管理する図書館","月面の小さな集落","深海に沈んだ都市","宇宙船の食堂","仮想空間の喫茶店","廃墟となった発電所","星間列車の客室","地球を離れる港"],
+  item:["記憶を記録するチップ","壊れたアンドロイド","未来から届いた手紙","重力を操る小さな装置","失われた地球の写真","言葉を翻訳する首飾り","時間を巻き戻す砂時計","意識を移すヘルメット","星の地図が刻まれた石板","感情を持つAIの核","帰還用の燃料カプセル","誰も読めない信号"],
+  event:["過去からの信号が届く","AIが初めて嘘をつく","時間の流れが少しずれる","失われたはずの地球の記録が見つかる","人間と機械の境界が揺らぐ","帰る場所が消えてしまう","未来の自分と出会ってしまう","宇宙の果てから返事が返ってくる","記憶の一部が書き換えられていることに気づく","新しい生命の兆しが発見される","選択が世界の分岐を生む","静かな反乱が始まる"],
+  feeling:["人間であることへの問い","故郷への郷愁","未知への畏れと好奇心","機械に芽生えた愛情","時間に置いていかれる寂しさ","未来を変えたいという決意","孤独な宇宙への憧れ","存在への不安","新しい命への希望","失われた文明への敬意","帰りたいという願い","進化への戸惑い"]
+}},
+{ id:"horror", name:"ホラー", pool:{
+  place:["誰も住んでいないはずの家","深夜の病院の廊下","霧の深い墓地","閉ざされた地下室","人気のないトンネル","古い神社の裏山","真夜中の学校","廃墟の遊園地","底の見えない井戸のそば","雨漏りのする洋館","電波の届かない山小屋","鏡の並んだ部屋"],
+  item:["顔の見えない写真","音のしない鈴","持ち主のいない人形","読んではいけない日記","濡れた髪の束","逆さに吊るされた絵","名前の刻まれた鍵","誰かの声が録れたテープ","開けてはいけない箱","血のついていない包丁","子どもの描いた絵","割れた鏡の欠片"],
+  event:["閉めたはずの扉が開いている","誰もいないはずの場所から声がする","写真の中の人物が少しずつ近づいてくる","忘れていたはずの記憶が蘇る","帰り道が何度も同じ場所に戻る","鏡の中の自分が一瞬遅れて動く","禁忌を破った代償が訪れる","消えたはずの足跡が増えていく","助けを求める声が罠だと気づく","夜明けまであと少しのところで異変が起きる","誰かが自分の名前を呼ぶ","静寂が急に重くなる"],
+  feeling:["背筋を走る冷たさ","逃げ場のない不安","真実を知ることへの恐れ","取り憑かれたような執着","夜明けへの切実な願い","誰も信じられない孤独感","過去の罪への怯え","見てはいけないものへの好奇心","静けさの中の違和感","助けたいのに動けない無力感","忘れたいのに忘れられない記憶","生き残ったことへの罪悪感"]
+}}
+];
+
+var CATEGORIES = [
+  { id:"place",   name:"場所" },
+  { id:"item",    name:"物" },
+  { id:"event",   name:"出来事" },
+  { id:"feeling", name:"気持ち" }
+];
+
+/* 文型：要素の品詞・活用をそろえてあるので、どの組み合わせでも破綻しない */
+var TEMPLATES = [
+  function(v){ return v.place + "で、" + v.item + "をきっかけに、" + v.event + "。あとに残るのは、" + v.feeling + "。"; },
+  function(v){ return v.place + "。" + v.item + "をめぐって、" + v.event + "。心に残るのは、" + v.feeling + "。"; },
+  function(v){ return v.item + "のある" + v.place + "で、" + v.event + "。それでも残るのは、" + v.feeling + "。"; }
+];
+
+var FAV_KEY = "shiori-idea-generator-favorites-v1";
+var FAV_MAX = 50;
+
+/* ---------- state ---------- */
+var currentGenre = "omakase"; /* genre id or "omakase" */
+var templateIndex = 0;
+var current = {}; /* catId -> { text, genreName } */
+var locked = {};  /* catId -> bool */
+CATEGORIES.forEach(function(c){ locked[c.id] = false; });
+
+function genreById(id){
+  for (var i = 0; i < GENRES.length; i++){
+    if (GENRES[i].id === id) return GENRES[i];
+  }
+  return null;
+}
+function genreLabel(){
+  var g = genreById(currentGenre);
+  return g ? g.name : "おまかせ";
+}
+
+/* 要素を1つ引く。avoidText と同じものは避ける（プールに他がある場合） */
+function drawOne(catId, avoidText){
+  var genre = genreById(currentGenre);
+  if (!genre){
+    genre = GENRES[Math.floor(Math.random() * GENRES.length)];
+  }
+  var pool = genre.pool[catId];
+  var text = pool[Math.floor(Math.random() * pool.length)];
+  var guard = 0;
+  while (text === avoidText && pool.length > 1 && guard < 20){
+    text = pool[Math.floor(Math.random() * pool.length)];
+    guard++;
+  }
+  return { text:text, genreName:genre.name };
+}
+
+function sentenceText(){
+  var v = {};
+  CATEGORIES.forEach(function(c){ v[c.id] = current[c.id].text; });
+  return TEMPLATES[templateIndex](v);
+}
+
+/* ---------- toast / copy ---------- */
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2200);
+}
+function copyText(text, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(doneMsg); }
+    catch(e){ toast("コピーできませんでした。長押しで選んでください"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  } else { fallback(); }
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------- render ---------- */
+function renderGenreChips(){
+  var box = $("genre-chips");
+  box.innerHTML = "";
+  var options = GENRES.map(function(g){ return { id:g.id, name:g.name }; });
+  options.push({ id:"omakase", name:"おまかせ" });
+  options.forEach(function(opt){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = opt.name;
+    b.setAttribute("aria-pressed", String(currentGenre === opt.id));
+    b.addEventListener("click", function(){
+      if (currentGenre === opt.id) return;
+      currentGenre = opt.id;
+      renderGenreChips();
+      drawAll(false);
+      toast("ジャンルを「" + opt.name + "」にしました");
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderCards(){
+  var box = $("cards");
+  box.innerHTML = "";
+  CATEGORIES.forEach(function(cat){
+    var el = current[cat.id];
+    var card = document.createElement("article");
+    card.className = "card" + (locked[cat.id] ? " locked" : "");
+    card.innerHTML =
+      '<div class="card-head">' +
+        '<span class="cat-badge ' + cat.id + '">' + esc(cat.name) + '</span>' +
+        '<span class="genre-tag">' + esc(el.genreName) + 'の言葉</span>' +
+        (locked[cat.id] ? '<span class="lock-state">固定中</span>' : '') +
+      '</div>' +
+      '<p class="value">' + esc(el.text) + '</p>' +
+      '<div class="card-actions">' +
+        '<button type="button" class="btn small sky redraw">引き直す</button>' +
+        '<button type="button" class="btn small lock" aria-pressed="' + String(locked[cat.id]) + '">' +
+          (locked[cat.id] ? "固定を外す" : "固定する") +
+        '</button>' +
+      '</div>';
+    card.querySelector(".redraw").addEventListener("click", function(){
+      if (locked[cat.id]){
+        toast("「" + cat.name + "」は固定中です。先に固定を外してください");
+        return;
+      }
+      current[cat.id] = drawOne(cat.id, current[cat.id].text);
+      renderCards();
+      renderSentence();
+    });
+    card.querySelector(".lock").addEventListener("click", function(){
+      locked[cat.id] = !locked[cat.id];
+      renderCards();
+      toast(locked[cat.id] ? "「" + cat.name + "」を固定しました" : "「" + cat.name + "」の固定を外しました");
+    });
+    box.appendChild(card);
+  });
+}
+
+function renderSentence(){
+  $("sentence").textContent = sentenceText();
+}
+
+function drawAll(advanceTemplate){
+  CATEGORIES.forEach(function(cat){
+    if (locked[cat.id] && current[cat.id]) return;
+    var avoid = current[cat.id] ? current[cat.id].text : null;
+    current[cat.id] = drawOne(cat.id, avoid);
+  });
+  if (advanceTemplate){
+    templateIndex = (templateIndex + 1) % TEMPLATES.length;
+  }
+  renderCards();
+  renderSentence();
+}
+
+/* ---------- favorites (localStorage) ---------- */
+function loadFavorites(){
+  try {
+    var raw = localStorage.getItem(FAV_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr.filter(function(f){ return f && typeof f.text === "string"; }) : [];
+  } catch(e){ return []; }
+}
+function storeFavorites(list){
+  try { localStorage.setItem(FAV_KEY, JSON.stringify(list)); return true; }
+  catch(e){ return false; }
+}
+var favorites = loadFavorites();
+
+function renderFavorites(){
+  var list = $("fav-list");
+  list.innerHTML = "";
+  $("fav-count").textContent = favorites.length ? "（" + favorites.length + "件／最大" + FAV_MAX + "件）" : "";
+  $("fav-empty").hidden = favorites.length > 0;
+  $("fav-actions").hidden = favorites.length === 0;
+  favorites.forEach(function(f, idx){
+    var li = document.createElement("li");
+    li.className = "fav-item";
+    li.innerHTML =
+      '<div class="txt"><p>' + esc(f.text) + '</p><span>' + esc(f.genre || "") + '</span></div>' +
+      '<div class="acts">' +
+        '<button type="button" class="btn small sky">コピー</button>' +
+        '<button type="button" class="btn small" aria-label="このお題を削除">削除</button>' +
+      '</div>';
+    var btns = li.querySelectorAll("button");
+    btns[0].addEventListener("click", function(){ copyText(f.text, "お題をコピーしました"); });
+    btns[1].addEventListener("click", function(){
+      favorites.splice(idx, 1);
+      storeFavorites(favorites);
+      renderFavorites();
+      toast("お気に入りから削除しました");
+    });
+    list.appendChild(li);
+  });
+}
+
+function saveFavorite(){
+  var text = sentenceText();
+  var exists = favorites.some(function(f){ return f.text === text; });
+  if (exists){ toast("このお題はもう保存されています"); return; }
+  if (favorites.length >= FAV_MAX){
+    toast("保存は最大" + FAV_MAX + "件までです。古いものを削除してください");
+    return;
+  }
+  favorites.unshift({ text:text, genre:genreLabel() });
+  if (!storeFavorites(favorites)){
+    favorites.shift();
+    toast("このブラウザでは保存できませんでした。コピーして持ち帰ってください");
+    return;
+  }
+  renderFavorites();
+  toast("お気に入りに保存しました");
+}
+
+/* ---------- events ---------- */
+$("draw-all").addEventListener("click", function(){
+  drawAll(true);
+  toast("お題を引き直しました");
+});
+$("copy-sentence").addEventListener("click", function(){
+  copyText(sentenceText(), "お題をコピーしました");
+});
+$("save-fav").addEventListener("click", saveFavorite);
+$("fav-copy-all").addEventListener("click", function(){
+  copyText(favorites.map(function(f){ return f.text; }).join("\n\n"),
+           favorites.length + "件をまとめてコピーしました");
+});
+$("fav-clear").addEventListener("click", function(){
+  favorites = [];
+  storeFavorites(favorites);
+  renderFavorites();
+  toast("お気に入りを全部消しました");
+});
+
+/* ---------- init: 開いた直後に1回引いた状態 ---------- */
+renderGenreChips();
+drawAll(false);
+renderFavorites();
+})();
+</script>
+</body>
+</html>
