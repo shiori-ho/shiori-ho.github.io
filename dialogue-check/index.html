@@ -1,0 +1,587 @@
+<!-- 更新：2026/12/14 20:32 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<meta name="description" content="セリフを1行ずつ貼ると、語尾・一人称・二人称・丁寧語と常体の混ざり方をその場で集計する無料ツールです。" />
+<link rel="icon" href="data:," />
+<title>セリフ口調チェック｜しおり｜本棚の奥の事件簿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box;}
+:root{
+--cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+--sky:#5aa9c9; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+--pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+--line:#e8dcc8; --warn:#b4552d; --warn-bg:#fdf0e4;
+--radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+--radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth;}
+body{
+margin:0; color:var(--ink);
+font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+background:
+radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+var(--cream);
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+overflow-x:hidden;
+}
+button{ font:inherit; cursor:pointer; min-height:42px;}
+button:focus-visible, textarea:focus-visible, a:focus-visible{
+outline:3px solid var(--pink); outline-offset:2px;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:20px 18px 56px;}
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px;}
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.brand{
+font-family:"Yomogi",cursive; font-size:1.02rem; color:#a04a68;
+background:var(--pink-soft); padding:2px 14px 4px;
+border:2px solid #f2b8cc; border-radius:var(--radius-wobble);
+}
+h1{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+font-size:clamp(1.9rem,5.2vw,3rem); line-height:1.3; margin:16px 0 8px; letter-spacing:.01em;
+}
+h1.hl-pink{ background:linear-gradient(transparent 62%, var(--pink-soft) 62%); padding:0.08em;}
+h1.hl-sky{ background:linear-gradient(transparent 62%, var(--sky-soft) 62%); padding:0.08em;}
+.lead{ max-width:42em; margin:0; color:var(--ink-soft);}
+.doodles{ position:absolute; right:2px; top:14px; width:168px; pointer-events:none;}
+@media (max-width:760px){.doodles{ width:104px; top:6px; opacity:.92;}.lead{ padding-right:56px;}}
+
+/* ---------- layout ---------- */
+.layout{ display:grid; grid-template-columns:420px 1fr; gap:26px; align-items:start; margin-top:26px;}
+@media (max-width:920px){.layout{ grid-template-columns:1fr;}}
+.panel{
+background:var(--paper); border:2px solid var(--line);
+border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+padding:22px 22px 24px; min-width:0;
+}
+.form-panel{ position:sticky; top:16px;}
+@media (max-width:920px){.form-panel{ position:static;}}
+.panel h2,.result-head h2{
+font-family:"Zen Maru Gothic",sans-serif; font-size:1.25rem; margin:0 0 4px;
+display:flex; align-items:center; gap:9px;
+}
+.num{
+display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+background:var(--pink); color:#fff; font-size:.95rem; border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+}
+.num.sky{ background:var(--sky);}
+.sub{ margin:0 0 14px; color:var(--ink-soft); font-size:.92rem;}
+.small-note{ font-size:.82rem; color:var(--ink-soft); margin:10px 0 0;}
+
+label.field{ display:block;}
+.lab{
+display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1rem; margin-bottom:5px;
+}
+.hint{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400; font-family:"Noto Sans JP",sans-serif; margin-bottom:6px;}
+textarea{
+width:100%; font:inherit; color:var(--ink); background:#fff;
+border:2px solid #f0cfdb; border-radius:14px 16px 13px 17px/16px 13px 17px 14px;
+padding:11px 13px; min-height:300px; resize:vertical; line-height:1.8;
+}
+textarea:focus{ border-color:var(--pink); outline:none; box-shadow:0 0 0 3px var(--pink-soft);}
+::placeholder{ color:#a9b6c0;}
+.sample-row{ display:flex; gap:9px; flex-wrap:wrap; margin:14px 0 0;}
+.btn{
+border:2px solid var(--ink); border-radius:var(--radius-wobble);
+padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+background:#fff; color:var(--ink); transition:transform.12s ease, background.12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg);}
+.btn:active{ transform:translateY(1px);}
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:#2f637c;}
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c;}
+.btn.small{ min-height:38px; padding:4px 14px; font-size:.9rem;}
+.promise{
+margin:14px 0 0; font-size:.86rem; color:var(--ink-soft);
+background:var(--pink-pale); border:1.5px dashed #eda9c0; border-radius:14px; padding:10px 13px;
+}
+
+/* ---------- results ---------- */
+.results{ display:grid; gap:22px; min-width:0;}
+.result-head{ display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+.result-head.spacer{ flex:1;}
+.stat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px;}
+@media (max-width:560px){.stat-grid{ grid-template-columns:1fr 1fr;}}
+.stat{
+background:#fff; border:2px solid #f2d7e1;
+border-radius:18px 21px 17px 22px/21px 17px 22px 18px;
+padding:12px 14px; text-align:center; min-width:0;
+}
+.stat.sky{ border-color:#c4e2ef;}
+.stat.v{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.65rem; line-height:1.25; color:#a04a68; overflow-wrap:anywhere;}
+.stat.sky.v{ color:#2f637c;}
+.stat.k{ font-size:.82rem; color:var(--ink-soft);}
+
+.bars{ display:grid; gap:9px; margin-top:12px;}
+.bar-row{ display:grid; grid-template-columns:104px 1fr 92px; gap:10px; align-items:center;}
+@media (max-width:480px){.bar-row{ grid-template-columns:82px 1fr 78px; gap:7px;}}
+.bar-label{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:.94rem; overflow-wrap:anywhere;}
+.bar-track{ height:18px; background:var(--pink-pale); border:1.5px solid #f2d7e1; border-radius:999px; overflow:hidden; min-width:0;}
+.bar-fill{ height:100%; background:linear-gradient(90deg,#eda9c0,var(--pink)); border-radius:999px; min-width:0;}
+.bar-fill.sky{ background:linear-gradient(90deg,#a8d4e8,var(--sky));}
+.bar-track.sky{ background:var(--sky-pale); border-color:#c4e2ef;}
+.bar-num{ font-size:.88rem; color:var(--ink-soft); text-align:right; white-space:nowrap;}
+
+.two-col{ display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+@media (max-width:640px){.two-col{ grid-template-columns:1fr;}}
+.pronoun-list{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:8px;}
+.pronoun-list li{
+display:flex; align-items:center; gap:9px; background:#fff;
+border:2px solid var(--line); border-radius:14px 17px 13px 18px/17px 13px 18px 14px;
+padding:7px 13px; min-width:0;
+}
+.pronoun-list.word{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; overflow-wrap:anywhere;}
+.pronoun-list.cnt{ margin-left:auto; color:var(--ink-soft); font-size:.9rem; white-space:nowrap;}
+.bubble-dot{ flex:none; width:14px; height:14px; background:var(--pink-soft); border:2px solid var(--pink); border-radius:50% 50% 50% 4px;}
+.bubble-dot.sky{ background:var(--sky-soft); border-color:var(--sky); border-radius:50% 50% 4px 50%;}
+.none{ color:var(--ink-soft); margin:10px 0 0; font-size:.94rem;}
+
+.run-list{ list-style:none; margin:10px 0 0; padding:0; display:grid; gap:9px;}
+.run-list li{
+background:var(--warn-bg); border:1.5px dashed #e0a878; border-radius:14px;
+padding:9px 13px; font-size:.94rem; overflow-wrap:anywhere;
+}
+.ok-box{
+margin-top:10px; background:var(--sky-pale); border:1.5px dashed #a8d4e8;
+border-radius:14px; padding:9px 13px; font-size:.94rem; color:#2f637c;
+}
+.mix-bar{
+display:flex; height:26px; margin-top:14px; overflow:hidden;
+border:2px solid var(--line); border-radius:999px; background:#fff;
+}
+.mix-bar span{ display:block; height:100%; min-width:0;}
+.mix-polite{ background:var(--sky);}
+.mix-plain{ background:var(--pink);}
+.mix-neutral{ background:#e8dcc8;}
+.legend{ display:flex; gap:16px; flex-wrap:wrap; margin-top:9px; font-size:.88rem; color:var(--ink-soft);}
+.legend i{ display:inline-block; width:12px; height:12px; border-radius:4px; margin-right:5px; vertical-align:-1px;}
+.mix-msg{ margin:10px 0 0; font-size:.94rem;}
+
+.empty{
+text-align:center; padding:40px 22px; color:var(--ink-soft);
+background:var(--paper); border:2px dashed #dcc9a4; border-radius:26px;
+}
+.empty.big{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1.15rem; color:var(--ink); margin:8px 0 4px;}
+.empty p{ margin:0 auto; max-width:30em;}
+
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.92rem;}
+footer.hand{ font-family:"Yomogi",cursive; font-size:1.05rem; color:#a04a68;}
+footer a{ color:#2f637c;}
+.toast{
+position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+transform:translate(-50%,16px); opacity:0; pointer-events:none;
+background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+padding:10px 22px; border-radius:999px; transition:opacity.2s ease, transform.2s ease; z-index:20;
+max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0);}
+@media (prefers-reduced-motion: reduce){
+*{ transition:none!important;} html{ scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<svg class="doodles" viewBox="0 0 180 124" aria-hidden="true">
+<path d="M22 30 q-3-18 16-19 q38-2 58 2 q17 3 15 19 q-2 17-20 19 l-34 2 -12 14 2-14 q-22-2-25-23Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="48" cy="31" r="4" fill="#e07a9b"/><circle cx="68" cy="31" r="4" fill="#e07a9b"/><circle cx="88" cy="31" r="4" fill="#e07a9b"/>
+<path d="M104 78 q-2-14 13-15 q28-2 42 1 q13 3 11 15 q-2 13-16 15 l-24 1 -9 11 1-11 q-16-2-18-17Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="126" cy="79" r="3.4" fill="#5aa9c9"/><circle cx="142" cy="79" r="3.4" fill="#5aa9c9"/>
+<path d="M34 104 q10-8 20 0" fill="none" stroke="#5aa9c9" stroke-width="3" stroke-linecap="round"/>
+<circle cx="70" cy="108" r="3.5" fill="#f2b8cc"/>
+</svg>
+<div class="brandline">
+<span class="brand">しおり｜本棚の奥の事件簿</span>
+</div>
+<h1>セリフの<span class="hl-pink">口調</span>を、<br><span class="hl-sky">数えて</span>見る。</h1>
+<p class="lead">キャラクターのセリフを1行ずつ貼ると、語尾の偏り、一人称・二人称、同じ語尾の連続、丁寧語と常体の混ざり方をその場で集計します。口調がぶれていないか、見直しの手がかりにどうぞ。</p>
+</header>
+
+<div class="layout">
+<!-- ===== input ===== -->
+<section class="panel form-panel" aria-labelledby="input-title">
+<h2 id="input-title"><span class="num">1</span>セリフを貼る</h2>
+<p class="sub">入力すると、右側（スマホでは下）の集計がすぐに変わります。</p>
+
+<label class="field" for="dialogue-input">
+<span class="lab">セリフ（1行に1つ）</span>
+<span class="hint">「」付きでも、なしでも大丈夫です。空行は数えません。行番号は貼った文章の行そのままです。</span>
+</label>
+<textarea id="dialogue-input" rows="12" placeholder="例：&#10;「私、明日の朝に駅へ行くよ」&#10;「あなたも一緒に来るよ」" aria-describedby="privacy-note"></textarea>
+
+<div class="sample-row">
+<button type="button" class="btn pink small" id="sample-btn">サンプル文を入れる</button>
+<button type="button" class="btn sky small" id="clear-btn">消す</button>
+</div>
+
+<p class="promise" id="privacy-note">入力したセリフは、この画面の中だけで数えます。外部へ送信したり、保存したりしません。</p>
+<p class="small-note">語尾の判定は簡易版です。地の文や倒置、方言の言い回しではずれることがあります。「うち」「君」なども、文脈にかかわらず文字の出現で数えます。</p>
+</section>
+
+<!-- ===== results ===== -->
+<div class="results" aria-live="polite">
+<section class="panel" aria-labelledby="result-title">
+<div class="result-head">
+<h2 id="result-title"><span class="num sky">2</span>集計結果</h2>
+<span class="spacer"></span>
+<button type="button" class="btn pink small" id="copy-summary">結果サマリーをコピー</button>
+</div>
+<div id="stats-area"></div>
+</section>
+
+<section class="panel" aria-labelledby="ending-title">
+<h2 id="ending-title">語尾のパターン</h2>
+<p class="sub">文末の言い方を、簡易判定で数えています。</p>
+<div id="ending-area"></div>
+</section>
+
+<div class="two-col">
+<section class="panel" aria-labelledby="first-title">
+<h2 id="first-title">一人称</h2>
+<p class="sub">文中に出てきた回数です。</p>
+<div id="first-area"></div>
+</section>
+<section class="panel" aria-labelledby="second-title">
+<h2 id="second-title">二人称</h2>
+<p class="sub">文中に出てきた回数です。</p>
+<div id="second-area"></div>
+</section>
+</div>
+
+<section class="panel" aria-labelledby="run-title">
+<h2 id="run-title">同じ語尾の連続</h2>
+<p class="sub">同じ語尾が3行以上続いている場所です。あえてのリズムなら、そのままで大丈夫です。</p>
+<div id="run-area"></div>
+</section>
+
+<section class="panel" aria-labelledby="mix-title">
+<h2 id="mix-title">丁寧語と常体の混ざり方</h2>
+<p class="sub">「です・ます」系と、常体らしい言い方を分けて数えています。相手や場面で変わる口調もあるので、混在が悪いわけではありません。</p>
+<div id="mix-area"></div>
+</section>
+</div>
+</div>
+
+<footer>
+<p class="hand">声のくせが見えると、人物が見えてくる。</p>
+<p>創作の道具はほかにもあります。よかったらのぞいてみてください。</p>
+<p><a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+<p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ---------- 集計ロジック（入力テキストから実際に数える） ---------- */
+var SAMPLE = [
+"「私、明日の朝に駅へ行くよ」",
+"「あなたも一緒に来るよ」",
+"「荷物はあたしが持つよ」",
+"「君の傘、忘れないでね」",
+"「大丈夫だよ」",
+"「本当に大丈夫なの？」",
+"「僕はもう決めたんだ」",
+"「俺はまだ迷ってるぞ」",
+"「それは困りますね」",
+"「待ち合わせは駅前の時計」"
+].join("\n");
+
+var FIRST_PERSON = ["私", "わたし", "わたくし", "僕", "ぼく", "俺", "おれ", "あたし", "うち", "わし", "自分"];
+var SECOND_PERSON = ["あなた", "あんた", "君", "きみ", "お前", "おまえ", "貴方", "そなた", "お主", "おぬし"];
+var ENDING_ORDER = ["〜だ", "〜です", "〜ます", "〜ね", "〜よ", "〜か", "〜な", "〜ぞ", "〜わ", "〜さ", "〜ぜ", "〜の", "体言止め", "その他"];
+
+function stripLine(raw) {
+var s = String(raw || "").trim();
+var m = s.match(/[「『]([^「『」』]*)[」』]/);
+if (m) return m[1].trim();
+return s.replace(/^[「『"“]+/, "").replace(/[」』"”]+$/, "").trim();
+}
+
+function charLen(s) { return Array.from(s).length;}
+
+function classifyEnding(text) {
+var t = text.replace(/[。．！？!?…‥、,～〜\s」』）)]+$/, "");
+if (!t) return "その他";
+var particle = t.match(/(ね|よ|か|な|ぞ|わ|さ|ぜ|の)$/);
+if (particle) return "〜" + particle[1];
+if (/(です|でした|でしょう|でしょ)$/.test(t)) return "〜です";
+if (/(ます|ました|ません|ましょう|ましょ)$/.test(t)) return "〜ます";
+if (/(だ|だった|だろう|だろ|である)$/.test(t)) return "〜だ";
+if (/(こと|もの|とき|ところ)$/.test(t)) return "体言止め";
+if (/[一-龯々ァ-ヶー]$/.test(t)) return "体言止め";
+return "その他";
+}
+
+function toneOf(text) {
+if (/(です|ます|ました|ません|でしょう|ください|ございます)/.test(text)) return "polite";
+var t = text.replace(/[。．！？!?…‥、,～〜\s」』）)]+$/, "");
+if (/(だ|だった|だろう|だろ)(ね|よ|な|ぞ|わ|さ|か)?$/.test(t)) return "plain";
+if (/(る|た|ない|たい|い|う|く|ぐ|す|つ|ぬ|ぶ|む)(ね|よ|な|ぞ|ぜ|さ|か|の)?$/.test(t)) return "plain";
+return "neutral";
+}
+
+function countOccurrences(haystack, needle) {
+if (!needle) return 0;
+var count = 0, pos = 0;
+while (true) {
+var i = haystack.indexOf(needle, pos);
+if (i === -1) break;
+count++;
+pos = i + needle.length;
+}
+return count;
+}
+
+function countPronouns(texts, terms) {
+var joined = texts.join("\n");
+return terms
+.map(function (term, idx) { return { term: term, count: countOccurrences(joined, term), idx: idx};})
+.filter(function (x) { return x.count > 0;})
+.sort(function (a, b) { return b.count - a.count || a.idx - b.idx;});
+}
+
+function analyze(input) {
+var rawLines = String(input || "").split(/\r\n|\r|\n/);
+var lines = [];
+rawLines.forEach(function (raw, i) {
+var text = stripLine(raw);
+if (text) lines.push({ lineNo: i + 1, text: text, ending: classifyEnding(text), tone: toneOf(text), len: charLen(text)});
+});
+
+var total = lines.length;
+var totalChars = lines.reduce(function (sum, l) { return sum + l.len;}, 0);
+var avg = total? totalChars / total: 0;
+var longest = lines.reduce(function (best, l) { return (!best || l.len > best.len)? l: best;}, null);
+
+var endingCounts = {};
+lines.forEach(function (l) { endingCounts[l.ending] = (endingCounts[l.ending] || 0) + 1;});
+var endings = ENDING_ORDER
+.filter(function (name) { return endingCounts[name] > 0;})
+.map(function (name) { return { name: name, count: endingCounts[name]};})
+.sort(function (a, b) { return b.count - a.count || ENDING_ORDER.indexOf(a.name) - ENDING_ORDER.indexOf(b.name);});
+
+var runs = [];
+var start = 0;
+for (var i = 1; i <= lines.length; i++) {
+if (i === lines.length || lines[i].ending!== lines[start].ending) {
+if (i - start >= 3) {
+runs.push({
+ending: lines[start].ending,
+count: i - start,
+fromLine: lines[start].lineNo,
+toLine: lines[i - 1].lineNo
+});
+}
+start = i;
+}
+}
+
+var tones = { polite: 0, plain: 0, neutral: 0};
+lines.forEach(function (l) { tones[l.tone]++;});
+
+var texts = lines.map(function (l) { return l.text;});
+return {
+lines: lines, total: total, totalChars: totalChars, avg: avg, longest: longest,
+endings: endings, runs: runs, tones: tones,
+first: countPronouns(texts, FIRST_PERSON),
+second: countPronouns(texts, SECOND_PERSON)
+};
+}
+
+function pct(count, total) {
+if (!total) return "0%";
+return Math.round(count / total * 100) + "%";
+}
+
+function buildSummary(r) {
+if (!r.total) return "セリフ口調チェック：セリフがまだ入力されていません。";
+var out = [];
+out.push("セリフ口調チェック 結果サマリー");
+out.push("セリフ総数：" + r.total + "行／平均の長さ：" + r.avg.toFixed(1) + "文字（「」を除く）");
+out.push("");
+out.push("■ 語尾");
+r.endings.forEach(function (e) { out.push("・" + e.name + "：" + e.count + "件（" + pct(e.count, r.total) + "）");});
+out.push("");
+out.push("■ 一人称");
+out.push(r.first.length? r.first.map(function (p) { return p.term + " " + p.count + "回";}).join("／"): "見つかりませんでした");
+out.push("■ 二人称");
+out.push(r.second.length? r.second.map(function (p) { return p.term + " " + p.count + "回";}).join("／"): "見つかりませんでした");
+out.push("");
+out.push("■ 同じ語尾の連続（3行以上）");
+if (r.runs.length) {
+r.runs.forEach(function (run) {
+out.push("・" + run.fromLine + "〜" + run.toLine + "行目：" + run.ending + "が" + run.count + "行連続");
+});
+} else {
+out.push("ありませんでした");
+}
+out.push("");
+out.push("■ 丁寧語と常体");
+out.push("丁寧語 " + r.tones.polite + "行（" + pct(r.tones.polite, r.total) + "）／常体 " + r.tones.plain + "行（" + pct(r.tones.plain, r.total) + "）／判定しにくい " + r.tones.neutral + "行（" + pct(r.tones.neutral, r.total) + "）");
+out.push("");
+out.push("※語尾の判定は簡易版です。地の文や倒置ではずれることがあります。");
+return out.join("\n");
+}
+
+/* Nodeでの簡易検品用（ブラウザでは使われません） */
+if (typeof module!== "undefined" && module.exports) {
+module.exports = { analyze: analyze, buildSummary: buildSummary, classifyEnding: classifyEnding, SAMPLE: SAMPLE};
+}
+
+/* ---------- 画面 ---------- */
+if (typeof document!== "undefined") {
+var $ = function (id) { return document.getElementById(id);};
+var input = $("dialogue-input");
+var current = analyze("");
+
+function esc(s) {
+return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+var toastTimer = null;
+function toast(msg) {
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function () { el.classList.remove("show");}, 2200);
+}
+
+function copyText(text, doneMsg) {
+function fallback() {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); toast(doneMsg);}
+catch (e) { toast("コピーできませんでした。長押しで選んでください");}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(function () { toast(doneMsg);}, fallback);
+} else { fallback();}
+}
+
+function emptyHtml() {
+return '<div class="empty">' +
+'<svg width="76" height="54" viewBox="0 0 76 54" aria-hidden="true"><path d="M8 14 q-2-10 10-11 q24-2 36 1 q10 2 9 11 q-1 10-13 12 l-20 1 -8 9 1-9 q-13-2-15-14Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/><circle cx="28" cy="15" r="3" fill="#e07a9b"/><circle cx="42" cy="15" r="3" fill="#e07a9b"/></svg>' +
+'<p class="big">まだセリフがありません</p>' +
+'<p>左の欄にセリフを1行ずつ貼ると、ここに集計が出ます。サンプル文から試しても大丈夫です。</p></div>';
+}
+
+function pronounHtml(list, sky) {
+if (!list.length) return '<p class="none">見つかりませんでした。</p>';
+return '<ul class="pronoun-list">' + list.map(function (p) {
+return '<li><span class="bubble-dot' + (sky? " sky": "") + '" aria-hidden="true"></span>' +
+'<span class="word">' + esc(p.term) + '</span>' +
+'<span class="cnt">' + p.count + '回</span></li>';
+}).join("") + '</ul>';
+}
+
+function render() {
+current = analyze(input.value);
+var r = current;
+
+if (!r.total) {
+$("stats-area").innerHTML = emptyHtml();
+$("ending-area").innerHTML = '<p class="none">セリフを入れると、語尾の内訳が出ます。</p>';
+$("first-area").innerHTML = '<p class="none">まだ数えていません。</p>';
+$("second-area").innerHTML = '<p class="none">まだ数えていません。</p>';
+$("run-area").innerHTML = '<p class="none">まだ数えていません。</p>';
+$("mix-area").innerHTML = '<p class="none">まだ数えていません。</p>';
+return;
+}
+
+$("stats-area").innerHTML =
+'<div class="stat-grid">' +
+'<div class="stat"><div class="v">' + r.total + '行</div><div class="k">セリフ総数</div></div>' +
+'<div class="stat sky"><div class="v">' + r.avg.toFixed(1) + '文字</div><div class="k">平均の長さ（「」を除く）</div></div>' +
+'<div class="stat"><div class="v">' + (r.longest? r.longest.len + '文字': "—") + '</div><div class="k">いちばん長いセリフ' + (r.longest? "（" + r.longest.lineNo + "行目）": "") + '</div></div>' +
+'</div>';
+
+$("ending-area").innerHTML = '<div class="bars">' + r.endings.map(function (e, i) {
+var sky = i % 2 === 1;
+var width = Math.round(e.count / r.total * 100);
+return '<div class="bar-row">' +
+'<span class="bar-label">' + esc(e.name) + '</span>' +
+'<span class="bar-track' + (sky? " sky": "") + '"><span class="bar-fill' + (sky? " sky": "") + '" style="display:block;width:' + width + '%"></span></span>' +
+'<span class="bar-num">' + e.count + '件・' + pct(e.count, r.total) + '</span>' +
+'</div>';
+}).join("") + '</div>';
+
+$("first-area").innerHTML = pronounHtml(r.first, false);
+$("second-area").innerHTML = pronounHtml(r.second, true);
+
+if (r.runs.length) {
+$("run-area").innerHTML = '<ul class="run-list">' + r.runs.map(function (run) {
+return '<li>' + run.fromLine + '〜' + run.toLine + '行目：<strong>' + esc(run.ending) + '</strong> が ' + run.count + '行続いています。</li>';
+}).join("") + '</ul>';
+} else {
+$("run-area").innerHTML = '<div class="ok-box">同じ語尾が3行以上続いている場所はありませんでした。</div>';
+}
+
+var judged = r.tones.polite + r.tones.plain;
+var mixMsg;
+if (r.tones.polite > 0 && r.tones.plain > 0) {
+mixMsg = "丁寧語と常体が両方出ています。相手や場面で口調が変わる人物なら自然です。同じ相手へのセリフだけを貼ると、ぶれに気づきやすくなります。";
+} else if (r.tones.polite > 0) {
+mixMsg = "判定できたセリフは、すべて丁寧語寄りでした。";
+} else if (r.tones.plain > 0) {
+mixMsg = "判定できたセリフは、すべて常体寄りでした。";
+} else {
+mixMsg = "丁寧語か常体か、判定できるセリフがありませんでした。";
+}
+$("mix-area").innerHTML =
+'<div class="mix-bar" role="img" aria-label="丁寧語' + r.tones.polite + '行、常体' + r.tones.plain + '行、判定しにくい' + r.tones.neutral + '行">' +
+'<span class="mix-polite" style="width:' + (r.tones.polite / r.total * 100) + '%"></span>' +
+'<span class="mix-plain" style="width:' + (r.tones.plain / r.total * 100) + '%"></span>' +
+'<span class="mix-neutral" style="width:' + (r.tones.neutral / r.total * 100) + '%"></span>' +
+'</div>' +
+'<div class="legend">' +
+'<span><i style="background:var(--sky)"></i>丁寧語 ' + r.tones.polite + '行（' + pct(r.tones.polite, r.total) + '）</span>' +
+'<span><i style="background:var(--pink)"></i>常体 ' + r.tones.plain + '行（' + pct(r.tones.plain, r.total) + '）</span>' +
+'<span><i style="background:#e8dcc8"></i>判定しにくい ' + r.tones.neutral + '行（' + pct(r.tones.neutral, r.total) + '）</span>' +
+'</div>' +
+'<p class="mix-msg">' + esc(mixMsg) + '</p>' +
+(judged? '<p class="small-note">判定できた ' + judged + '行のうち、丁寧語は ' + pct(r.tones.polite, judged) + '、常体は ' + pct(r.tones.plain, judged) + ' です。</p>': "");
+}
+
+input.addEventListener("input", render);
+$("sample-btn").addEventListener("click", function () {
+input.value = SAMPLE;
+render();
+toast("サンプル文を入れました。書き換えて使えます");
+});
+$("clear-btn").addEventListener("click", function () {
+input.value = "";
+render();
+input.focus();
+toast("消しました");
+});
+$("copy-summary").addEventListener("click", function () {
+copyText(buildSummary(current), "結果サマリーをコピーしました");
+});
+
+/* 開いた直後はサンプル入力済みで、結果が見える状態にする */
+input.value = SAMPLE;
+render();
+}
+</script>
+</body>
+</html>
