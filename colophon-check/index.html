@@ -1,0 +1,786 @@
+<!-- 更新：2026/12/14 20:40 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<meta name="description" content="同人誌の奥付文面を3形式で作り、入稿前の確認項目をチェックできる無料ツールです。入力内容は外部に送信されません。" />
+<link rel="icon" href="data:," />
+<title>奥付・入稿前チェックメーカー｜しおり｜本棚の奥の事件簿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+:root{
+  --cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+  --sky:#5aa9c9; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+  --pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+  --line:#e8dcc8; --warn:#b4552d; --warn-bg:#fdf0e4;
+  --radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+  --radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+  background:
+    radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+    var(--cream);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button{ font:inherit; cursor:pointer; min-height:42px; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible{
+  outline:3px solid var(--sky); outline-offset:2px;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:20px 18px 56px; }
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px; }
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.brand{
+  font-family:"Yomogi",cursive; font-size:1.02rem; color:#4a7d94;
+  background:var(--sky-soft); padding:2px 14px 4px;
+  border:2px solid #a8d4e8; border-radius:var(--radius-wobble);
+}
+.brand.pink{ background:var(--pink-soft); border-color:#f2b8cc; color:#a04a68; }
+h1{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+  font-size:clamp(1.85rem,5.2vw,3rem); line-height:1.3; margin:16px 0 8px; letter-spacing:.01em;
+}
+h1 .hl-sky{ background:linear-gradient(transparent 62%, var(--sky-soft) 62%); padding:0 .08em; }
+h1 .hl-pink{ background:linear-gradient(transparent 62%, var(--pink-soft) 62%); padding:0 .08em; }
+.lead{ max-width:44em; margin:0; color:var(--ink-soft); }
+.doodles{ position:absolute; right:2px; top:18px; width:160px; pointer-events:none; }
+@media (max-width:760px){ .doodles{ width:94px; top:8px; opacity:.9; } .lead{ padding-right:58px; } }
+
+/* ---------- layout / panel ---------- */
+.layout{ display:grid; grid-template-columns:410px 1fr; gap:26px; align-items:start; margin-top:26px; }
+@media (max-width:920px){ .layout{ grid-template-columns:1fr; } }
+.panel{
+  background:var(--paper); border:2px solid var(--line);
+  border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+  box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+  padding:22px 22px 24px;
+}
+.form-panel{ position:sticky; top:16px; }
+@media (max-width:920px){ .form-panel{ position:static; } }
+.panel h2, .section-title{
+  font-family:"Zen Maru Gothic",sans-serif; font-size:1.28rem; margin:0 0 4px;
+  display:flex; align-items:center; gap:9px;
+}
+.num{
+  display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+  background:var(--pink); color:#fff; font-size:.95rem; border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+}
+.num.sky{ background:var(--sky); }
+.sub{ margin:0 0 16px; color:var(--ink-soft); font-size:.92rem; }
+
+/* ---------- form ---------- */
+label.field{ display:block; margin-bottom:15px; }
+.lab{
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1rem; margin-bottom:5px;
+}
+.req{ font-size:.72rem; font-weight:700; color:#fff; background:var(--pink); border-radius:999px; padding:1px 9px; line-height:1.7; }
+.opt{ font-size:.72rem; font-weight:700; color:#4a7d94; background:var(--sky-soft); border-radius:999px; padding:1px 9px; line-height:1.7; }
+.hint{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400; font-family:"Noto Sans JP",sans-serif; }
+input[type="text"], input[type="date"], select{
+  width:100%; font:inherit; color:var(--ink); background:#fff;
+  border:2px solid #d9e6ec; border-radius:14px 16px 13px 17px/16px 13px 17px 14px;
+  padding:10px 13px; min-height:46px;
+}
+input:focus, select:focus{ border-color:var(--sky); outline:none; box-shadow:0 0 0 3px var(--sky-soft); }
+::placeholder{ color:#a9b6c0; }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+@media (max-width:480px){ .grid2{ grid-template-columns:1fr; } }
+
+.btn{
+  border:2px solid var(--ink); border-radius:var(--radius-wobble);
+  padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  background:#fff; color:var(--ink); transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg); }
+.btn:active{ transform:translateY(1px); }
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:#2f637c; }
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c; }
+.btn.small{ min-height:38px; padding:4px 14px; font-size:.9rem; }
+.sample-row{ display:flex; gap:9px; flex-wrap:wrap; margin:2px 0 18px; }
+.promise{
+  margin:16px 0 0; font-size:.86rem; color:var(--ink-soft);
+  background:var(--sky-pale); border:1.5px dashed #a8d4e8; border-radius:14px; padding:10px 13px;
+}
+.note-box{
+  margin:14px 0 0; font-size:.88rem; color:var(--ink-soft);
+  background:var(--pink-pale); border:1.5px dashed #eda9c0; border-radius:14px; padding:11px 14px;
+}
+.note-box b{ color:#8f3d5c; font-family:"Zen Maru Gothic",sans-serif; }
+.note-box p{ margin:0; }
+.note-box p + p{ margin-top:6px; }
+
+/* ---------- 奥付プレビュー ---------- */
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 16px; }
+.tab{
+  min-height:40px; padding:5px 16px; border-radius:999px; background:#fff;
+  border:2px solid #d9e6ec; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:.93rem; color:var(--ink-soft);
+}
+.tab[aria-pressed="true"]{ background:var(--sky); border-color:var(--sky); color:#fff; }
+.tab.pink-tab[aria-pressed="true"]{ background:var(--pink); border-color:var(--pink); }
+
+.book-page{
+  position:relative; background:#fff; border:2px solid var(--line);
+  border-radius:8px 26px 26px 8px/8px 30px 30px 8px;
+  box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+  padding:30px 30px 26px 44px; min-height:320px;
+}
+.book-page::before{
+  content:""; position:absolute; left:20px; top:14px; bottom:14px;
+  border-left:2px dashed #e8d5ae;
+}
+.sticky-note{
+  position:absolute; top:-14px; right:22px; transform:rotate(3deg);
+  font-family:"Yomogi",cursive; font-size:.95rem; color:#8f3d5c;
+  background:#fde9a8; border:1.5px solid #ecd27e; border-radius:4px 4px 14px 4px;
+  padding:3px 14px 5px; box-shadow:0 3px 6px rgba(122,96,52,.15);
+}
+.colophon-text{
+  margin:0; white-space:pre-wrap; overflow-wrap:anywhere;
+  font-size:1rem; line-height:2.05; letter-spacing:.02em;
+}
+.colophon-text .c-title{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.3rem; line-height:1.5;
+}
+.colophon-text .c-notice{ font-size:.86rem; color:var(--ink-soft); line-height:1.8; }
+.colophon-empty{ color:var(--ink-soft); font-family:"Zen Maru Gothic",sans-serif; font-weight:700; }
+.pattern-note{ margin:14px 2px 0; font-size:.9rem; color:var(--ink-soft); }
+.copy-row{ display:flex; gap:9px; flex-wrap:wrap; margin-top:16px; }
+.char-count{ margin-left:auto; align-self:center; font-size:.82rem; color:#9fb0bc; }
+
+/* ---------- チェックリスト ---------- */
+.check-panel{ margin-top:30px; }
+.check-head{ display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+.check-head .grow{ flex:1; min-width:220px; }
+.confirm-date{ width:210px; flex:none; }
+@media (max-width:560px){ .confirm-date{ width:100%; } }
+.warn-box{
+  margin:14px 0 4px; font-size:.92rem; color:#7a3d1e;
+  background:var(--warn-bg); border:1.5px dashed #e0a878; border-radius:14px; padding:11px 15px;
+}
+.warn-box b{ font-family:"Zen Maru Gothic",sans-serif; }
+.progress-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:18px 0 6px; }
+.progress-label{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.1rem; }
+.progress-bar{
+  flex:1; min-width:140px; height:16px; background:#fff;
+  border:2px solid #d9e6ec; border-radius:999px; overflow:hidden;
+}
+.progress-fill{
+  height:100%; width:0%;
+  background:linear-gradient(90deg,#6db6d6,#e58bab);
+  border-radius:999px; transition:width .25s ease;
+}
+.progress-msg{ color:var(--ink-soft); font-size:.9rem; }
+fieldset{ border:0; margin:0; padding:0; }
+legend{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.02rem; padding:0; margin:20px 0 8px; }
+legend .legend-tag{
+  display:inline-block; padding:2px 14px 4px; border:2px solid; border-radius:var(--radius-wobble2); background:#fff;
+}
+.legend-sky{ color:#2f637c; background:var(--sky-soft) !important; border-color:#7dbcd8 !important; }
+.legend-pink{ color:#8f3d5c; background:var(--pink-soft) !important; border-color:#eda9c0 !important; }
+.check-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+@media (max-width:760px){ .check-list{ grid-template-columns:1fr; } }
+.check-item{
+  display:flex; gap:11px; align-items:flex-start; background:#fff;
+  border:2px solid var(--line); border-radius:16px 19px 15px 20px/19px 15px 20px 16px;
+  padding:12px 15px; cursor:pointer; transition:background .12s ease, border-color .12s ease;
+}
+.check-item:hover{ border-color:#cfe2ec; }
+.check-item input[type="checkbox"]{
+  width:24px; height:24px; flex:none; margin:3px 0 0; accent-color:var(--pink); cursor:pointer;
+}
+.check-item .c-body{ min-width:0; }
+.check-item .c-name{ display:block; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; line-height:1.55; }
+.check-item .c-hint{ display:block; font-size:.84rem; color:var(--ink-soft); line-height:1.65; margin-top:2px; }
+.check-item.done{ background:var(--sky-pale); border-color:#bcdcee; }
+.check-item.done .c-name{ color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--pink); text-decoration-thickness:2px; }
+.check-actions{ display:flex; gap:9px; flex-wrap:wrap; margin-top:22px; }
+
+/* ---------- footer / toast ---------- */
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.92rem; }
+footer .hand{ font-family:"Yomogi",cursive; font-size:1.05rem; color:#4a7d94; margin:0 0 6px; }
+footer p{ margin:4px 0; }
+footer a{ color:#2f637c; font-weight:700; }
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translate(-50%,16px); opacity:0; pointer-events:none;
+  background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  padding:10px 22px; border-radius:999px; transition:opacity .2s ease, transform .2s ease; z-index:20;
+  max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; } html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg class="doodles" viewBox="0 0 170 125" aria-hidden="true">
+    <!-- 本の奥付ページ -->
+    <path d="M22 104 q-5-40 3-70 q30 7 50 0 q9 30 4 70 q-28-9-57 0Z" fill="#fffdf7" stroke="#5aa9c9" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M50 34 q-2 36 0 62" fill="none" stroke="#5aa9c9" stroke-width="3" stroke-linecap="round"/>
+    <path d="M31 52 h13 M31 64 h13 M31 76 h9" stroke="#a8d4e8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M58 52 h13 M58 64 h13 M58 76 h9" stroke="#f2b8cc" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- チェックの付箋 -->
+    <g transform="rotate(6 122 62)">
+      <rect x="98" y="34" width="52" height="56" rx="5" fill="#fde9a8" stroke="#e0b84e" stroke-width="2.5"/>
+      <path d="M108 56 l9 10 18-22" fill="none" stroke="#e07a9b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M108 80 h32" stroke="#d9b45c" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <path d="M140 14 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5-7.5 -7.5-2.5 7.5-2.5Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="92" cy="110" r="4" fill="#bfe3f2"/>
+    <circle cx="152" cy="104" r="3.5" fill="#f2b8cc"/>
+  </svg>
+  <div class="brandline">
+    <span class="brand">しおり｜本棚の奥の事件簿</span>
+  </div>
+  <h1><span class="hl-sky">奥付</span>を作って、<br><span class="hl-pink">入稿前</span>に確かめる。</h1>
+  <p class="lead">同人誌の最後のページに載せる奥付の文面を、3つの形式で作れます。空欄の項目は自然に省かれるので、載せたいものだけ入れてください。下のチェックリストで、入稿前に見落としやすい所も一緒に確かめられます。</p>
+</header>
+
+<div class="layout">
+  <!-- ===== 入力 ===== -->
+  <section class="panel form-panel" aria-labelledby="form-title">
+    <h2 id="form-title"><span class="num">1</span>奥付の材料を入れる</h2>
+    <p class="sub">入力するたびに、右の奥付がその場で変わります。</p>
+
+    <div class="sample-row">
+      <button type="button" class="btn sky small" id="sample-btn">サンプルを入れる</button>
+      <button type="button" class="btn small" id="clear-btn">入力を全部消す</button>
+    </div>
+
+    <form id="colophon-form" novalidate>
+      <label class="field">
+        <span class="lab">タイトル <span class="req">基本</span></span>
+        <input type="text" id="in-title" placeholder="例：星屑のしおり帖" autocomplete="off">
+      </label>
+
+      <div class="grid2">
+        <label class="field">
+          <span class="lab">発行日 <span class="req">基本</span></span>
+          <input type="text" id="in-date" placeholder="例：2026年12月20日" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="lab">版数 <span class="opt">任意</span></span>
+          <input type="text" id="in-edition" placeholder="例：初版" list="edition-list" autocomplete="off">
+          <datalist id="edition-list">
+            <option value="初版"></option>
+            <option value="第2版"></option>
+            <option value="第3版"></option>
+            <option value="増刷版"></option>
+          </datalist>
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span class="lab">サークル名 <span class="req">基本</span></span>
+          <input type="text" id="in-circle" placeholder="例：ほしぞら文庫" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="lab">著者名 <span class="req">基本</span></span>
+          <input type="text" id="in-author" placeholder="例：あおい" autocomplete="off">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="lab">連絡先 <span class="opt">任意</span></span>
+        <span class="hint">メール／Webサイト／SNSアカウントなど、読者が連絡できるものを1つで大丈夫です</span>
+        <input type="text" id="in-contact" placeholder="例：X（旧Twitter）@sample_circle" autocomplete="off">
+      </label>
+
+      <div class="grid2">
+        <label class="field">
+          <span class="lab">発行イベント名 <span class="opt">任意</span></span>
+          <input type="text" id="in-event" placeholder="例：冬の同人イベント" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="lab">価格 <span class="opt">任意</span></span>
+          <input type="text" id="in-price" placeholder="例：800円" autocomplete="off">
+        </label>
+      </div>
+
+      <label class="field">
+        <span class="lab">印刷所名 <span class="opt">任意</span></span>
+        <span class="hint">印刷所によっては奥付への記載が案内されている場合があります。入稿先の案内を確認してください</span>
+        <input type="text" id="in-printer" placeholder="例：○○印刷" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="lab">注意書き（無断転載禁止など）</span>
+        <select id="in-notice">
+          <option value="standard" selected>入れる（定型文）</option>
+          <option value="short">入れる（短く「無断転載禁止」だけ）</option>
+          <option value="none">入れない</option>
+        </select>
+      </label>
+    </form>
+
+    <div class="note-box">
+      <p><b>連絡先を載せたくないとき</b></p>
+      <p>一般論として、メールアドレスでなくても、SNSアカウントやWebサイトだけでも連絡先として機能します。本名や自宅住所を無理に載せる必要はありません。問い合わせ用に分けたアドレスやアカウントを用意するのも手です。ただし、印刷所やイベントによって奥付に必要な項目が指定されている場合があるので、その案内は確認してください。</p>
+    </div>
+
+    <p class="promise">入力した内容は、この画面の中だけで使います。外部に送信したり、保存したりしません。</p>
+  </section>
+
+  <!-- ===== 奥付プレビュー ===== -->
+  <section aria-labelledby="preview-title">
+    <h2 class="section-title" id="preview-title"><span class="num sky">2</span>できあがった奥付</h2>
+    <p class="sub">形式を切り替えて見比べられます。気に入った形式をコピーして、原稿の奥付ページに貼ってください。</p>
+
+    <div class="tabs" role="group" aria-label="奥付の形式">
+      <button type="button" class="tab" data-pattern="standard" aria-pressed="true">標準型</button>
+      <button type="button" class="tab pink-tab" data-pattern="simple" aria-pressed="false">シンプル型</button>
+      <button type="button" class="tab" data-pattern="oneline" aria-pressed="false">横書き一行型</button>
+    </div>
+
+    <div class="book-page">
+      <span class="sticky-note" id="sticky-note">標準型</span>
+      <p class="colophon-text" id="colophon-preview" aria-live="polite"></p>
+    </div>
+    <p class="pattern-note" id="pattern-note"></p>
+
+    <div class="copy-row">
+      <button type="button" class="btn sky small" data-copy="standard">標準型をコピー</button>
+      <button type="button" class="btn pink small" data-copy="simple">シンプル型をコピー</button>
+      <button type="button" class="btn small" data-copy="oneline">一行型をコピー</button>
+      <span class="char-count" id="char-count"></span>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 入稿前チェックリスト ===== -->
+<section class="panel check-panel" aria-labelledby="check-title">
+  <div class="check-head">
+    <div class="grow">
+      <h2 id="check-title"><span class="num">3</span>入稿前チェックリスト</h2>
+      <p class="sub" style="margin-bottom:0">確かめた項目にチェックを入れてください。未チェックの項目だけをコピーして、メモや付箋に残せます。</p>
+    </div>
+    <label class="field confirm-date" style="margin-bottom:0">
+      <span class="lab">印刷所の案内を確認した日</span>
+      <input type="date" id="in-confirm-date">
+    </label>
+  </div>
+
+  <p class="warn-box"><b>仕様の数値は、ここでは決めていません。</b>塗り足しの幅・解像度・色設定・ファイル形式などは印刷所ごとに違い、案内が変わることもあります。入稿する前に、<b>印刷所の最新案内を確認してください</b>。<span id="confirm-date-note"></span></p>
+
+  <div class="progress-row">
+    <span class="progress-label" id="progress-label" aria-live="polite"></span>
+    <div class="progress-bar" role="progressbar" id="progress-bar" aria-label="チェックの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <span class="progress-msg" id="progress-msg"></span>
+  </div>
+
+  <div id="check-groups"></div>
+
+  <div class="check-actions">
+    <button type="button" class="btn pink small" id="copy-unchecked">未チェック項目をコピー</button>
+    <button type="button" class="btn small" id="uncheck-all">全部チェックを外す</button>
+  </div>
+</section>
+
+<footer>
+  <p class="hand">最後のページまで、丁寧に。</p>
+  <p>創作の道具はほかにもあります。</p>
+  <p><a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+  <p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+var $ = function(id){ return document.getElementById(id); };
+var inputs = {
+  title: $("in-title"), date: $("in-date"), edition: $("in-edition"),
+  circle: $("in-circle"), author: $("in-author"), contact: $("in-contact"),
+  event: $("in-event"), price: $("in-price"), printer: $("in-printer"),
+  notice: $("in-notice"), confirmDate: $("in-confirm-date")
+};
+
+var SAMPLE = {
+  title: "星屑のしおり帖",
+  date: "2026年12月20日",
+  edition: "初版",
+  circle: "ほしぞら文庫",
+  author: "あおい",
+  contact: "X（旧Twitter）@sample_circle",
+  event: "冬の同人イベント",
+  price: "800円",
+  printer: "○○印刷",
+  notice: "standard"
+};
+
+var NOTICE_STANDARD = "※本書の一部または全部を、許可なく転載・複製・配布することを禁じます。";
+var NOTICE_SHORT = "無断転載禁止";
+
+var PATTERNS = {
+  standard: {
+    label: "標準型",
+    note: "項目に名前を付けた、いちばん分かりやすい形です。迷ったらこれで大丈夫です。"
+  },
+  simple: {
+    label: "シンプル型",
+    note: "タイトル・発行日・サークルと著者・連絡先を中心にした、すっきりした形です。"
+  },
+  oneline: {
+    label: "横書き一行型",
+    note: "奥付スペースが小さいときや、ページの下に一行で入れたいときの形です。"
+  }
+};
+var currentPattern = "standard";
+
+/* ---------- toast / copy ---------- */
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
+function copyText(text, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(doneMsg); }
+    catch(e){ toast("コピーできませんでした。長押しで選んでください"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  } else { fallback(); }
+}
+function esc(s){
+  return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function val(el){ return (el.value || "").trim(); }
+
+/* ---------- 奥付の生成 ---------- */
+function readValues(){
+  return {
+    title: val(inputs.title), date: val(inputs.date), edition: val(inputs.edition),
+    circle: val(inputs.circle), author: val(inputs.author), contact: val(inputs.contact),
+    event: val(inputs.event), price: val(inputs.price), printer: val(inputs.printer),
+    notice: inputs.notice.value
+  };
+}
+function hasAny(v){
+  return !!(v.title || v.date || v.circle || v.author || v.contact ||
+            v.event || v.price || v.printer || v.edition);
+}
+function circleAuthor(v){
+  if (v.circle && v.author) return v.circle + "（" + v.author + "）";
+  return v.circle || v.author;
+}
+
+function buildStandard(v){
+  var lines = [];
+  if (v.title) lines.push("『" + v.title + "』");
+  var rows = [];
+  if (v.date) rows.push("発行日　　" + v.date + (v.edition ? "　" + v.edition : ""));
+  else if (v.edition) rows.push("版数　　　" + v.edition);
+  if (v.event) rows.push("発行　　　" + v.event);
+  if (v.circle) rows.push("サークル　" + v.circle);
+  if (v.author) rows.push("著者　　　" + v.author);
+  if (v.contact) rows.push("連絡先　　" + v.contact);
+  if (v.price) rows.push("価格　　　" + v.price);
+  if (v.printer) rows.push("印刷　　　" + v.printer);
+  if (lines.length && rows.length) lines.push("");
+  lines = lines.concat(rows);
+  if (v.notice === "standard"){ lines.push("", NOTICE_STANDARD); }
+  else if (v.notice === "short"){ lines.push("", "※" + NOTICE_SHORT); }
+  return lines.join("\n");
+}
+
+function buildSimple(v){
+  var lines = [];
+  if (v.title) lines.push("『" + v.title + "』");
+  var head = [];
+  if (v.date) head.push(v.date + (v.edition ? " " + v.edition : ""));
+  else if (v.edition) head.push(v.edition);
+  if (v.event) head.push(v.event);
+  if (head.length) lines.push(head.join("／"));
+  var ca = circleAuthor(v);
+  if (ca) lines.push(ca);
+  if (v.contact) lines.push(v.contact);
+  var tail = [];
+  if (v.price) tail.push(v.price);
+  if (v.printer) tail.push("印刷：" + v.printer);
+  if (tail.length) lines.push(tail.join("／"));
+  if (v.notice === "standard"){ lines.push("", NOTICE_STANDARD); }
+  else if (v.notice === "short"){ lines.push("", "※" + NOTICE_SHORT); }
+  return lines.join("\n");
+}
+
+function buildOneline(v){
+  var parts = [];
+  if (v.title) parts.push("『" + v.title + "』");
+  if (v.date) parts.push(v.date + (v.edition ? " " + v.edition : ""));
+  else if (v.edition) parts.push(v.edition);
+  if (v.event) parts.push(v.event);
+  var ca = circleAuthor(v);
+  if (ca) parts.push(ca);
+  if (v.contact) parts.push(v.contact);
+  if (v.price) parts.push(v.price);
+  if (v.printer) parts.push("印刷：" + v.printer);
+  if (v.notice !== "none") parts.push(NOTICE_SHORT);
+  return parts.join("／");
+}
+
+var BUILDERS = { standard: buildStandard, simple: buildSimple, oneline: buildOneline };
+
+function renderPreview(){
+  var v = readValues();
+  var preview = $("colophon-preview");
+  $("sticky-note").textContent = PATTERNS[currentPattern].label;
+  $("pattern-note").textContent = PATTERNS[currentPattern].note;
+
+  if (!hasAny(v)){
+    preview.innerHTML = '<span class="colophon-empty">タイトルやサークル名を入れると、ここに奥付ができます。<br>まずはサンプルボタンからどうぞ。</span>';
+    $("char-count").textContent = "";
+    return;
+  }
+  var text = BUILDERS[currentPattern](v);
+  var html = esc(text);
+  if (v.title){
+    html = html.replace("『" + esc(v.title) + "』",
+      '<span class="c-title">『' + esc(v.title) + "』</span>");
+  }
+  html = html.replace(esc(NOTICE_STANDARD),
+    '<span class="c-notice">' + esc(NOTICE_STANDARD) + "</span>");
+  preview.innerHTML = html;
+  $("char-count").textContent = PATTERNS[currentPattern].label + "・" + text.length + "字";
+}
+
+/* ---------- チェックリスト ---------- */
+var CHECK_GROUPS = [
+  {
+    name: "サイズとページ", tagClass: "legend-sky",
+    items: [
+      { name: "判型（仕上がりサイズ）を確認した",
+        hint: "A5・B5など、作る本のサイズと原稿のサイズが合っているか。印刷所のテンプレートがある場合はそれに合わせます。" },
+      { name: "塗り足し（裁ち落とし）を付けた",
+        hint: "ページの端まで絵や色がある場合、仕上がりより外側まで描いておく部分です。必要な幅は印刷所の案内で確認してください。" },
+      { name: "表紙と本文のページ数が合っている",
+        hint: "表紙は表・裏あわせて4ページ分、本文は入稿するページ数と注文内容が合っているか数え直します。" },
+      { name: "ノンブル（ページ番号）が入っている",
+        hint: "ページの順番が分かる番号です。目立たせたくない場合の置き方（隠しノンブルなど）も印刷所の案内で確認できます。" }
+    ]
+  },
+  {
+    name: "データとファイル", tagClass: "legend-pink",
+    items: [
+      { name: "解像度を確認した",
+        hint: "カラーとモノクロで必要な解像度が違う場合があります。数値は印刷所の案内に合わせてください。" },
+      { name: "ファイル形式が印刷所の指定どおり",
+        hint: "PDF・PSDなど、受け付けている形式は印刷所ごとに違います。統合やレイヤーの扱いも案内で確認を。" },
+      { name: "ファイル名が指定どおり／ページ順が分かる",
+        hint: "指定の付け方がある印刷所もあります。指定がなくても、表紙・本文の何ページ目か分かる名前にしておくと安心です。" },
+      { name: "色設定（RGB／CMYK）が印刷所の指示どおり",
+        hint: "どちらで入稿するかは印刷所の指示に従ってください。画面の色と印刷の色は、少し違って見えることがあります。" }
+    ]
+  },
+  {
+    name: "文字と最終確認", tagClass: "legend-sky",
+    items: [
+      { name: "フォントの埋め込み／アウトライン化を確認した",
+        hint: "使ったフォントが印刷所で化けないための処理です。方法は印刷所の案内に合わせて確認してください。" },
+      { name: "奥付ページがある",
+        hint: "発行日・サークル名・著者名・連絡先・印刷所名など、載せる項目がそろっているか。上の奥付メーカーで作れます。" },
+      { name: "PDF（入稿データ）を開いて全ページ見た",
+        hint: "画像の欠け・文字化け・ページの抜けや順番違いがないか、最初から最後まで一度通して見ます。" },
+      { name: "入稿締切と納品日・搬入方法を確認した",
+        hint: "イベント合わせの場合は、締切と搬入の方法・時刻まで含めて、印刷所とイベント両方の案内を確認します。" }
+    ]
+  }
+];
+
+var checkBoxes = []; /* {input, name, itemEl} */
+
+function renderChecklist(){
+  var box = $("check-groups");
+  box.innerHTML = "";
+  checkBoxes = [];
+  CHECK_GROUPS.forEach(function(group){
+    var fs = document.createElement("fieldset");
+    var legend = document.createElement("legend");
+    legend.innerHTML = '<span class="legend-tag ' + group.tagClass + '">' + esc(group.name) + "</span>";
+    fs.appendChild(legend);
+    var ul = document.createElement("ul");
+    ul.className = "check-list";
+    group.items.forEach(function(item){
+      var li = document.createElement("li");
+      var label = document.createElement("label");
+      label.className = "check-item";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      var body = document.createElement("span");
+      body.className = "c-body";
+      body.innerHTML = '<span class="c-name">' + esc(item.name) + "</span>" +
+                       '<span class="c-hint">' + esc(item.hint) + "</span>";
+      label.appendChild(cb);
+      label.appendChild(body);
+      li.appendChild(label);
+      ul.appendChild(li);
+      var entry = { input: cb, name: item.name, itemEl: label };
+      checkBoxes.push(entry);
+      cb.addEventListener("change", function(){
+        label.classList.toggle("done", cb.checked);
+        renderProgress();
+      });
+    });
+    fs.appendChild(ul);
+    box.appendChild(fs);
+  });
+  renderProgress();
+}
+
+function renderProgress(){
+  var total = checkBoxes.length;
+  var done = checkBoxes.filter(function(c){ return c.input.checked; }).length;
+  $("progress-label").textContent = done + "／" + total + " 完了";
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $("progress-fill").style.width = pct + "%";
+  $("progress-bar").setAttribute("aria-valuenow", String(pct));
+  $("progress-msg").textContent =
+    done === 0 ? "ひとつずつ、確かめていきましょう。" :
+    done === total ? "全部確かめました。おつかれさまでした。" :
+    "あと " + (total - done) + " 項目です。";
+}
+
+/* ---------- 確認日 ---------- */
+function formatDateJP(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return "";
+  return m[1] + "年" + Number(m[2]) + "月" + Number(m[3]) + "日";
+}
+function renderConfirmDate(){
+  var jp = formatDateJP(inputs.confirmDate.value);
+  $("confirm-date-note").textContent = jp
+    ? "（案内を確認した日：" + jp + "）"
+    : "確認した日を入れると、ここに残せます。";
+}
+function setToday(){
+  var now = new Date();
+  var mm = String(now.getMonth() + 1).padStart(2, "0");
+  var dd = String(now.getDate()).padStart(2, "0");
+  inputs.confirmDate.value = now.getFullYear() + "-" + mm + "-" + dd;
+  renderConfirmDate();
+}
+
+/* ---------- events ---------- */
+Object.keys(inputs).forEach(function(k){
+  if (k === "confirmDate") return;
+  inputs[k].addEventListener("input", renderPreview);
+  inputs[k].addEventListener("change", renderPreview);
+});
+inputs.confirmDate.addEventListener("change", renderConfirmDate);
+inputs.confirmDate.addEventListener("input", renderConfirmDate);
+
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    currentPattern = tab.getAttribute("data-pattern");
+    document.querySelectorAll(".tab").forEach(function(t){
+      t.setAttribute("aria-pressed", String(t === tab));
+    });
+    renderPreview();
+  });
+});
+
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var v = readValues();
+    if (!hasAny(v)){
+      toast("先にタイトルやサークル名を入れてください");
+      return;
+    }
+    var pattern = btn.getAttribute("data-copy");
+    copyText(BUILDERS[pattern](v), PATTERNS[pattern].label + "の奥付をコピーしました");
+  });
+});
+
+function fillSample(silent){
+  inputs.title.value = SAMPLE.title;
+  inputs.date.value = SAMPLE.date;
+  inputs.edition.value = SAMPLE.edition;
+  inputs.circle.value = SAMPLE.circle;
+  inputs.author.value = SAMPLE.author;
+  inputs.contact.value = SAMPLE.contact;
+  inputs.event.value = SAMPLE.event;
+  inputs.price.value = SAMPLE.price;
+  inputs.printer.value = SAMPLE.printer;
+  inputs.notice.value = SAMPLE.notice;
+  renderPreview();
+  if (!silent) toast("サンプルを入れました。自分の本の内容に書き換えて使えます");
+}
+$("sample-btn").addEventListener("click", function(){ fillSample(false); });
+$("clear-btn").addEventListener("click", function(){
+  ["title","date","edition","circle","author","contact","event","price","printer"].forEach(function(k){
+    inputs[k].value = "";
+  });
+  renderPreview();
+  toast("入力を消しました");
+});
+$("colophon-form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+$("copy-unchecked").addEventListener("click", function(){
+  var rest = checkBoxes.filter(function(c){ return !c.input.checked; });
+  var done = checkBoxes.length - rest.length;
+  var v = readValues();
+  var jp = formatDateJP(inputs.confirmDate.value);
+  var lines = [];
+  lines.push("入稿前チェック" + (v.title ? "『" + v.title + "』" : "") +
+             "（" + done + "／" + checkBoxes.length + " 完了）");
+  if (jp) lines.push("印刷所の案内を確認した日：" + jp);
+  lines.push("");
+  if (!rest.length){
+    lines.push("未チェックの項目はありません。全部確かめました。");
+  } else {
+    lines.push("まだ確かめていない項目：");
+    rest.forEach(function(c){ lines.push("・" + c.name); });
+  }
+  lines.push("");
+  lines.push("※仕様の数値は印刷所ごとに違います。印刷所の最新案内を確認してください。");
+  copyText(lines.join("\n"),
+    rest.length ? "未チェック " + rest.length + " 項目をコピーしました"
+                : "チェック結果をコピーしました");
+});
+
+$("uncheck-all").addEventListener("click", function(){
+  checkBoxes.forEach(function(c){
+    c.input.checked = false;
+    c.itemEl.classList.remove("done");
+  });
+  renderProgress();
+  toast("チェックを全部外しました");
+});
+
+/* ---------- init: サンプルで即デモ ---------- */
+renderChecklist();
+setToday();
+fillSample(true);
+})();
+</script>
+</body>
+</html>
