@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:36 -->
+<!-- 更新：2026/12/14 21:50 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -334,7 +334,7 @@ $("result-area").innerHTML=
 '<p class="tomorrow">'+esc(f.tomorrow)+'</p>'+
 '<div class="share-actions"><a class="btn pink" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button><button type="button" class="btn pink" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>'+
 '</div>';
-lastShare="今日の創作占い（"+dateLabel+"）\n創作運：しおり5枚中"+f.score+"枚\nラッキーアイテム："+f.lucky[0]+"\n小さなクエスト："+f.quest+"\n"+PAGE_URL+"\n#本棚の奥の事件簿 #創作占い";
+lastShare="今日の創作占い（"+dateLabel+"）\n創作運：しおり5枚中"+f.score+"枚\nラッキーアイテム："+f.lucky[0]+"\n小さなクエスト："+f.quest+"\n"+PAGE_URL+"\n#ほんおく事件簿 #創作占い";
 wireShare(function(){return lastShare;});
 }
 $("draw").addEventListener("click",draw);
