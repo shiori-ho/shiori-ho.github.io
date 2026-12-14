@@ -1,0 +1,353 @@
+<!-- 更新：2026/12/14 21:12 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="6つの質問で、あなたの締切との付き合い方が分かる無料診断。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>締切との付き合い方診断｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{max-width:40em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:132px;pointer-events:none}
+@media(max-width:640px){.doodles{width:84px;top:6px}.lead{padding-right:58px}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px;margin-top:24px}
+.notice{margin:0;font-size:.9rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c}
+.bar{height:14px;background:#fff;border:2px solid #d9e6ec;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink));border-radius:999px;transition:width .3s ease}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.55;margin:0 0 18px}
+.opts{display:grid;gap:11px}
+.opt{text-align:left;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);transition:transform .12s ease,border-color .12s ease}
+.opt:hover{border-color:var(--pink);transform:translateY(-1px) rotate(-.2deg)}
+.opt b{color:var(--pink);font-family:"Zen Maru Gothic",sans-serif;margin-right:8px}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.hint{font-size:.86rem;color:var(--soft)}
+.result-card{position:relative;background:linear-gradient(160deg,var(--pink-pale),var(--sky-pale));border:2px solid #eda9c0;border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:30px 24px 24px;text-align:center;overflow:hidden}
+.result-card::before{content:"";position:absolute;top:0;right:30px;width:32px;height:56px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:.85}
+.result-card::after{content:"✦ ✦ ✦";position:absolute;left:18px;top:14px;color:var(--sky);letter-spacing:6px;font-size:.9rem}
+.result-meta{font-family:"Yomogi",cursive;color:#a04a68;font-size:1.05rem;margin:0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.35;margin:6px 0}
+.catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c;margin:0}
+.result-desc{text-align:left;max-width:36em;margin:16px auto 0}
+.stats{margin:18px auto 0;max-width:36em;background:#fff;border:2px dashed #eda9c0;border-radius:18px;padding:14px 17px;text-align:left}
+.stats .big{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.5rem;color:#a04a68}
+.stats p{margin:0}
+.stats .note{font-size:.84rem;color:var(--soft);margin-top:4px}
+.rarity{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.8rem;color:#fff;background:var(--sky);border-radius:999px;padding:1px 12px;margin-left:8px;vertical-align:middle}
+.radar-wrap{margin:18px auto 0;max-width:340px}
+.radar-wrap svg{width:100%;height:auto;display:block}
+.second{margin:14px auto 0;max-width:36em;text-align:left;background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 14px}
+.second p{margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:15px 17px}
+.mini h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 6px;color:#a04a68}
+.mini p,.mini ul{margin:0}
+.mini ul{padding-left:1.2em}
+.today{margin-top:14px;background:#fff;border:2px dashed #a8d4e8;border-radius:18px;padding:15px 17px;text-align:left}
+.today h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 4px;color:#2f637c}
+.today p{margin:0}
+.reco{margin-top:22px;text-align:left}
+.reco h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1.12rem;margin:0 0 10px}
+.reco-list{display:grid;gap:11px}
+.reco-item{display:block;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);text-decoration:none}
+.reco-item:hover{border-color:var(--pink)}
+.reco-item .tag{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.78rem;color:#fff;background:var(--sky);border-radius:999px;padding:1px 10px;margin-right:8px}
+.reco-item .tag.paid{background:var(--pink)}
+.reco-item .name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.reco-item .why{display:block;color:var(--soft);font-size:.92rem;margin-top:2px}
+.price{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#a04a68}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer .hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#a04a68}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<circle cx="66" cy="58" r="42" fill="#fffdf7" stroke="#5aa9c9" stroke-width="3"/>
+<path d="M66 58 L66 32 M66 58 L86 68" stroke="#e07a9b" stroke-width="4" stroke-linecap="round"/>
+<circle cx="66" cy="58" r="4" fill="#5aa9c9"/>
+<path d="M52 8 h28" stroke="#5aa9c9" stroke-width="4" stroke-linecap="round"/>
+<path d="M128 22 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5-7.5 -7.5-2.5 7.5-2.5Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="24" cy="96" r="5" fill="#bfe3f2"/><circle cx="134" cy="92" r="4" fill="#f2b8cc"/>
+</svg>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1>締切との付き合い方診断<br><span class="hl">あなたは、どのタイプ？</span></h1>
+<p class="lead">6つの質問に答えると、締切との付き合い方の傾向と、合うかもしれない道具をご案内します。直感で選んで大丈夫です。</p>
+</header>
+
+<section class="panel" id="quiz-panel" aria-labelledby="quiz-title">
+<h2 id="quiz-title" hidden>診断の質問</h2>
+<p class="notice">この診断は、医療・心理検査の本物ではなく、楽しむための娯楽診断です。結果は「今の傾向の目安」として、気楽に受け取ってください。回答はこの画面の中だけで使い、外部に送信されません。</p>
+<div style="height:18px"></div>
+<div class="progress-row"><span id="progress-label">質問 1 / 6</span><span aria-hidden="true">✦</span></div>
+<div class="bar" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bar"><i id="bar-fill"></i></div>
+<div id="question-area" aria-live="polite"></div>
+<div class="navrow">
+<button type="button" class="btn sky" id="back" disabled>← ひとつ戻る</button>
+<span class="hint">選ぶと自動で次へ進みます</span>
+</div>
+</section>
+
+<section class="panel" id="result-panel" hidden aria-labelledby="result-title">
+<h2 id="result-title" hidden>診断結果</h2>
+<div id="result-area" aria-live="polite"></div>
+</section>
+
+<footer>
+<p class="hand">締切は、味方にできると心強い。</p>
+<p>道具の選び方に迷ったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>もどうぞ。まずは<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」（¥0）</a>から試せます。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* タイプ定義 */
+var TYPES={
+mae:{name:"前倒し職人タイプ",catch:"早めに動いて、余裕を作る人",
+desc:"締切が決まったら早めに着手し、予備の時間を確保しておくのが得意なタイプです。最後に慌てず、仕上げや見直しに時間を使えるのが持ち味です。",
+strengths:["締切前に余裕を作れる","見直しや仕上げに時間を使える","予定が崩れても吸収しやすい"],
+stumble:"前倒しが進むほど、つい予定を詰め込みすぎて息切れすることがあります。余裕は「空けておくもの」と決めておくと、持ち味が活きやすくなります。",
+today:"締切から逆算して、「今日の分」と「予備の日」を1つずつカレンダーに置いてみる（5分）。",
+compat:{type:"sprint",why:"前倒し職人の余裕とスプリンターの仕上げ力が合わさると、締切前に完成度をもう一段上げられます。"},
+free:[{name:"締切逆算ミニ",url:"https://shiori-ho.github.io/deadline-calc/",why:"締切から逆算して、着手日と予備の日を見える形にするのに合うかも。"},{name:"公募・応募チェックリスト",url:"https://shiori-ho.github.io/submission-check/",why:"応募条件を早めに確認して、余裕のある準備に役立つかも。"}],
+booth:{name:"創作プロジェクト管理ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390594",why:"作品ごとの進み具合や予定を、一覧で見渡せる道具です。"}},
+sprint:{name:"締切スプリンタータイプ",catch:"期限が近づくと、集中力が跳ね上がる人",
+desc:"締切や発表の場があると、驚くほどの集中力で仕上げられるタイプです。短時間で決断して進めるのが得意で、完成まで持っていく推進力があります。",
+strengths:["締切前の集中力と決断力","短時間で形にするのが得意","完成させる推進力がある"],
+stumble:"締切が遠いと着手が遅れがちで、最後に作業が重なることがあります。締切から逆算して小さな中間目標を置くと、スプリントが楽になるかもしれません。",
+today:"締切までの残りを書き出し、今日やることを1つだけ決めて5分だけ始めてみる。",
+compat:{type:"mae",why:"前倒し職人の早めの着手が、スプリンターの最後の集中を支えてくれます。"},
+free:[{name:"締切逆算ミニ",url:"https://shiori-ho.github.io/deadline-calc/",why:"締切から逆算して、今日の分量を見える形にするのに合うかも。"},{name:"今日の創作クエスト",url:"https://shiori-ho.github.io/today-quest/",why:"使える時間に合わせた小さなタスクで、着手のきっかけを作れます。"}],
+booth:{name:"お品書き・値札メーカー",price:"¥300",url:"https://shiorihondana.booth.pm/items/9390765",why:"イベント直前のお品書きや値札作りを、短時間で済ませる道具です。"}},
+kotsu:{name:"コツコツ積み上げタイプ",catch:"毎日の少しずつが、大きな力になる人",
+desc:"毎日少しずつ進めることで、着実に完成へ近づけるタイプです。無理のないペースを守れる分、長丁場の作品でも息切れしにくいのが強みです。",
+strengths:["継続する力がある","無理のないペースを守れる","進み具合を把握しやすい"],
+stumble:"ペースが崩れた日に「遅れてしまった」と感じやすいことがあります。1日休んでも積み上げは消えないので、翌日に小さく再開できれば大丈夫です。",
+today:"今日の分を5分でできる大きさに分けて、1つだけ終えて印をつけてみる。",
+compat:{type:"nami",why:"コツコツ型の安定した土台に、波乗り型の勢いが乗ると進みが加速します。"},
+free:[{name:"今日の創作クエスト",url:"https://shiori-ho.github.io/today-quest/",why:"今日の分を小さなタスクにして、積み上げやすくするのに合うかも。"},{name:"文字数・読了時間カウンター",url:"https://shiori-ho.github.io/text-counter/",why:"積み上がった分量を見える形にして、続ける力に変えられます。"}],
+booth:{name:"創作プロジェクト管理ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390594",why:"日々の進み具合や予定を、一覧で見渡せる道具です。"}},
+nami:{name:"気分波乗りタイプ",catch:"波に乗れた日に、大きく進む人",
+desc:"気分や調子の波に合わせて進め方を変え、乗れた日には大きく進めるタイプです。無理に型にはめない分、発想が自由で、作品に勢いが出やすいのが持ち味です。",
+strengths:["波に乗れた日の推進力が大きい","進め方を柔軟に変えられる","発想が自由で勢いがある"],
+stumble:"波が来ない日が続くと、締切が近づいて焦ることがあります。気分に合わせて選べる小さなタスクを用意しておくと、波待ちの日も少し進められます。",
+today:"「気分が乗る日用」と「乗らない日用」のタスクを1つずつ書き出してみる（5分）。",
+compat:{type:"kotsu",why:"波乗り型の勢いに、コツコツ型の安定したペースが合わさると締切に強くなります。"},
+free:[{name:"今日の創作クエスト",url:"https://shiori-ho.github.io/today-quest/",why:"使える時間と気分に合わせた小さなタスクを選ぶのに合うかも。"},{name:"創作お題メーカー",url:"https://shiori-ho.github.io/idea-generator/",why:"波のきっかけが欲しい日に、お題を1つ引いてみるのもおすすめです。"}],
+booth:{name:"プロット構成ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390480",why:"波に乗って生まれた場面を並べ替えて、物語の流れに組み立てる道具です。"}},
+kyusai:{name:"巻き返し上手タイプ",catch:"崩れても、立て直して間に合わせる人",
+desc:"予定が崩れても、残りを並べ直して優先順位を組み替えるのが得意なタイプです。想定外が起きても慌てず、現実的な着地点を見つけられるのが強みです。",
+strengths:["予定の組み替えが柔軟","優先順位の付け直しが得意","想定外でも着地点を見つけられる"],
+stumble:"立て直しが得意な分、最初から余裕を少なめに見積もりがちです。予備の日を1つ先に置いておくと、巻き返しの負担が軽くなるかもしれません。",
+today:"残りの作業を書き出し、「やる・後回し・やらない」に分けてみる（5分）。",
+compat:{type:"mae",why:"前倒し職人の予備の時間が、巻き返し上手の組み替えをさらに楽にしてくれます。"},
+free:[{name:"締切逆算ミニ",url:"https://shiori-ho.github.io/deadline-calc/",why:"残り時間から逆算して、組み替え後の分量を確かめるのに合うかも。"},{name:"今日の創作クエスト",url:"https://shiori-ho.github.io/today-quest/",why:"残りを小さなタスクに分けて、一つずつ片付けるきっかけに。"}],
+booth:{name:"創作プロジェクト管理ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390594",why:"残りの作業や予定を一覧で見渡し、組み替えを楽にする道具です。"}}
+};
+var TYPE_ORDER=["mae","sprint","kotsu","nami","kyusai"];
+var AXES={mae:"前倒し力",sprint:"瞬発力",kotsu:"継続力",nami:"波乗り力",kyusai:"立て直し力"};
+/* 質問: 各選択肢 s はタイプ別スコア（主3点・副1点） */
+var QUESTIONS=[
+{q:"締切が決まったとき、最初にすることは？",opts:[
+{t:"締切日をメモして、近づいたら本気を出す",s:{sprint:3,nami:1}},
+{t:"毎日少しずつ進める分量を決める",s:{kotsu:3,mae:1}},
+{t:"まず気分が乗る部分から触ってみる",s:{nami:3,sprint:1}},
+{t:"すぐ着手して、早めに進めておく",s:{mae:3,kotsu:1}}]},
+{q:"作業が止まってしまったときは？",opts:[
+{t:"小さな一歩に分けて、そっと再開する",s:{kotsu:3,kyusai:1}},
+{t:"場所や音楽を変えて、気分を切り替える",s:{nami:3,sprint:1}},
+{t:"できるところから拾って、立て直す",s:{kyusai:3,kotsu:1}},
+{t:"残り時間を見て、集中スイッチを入れる",s:{sprint:3,kyusai:1}}]},
+{q:"理想の進み方に近いのは？",opts:[
+{t:"波に乗れた日に、大きく進む",s:{nami:3,sprint:1}},
+{t:"予定が崩れても、巻き返して間に合わせる",s:{kyusai:3,mae:1}},
+{t:"締切前に余裕を持って終わらせる",s:{mae:3,kotsu:1}},
+{t:"毎日コツコツ、積み上がっていく",s:{kotsu:3,mae:1}}]},
+{q:"予定が崩れてしまったら？",opts:[
+{t:"予備の時間（バッファ）で吸収する",s:{mae:3,kotsu:1}},
+{t:"残り時間で、やることを絞り込む",s:{sprint:3,nami:1}},
+{t:"気分が向く部分から手をつけ直す",s:{nami:3,mae:1}},
+{t:"残りを並べ直して、順番を組み替える",s:{kyusai:3,sprint:1}}]},
+{q:"締切前日の様子に近いのは？",opts:[
+{t:"残りを小さく分けて、一つずつ片付けている",s:{kyusai:3,kotsu:1}},
+{t:"ほぼ終わっていて、最終確認をしている",s:{mae:3,kotsu:1}},
+{t:"いつものペースで、最後の積み上げをしている",s:{kotsu:3,mae:1}},
+{t:"集中力が高まって、一気に仕上げている",s:{sprint:3,kyusai:1}}]},
+{q:"どんな仕組みがあると助かる？",opts:[
+{t:"今日やることが、すぐ決まる仕組み",s:{sprint:3,nami:1}},
+{t:"気分に合わせて選べる、小さなタスク",s:{nami:3,kyusai:1}},
+{t:"締切から逆算して、早めに動ける仕組み",s:{mae:3,kotsu:1}},
+{t:"進み具合が見えて、続けやすい仕組み",s:{kotsu:3,mae:1}}]}
+];
+/* 判定: 最高スコア。同点時は、最後の質問で点が入ったタイプを優先し、それでも同点なら TYPE_ORDER の順 */
+function rankTypes(answers){
+var scores={};TYPE_ORDER.forEach(function(k){scores[k]=0;});
+answers.forEach(function(a,i){var s=QUESTIONS[i].opts[a].s;Object.keys(s).forEach(function(k){scores[k]+=s[k];});});
+var last=QUESTIONS[QUESTIONS.length-1].opts[answers[answers.length-1]].s;
+var ranked=TYPE_ORDER.slice().sort(function(a,b){
+if(scores[b]!==scores[a])return scores[b]-scores[a];
+var la=last[a]||0,lb=last[b]||0;
+if(lb!==la)return lb-la;
+return TYPE_ORDER.indexOf(a)-TYPE_ORDER.indexOf(b);
+});
+return{type:ranked[0],second:ranked[1],ranked:ranked,scores:scores};
+}
+function diagnose(answers){var r=rankTypes(answers);return{type:r.type,second:r.second,scores:r.scores};}
+/* 全回答パターン（4^6=4096通り）での分布。実在の調査人数ではなく、回答パターンの分布です */
+function distribution(){
+var counts={};TYPE_ORDER.forEach(function(k){counts[k]=0;});
+var total=0;
+for(var n=0;n<4096;n++){
+var a=[],x=n;
+for(var i=0;i<QUESTIONS.length;i++){a.push(x%4);x=Math.floor(x/4);}
+counts[diagnose(a).type]++;total++;
+}
+var pct={};TYPE_ORDER.forEach(function(k){pct[k]=counts[k]/total*100;});
+return{counts:counts,total:total,pct:pct};
+}
+function rarityLabel(pct){
+if(pct<10)return"とても珍しいタイプ";
+if(pct<15)return"珍しいタイプ";
+if(pct<25)return"ほどよくいるタイプ";
+return"多めのタイプ";
+}
+/* レーダー用の軸値（0〜100）: 各軸の理論上の最大スコアで割る */
+function axisValues(scores){
+var max={};TYPE_ORDER.forEach(function(k){max[k]=0;});
+QUESTIONS.forEach(function(q){
+TYPE_ORDER.forEach(function(k){
+var m=0;q.opts.forEach(function(o){if((o.s[k]||0)>m)m=o.s[k]||0;});
+max[k]+=m;
+});
+});
+var vals={};
+TYPE_ORDER.forEach(function(k){vals[k]=max[k]?Math.min(100,Math.max(0,scores[k]/max[k]*100)):0;});
+return vals;
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={TYPES:TYPES,QUESTIONS:QUESTIONS,TYPE_ORDER:TYPE_ORDER,AXES:AXES,diagnose:diagnose,rankTypes:rankTypes,distribution:distribution,rarityLabel:rarityLabel,axisValues:axisValues};}
+
+if(typeof document!=="undefined"){
+var $=function(id){return document.getElementById(id);};
+var answers=[],current=0,toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2400);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function copyText(text){
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("結果をコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("結果をコピーしました");},fallback);}else{fallback();}
+}
+function radarSvg(vals){
+var cx=170,cy=150,R=95;
+function pt(i,r){var ang=-Math.PI/2+i*2*Math.PI/5;return[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];}
+function poly(r){return TYPE_ORDER.map(function(k,i){var p=pt(i,r);return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");}
+var grid=[1,2/3,1/3].map(function(f){return '<polygon points="'+poly(R*f)+'" fill="none" stroke="#d9e6ec" stroke-width="1.5"/>';}).join("");
+var spokes=TYPE_ORDER.map(function(k,i){var p=pt(i,R);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#d9e6ec" stroke-width="1.5"/>';}).join("");
+var data=TYPE_ORDER.map(function(k,i){var p=pt(i,R*vals[k]/100);return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
+var dots=TYPE_ORDER.map(function(k,i){var p=pt(i,R*vals[k]/100);return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="#e07a9b"/>';}).join("");
+var labels=TYPE_ORDER.map(function(k,i){
+var p=pt(i,R+26);
+var anchor=Math.abs(p[0]-cx)<12?"middle":(p[0]>cx?"start":"end");
+return '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+5).toFixed(1)+'" text-anchor="'+anchor+'" font-size="14" font-weight="700" fill="#2f637c" font-family="Zen Maru Gothic,sans-serif">'+esc(AXES[k])+" "+Math.round(vals[k])+"</text>";
+}).join("");
+return '<svg viewBox="0 0 340 300" role="img" aria-label="5つの力のレーダーチャート">'+grid+spokes+
+'<polygon points="'+data+'" fill="rgba(90,169,201,.35)" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>'+dots+labels+"</svg>";
+}
+function renderQuestion(){
+var q=QUESTIONS[current];
+$("progress-label").textContent="質問 "+(current+1)+" / "+QUESTIONS.length;
+$("bar").setAttribute("aria-valuenow",String(current));
+$("bar-fill").style.width=(current/QUESTIONS.length*100)+"%";
+$("back").disabled=(current===0);
+var marks=["A","B","C","D"];
+$("question-area").innerHTML='<p class="qtext">'+esc(q.q)+'</p><div class="opts">'+
+q.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'"><b>'+marks[i]+'</b>'+esc(o.t)+'</button>';}).join("")+"</div>";
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
+b.addEventListener("click",function(){
+answers[current]=Number(b.getAttribute("data-i"));
+if(current<QUESTIONS.length-1){current++;renderQuestion();}
+else{showResult();}
+});
+});
+}
+function showResult(){
+var r=diagnose(answers),t=TYPES[r.type];
+var dist=distribution(),pct=dist.pct[r.type];
+var pctText=pct.toFixed(1),per100=Math.round(pct);
+var second=TYPES[r.second],compat=TYPES[t.compat.type];
+$("quiz-panel").hidden=true;
+$("result-panel").hidden=false;
+var freeHtml=t.free.map(function(f){
+return '<a class="reco-item" href="'+f.url+'"><span class="tag">無料ツール</span><span class="name">'+esc(f.name)+'</span><span class="why">'+esc(f.why)+'</span></a>';
+}).join("");
+var boothHtml='<a class="reco-item" href="'+t.booth.url+'"><span class="tag paid">BOOTH</span><span class="name">'+esc(t.booth.name)+'</span> <span class="price">'+esc(t.booth.price)+'</span><span class="why">'+esc(t.booth.why)+'</span></a>';
+var sampleHtml='<a class="reco-item" href="https://shiorihondana.booth.pm/items/9306055"><span class="tag">無料</span><span class="name">無料お試し版サンプル集</span> <span class="price">¥0</span><span class="why">まずは無料サンプルで、道具の雰囲気を試してみてください。</span></a>';
+$("result-area").innerHTML=
+'<div class="result-card">'+
+'<p class="result-meta">✦ あなたの締切との付き合い方は ✦</p>'+
+'<p class="result-name">'+esc(t.name)+'</p>'+
+'<p class="catch">'+esc(t.catch)+'</p>'+
+'<p class="result-desc">'+esc(t.desc)+'</p>'+
+'<div class="stats"><p><span class="big">'+pctText+'%</span><span class="rarity">'+esc(rarityLabel(pct))+'</span></p>'+
+'<p>この診断の全回答パターン（4,096通り）の中で、このタイプになる割合です。100人いたら約'+per100+'人くらいの換算になります（回答パターンの分布からの換算で、実在の調査人数ではありません）。</p></div>'+
+'<div class="radar-wrap">'+radarSvg(axisValues(r.scores))+'</div>'+
+'<div class="second"><p><strong>2位のタイプ：'+esc(second.name)+'</strong>（'+esc(second.catch)+'）。場面によっては、こちらの力も顔を出すかもしれません。</p>'+
+'<p style="margin-top:6px"><strong>相性のいいタイプ：'+esc(compat.name)+'</strong>。'+esc(t.compat.why)+'</p></div>'+
+'<div class="grid">'+
+'<div class="mini"><h3>強み</h3><ul>'+t.strengths.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul></div>"+
+'<div class="mini"><h3>つまずきやすい場面</h3><p>'+esc(t.stumble)+"</p></div>"+
+"</div>"+
+'<div class="today"><h3>今日の一手（5分）</h3><p>'+esc(t.today)+"</p></div>"+
+"</div>"+
+'<div class="reco"><h3>あなたに合うかもしれない道具</h3><div class="reco-list">'+freeHtml+boothHtml+sampleHtml+"</div></div>"+
+'<div class="actions">'+
+'<button type="button" class="btn pink" id="copy-result">結果をコピーする</button>'+
+'<button type="button" class="btn sky" id="retry">もう一度診断する</button>'+
+"</div>";
+$("copy-result").addEventListener("click",function(){
+copyText("締切との付き合い方診断の結果は「"+t.name+"」でした（全回答パターンでの割合 "+pctText+"%）。"+t.catch+"。あなたはどのタイプ？ https://shiori-ho.github.io/deadline-diagnosis/");
+});
+$("retry").addEventListener("click",function(){
+answers=[];current=0;
+$("result-panel").hidden=true;
+$("quiz-panel").hidden=false;
+renderQuestion();
+window.scrollTo({top:0,behavior:"smooth"});
+});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+$("back").addEventListener("click",function(){if(current>0){current--;renderQuestion();}});
+renderQuestion();
+}
+</script>
+</body>
+</html>
