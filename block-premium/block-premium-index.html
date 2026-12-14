@@ -1,0 +1,184 @@
+<!-- 更新：2026/12/15 04:36 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="創作の詰まりポイント診断プレミアム。しおり｜本棚の奥の事件簿の無料プレミアム診断。">
+<link rel="icon" href="data:,">
+<title>創作の詰まりポイント診断プレミアム｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--pink:#e07a9b;--pink-soft:#fde3ec;--gold:#8a6d2f;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:48px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+.top-link{display:inline-block;margin-bottom:14px;color:#2f637c;font-weight:700}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.premium{color:#7a5a12;background:#fff3cf;border-color:var(--gold);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;letter-spacing:.08em}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:.05em .1em}
+.lead{max-width:42em;color:var(--soft)}
+.panel{background:var(--paper);border:2px solid var(--gold);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.10);padding:22px;margin-top:24px}
+.notice{font-size:.9rem;color:var(--soft);background:#fff8e6;border:1.5px dashed var(--gold);border-radius:14px;padding:10px 13px}
+.progress-row{display:flex;justify-content:space-between;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#7a5a12}
+.bar{height:14px;background:#fff;border:2px solid #e8dcc8;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .3s}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.55;margin:0 0 18px}
+.opts{display:grid;gap:11px}
+.opt{text-align:left;background:#fff;border:2px solid #e8dcc8;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink)}
+.opt:hover{border-color:var(--gold)}
+.opt b{color:#a04a68;font-family:"Zen Maru Gothic",sans-serif;margin-right:8px}
+.navrow{display:flex;justify-content:space-between;margin-top:20px}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:disabled{opacity:.35}
+.result-card{position:relative;background:linear-gradient(160deg,#fdf6e3,#f3effa);border:2px solid var(--gold);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:30px 24px 24px;text-align:center;overflow:hidden}
+.result-card::before{content:"PREMIUM";position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--gold);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:.75rem;letter-spacing:.15em;padding:4px 44px}
+.done-badge{display:inline-flex;gap:5px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.82rem;color:#7a5a12;background:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:1px 12px}
+.result-meta{font-family:"Yomogi",cursive;color:#a04a68;margin:10px 0 0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.35;margin:6px 0}
+.catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c;margin:0}
+.result-desc{text-align:left;max-width:38em;margin:16px auto 0}
+.stats{margin-top:16px;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px}
+.stats .pct{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:2.2rem;color:#7a5a12}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:15px 17px}
+.mini h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 6px;color:#7a5a12}
+.mini p,.mini ul,.mini ol{margin:0}
+.mini ul,.mini ol{padding-left:1.25em}
+.bars{margin-top:18px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left}
+.bars h3{font-family:"Zen Maru Gothic",sans-serif;margin:0 0 10px;color:#2f637c}
+.barrow{display:grid;grid-template-columns:9.5em 1fr 2.5em;gap:8px;align-items:center;margin:7px 0;font-size:.92rem}
+@media(max-width:520px){.barrow{grid-template-columns:7.5em 1fr 2.2em}}
+.track{height:12px;background:#f3ead8;border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--pink))}
+.reco{margin-top:22px;text-align:left}
+.reco-list{display:grid;gap:11px}
+.reco-item{display:block;background:#fff;border:2px solid #d9e6ec;border-radius:18px;padding:13px 17px;color:var(--ink);text-decoration:none}
+.reco-item .tag{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.78rem;color:#fff;background:var(--sky);border-radius:999px;padding:1px 10px;margin-right:8px}
+.reco-item .tag.paid{background:var(--pink)}
+.reco-item .name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.reco-item .why{display:block;color:var(--soft);font-size:.92rem}
+.actions,.share-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.share-actions .btn{flex:1 1 42%;min-height:48px}
+.share-fallback{margin-top:12px}
+.share-fallback textarea{width:100%;min-height:104px;font-size:16px;padding:10px;border:2px solid #a8d4e8;border-radius:14px}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer a{color:#2f637c;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="top-link" href="https://shiori-ho.github.io/">← ほんおくの棚へ戻る</a>
+<header>
+<div class="brandline"><span class="brand">しおり｜本棚の奥の事件簿</span><span class="brand premium">★ PREMIUM</span></div>
+<h1><span class="hl">創作の詰まりポイント診断プレミアム</span></h1>
+<p class="lead">18問で、今どこで止まっているかを詳しく見ます。原因、合う環境、立て直しの7日間プランまで出ます。</p>
+</header>
+<main class="panel">
+<p class="notice">無料プレミアム（課金なし）です。全18問・約3分で、結果は最後まで無料で見られます。これは娯楽のための診断です。医療・心理検査ではありません。回答は外部に送信されません。</p>
+<section id="quiz">
+<div class="progress-row"><span id="progress-label"></span><span>プレミアム</span></div>
+<div class="bar"><i id="bar-fill"></i></div>
+<p class="qtext" id="qtext"></p>
+<div class="opts" id="opts"></div>
+<div class="navrow"><button class="btn" id="back" type="button">← 前の質問</button><span></span></div>
+</section>
+<section id="result" hidden></section>
+</main>
+<footer><p><a href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></p><p>しおり｜本棚の奥の事件簿</p></footer>
+</div>
+<script>
+var DATA={"slug": "block-premium", "title": "創作の詰まりポイント診断プレミアム", "tag": "#創作の詰まり", "types": [{"name": "温め上手タイプ", "catch": "始める前の温めが、少し長め", "desc": "あなたは、書き始める前に材料を集め、気持ちを温める時間が必要です。それ自体は弱さではなく、始まれば深く書ける力の裏側です。ただ、温めが長引くと、始める前に疲れてしまうことがあります。", "strengths": ["材料の豊かさ", "始まれば深く書ける", "世界や人物への愛着"], "pitfalls": ["調べ物で終わる", "完璧な材料を待つ", "始める前に疲れる"], "env": "材料を閉じて、5分だけ書く約束が合います。", "pace": "温め15分、書く5分、の小さな往復が合います。", "partner": "背中を押してくれる相手や、小さな締切が助けになります。", "plan": ["材料メモを閉じる", "一番書きたい場面を1行書く", "5分タイマーで書く", "止まっても印を付けて休む"], "reco": ["今日の創作クエスト", "https://shiori-ho.github.io/today-quest/", "小さな一歩を引くのに合うかも。", "無料お試し版サンプル集", "https://shiorihondana.booth.pm/items/9306055", "¥0", "まずは無料で試せます。"]}, {"name": "真ん中探検タイプ", "catch": "中盤の道が、霧の中", "desc": "あなたは、書き出しと結末は見えるのに、真ん中の道筋で迷いやすい状態です。物語の材料はあるので、足りないのは順番と転機の置き方です。", "strengths": ["結末が見えている", "材料がそろっている", "全体を考えられる"], "pitfalls": ["場面の順番で迷う", "転機が置けない", "中盤が間延びする"], "env": "場面を付箋のように並べ、順番だけを見る時間が合います。", "pace": "本文を書く前に、転機を3つ置く進め方が合います。", "partner": "構成を一緒に見る相手が助けになります。", "plan": ["結末を1行で書く", "転機を3つ置く", "場面カードを並べ替える", "一番弱い場面を1つ書く"], "reco": ["あらすじ3行メーカー", "https://shiori-ho.github.io/synopsis-maker/", "真ん中の芯を確かめるのに合うかも。", "プロット構成ボード", "https://shiorihondana.booth.pm/items/9390480", "¥700", "付箋を並べて流れを見るのに合うかも。"]}, {"name": "あと一歩仕上げタイプ", "catch": "完成が近いのに、手が止まる", "desc": "あなたは、作品がほぼ出来ているのに、最後の仕上げや公開の判断で止まりやすい状態です。足りないのは技術より、終わらせる基準を決めることです。", "strengths": ["完成に近い", "全体が見えている", "直す力がある"], "pitfalls": ["最後の1割が進まない", "公開が怖くなる", "基準が決まらない"], "env": "終わりの条件を紙に書き、満たしたら出す約束が合います。", "pace": "残り作業を一覧にして、1日1つ消す進め方が合います。", "partner": "締切や報告相手がいると進みます。", "plan": ["残り作業を全部書く", "公開条件を3つ決める", "一番小さい作業を終える", "公開日を仮で決める"], "reco": ["締切逆算ミニ", "https://shiori-ho.github.io/deadline-calc/", "残りの目安を逆算するのに合うかも。", "創作プロジェクト管理ボード", "https://shiorihondana.booth.pm/items/9390594", "¥700", "進み具合を一枚で見るのに合うかも。"]}, {"name": "そっと届けたいタイプ", "catch": "届ける場面で、足がすくむ", "desc": "あなたは、書くことより、告知や公開、感想を受け取る場面で止まりやすい状態です。作品を大切に思うからこそ、届け方に慎重になっています。", "strengths": ["読み手への配慮", "告知文の温度", "作品への愛着"], "pitfalls": ["告知が後回しになる", "反応を気にしすぎる", "公開ボタンが押せない"], "env": "告知文を先に下書きし、発信日を決めておく形が合います。", "pace": "書く日と届ける日を分ける進め方が合います。", "partner": "そっと背中を押す相手が助けになります。", "plan": ["告知文を3行だけ書く", "発信する日時を決める", "反応は翌日に見る", "無料サンプルへの導線を置く"], "reco": ["媒体別 告知文変換メーカー", "https://shiori-ho.github.io/announce-convert/", "媒体ごとに告知を整えるのに合うかも。", "お品書き・値札メーカー", "https://shiorihondana.booth.pm/items/9390765", "¥300", "見せ方を整えるのに合うかも。"]}, {"name": "磨き職人タイプ", "catch": "直す手が、止まらない", "desc": "あなたは、推敲や細部の調整に時間を使い、完成が遠のきやすい状態です。言葉への感度は強みですが、直す範囲を決めないと、作品がいつまでも手元に残ります。", "strengths": ["言葉の精度", "細部への感度", "読後感の美しさ"], "pitfalls": ["推敲が終わらない", "直すほど不安になる", "公開が遠のく"], "env": "直す回数と範囲を先に決める形が合います。", "pace": "1章だけ、1回だけ、と区切る進め方が合います。", "partner": "終わりを決めてくれる締切が助けになります。", "plan": ["直す範囲を1章に絞る", "気になる箇所に印だけ付ける", "声に出して読む", "直したら公開日を決める"], "reco": ["表記ゆれ・固有名詞チェッカー", "https://shiori-ho.github.io/notation-check/", "揺れを一覧にして迷いを減らすのに合うかも。", "無料お試し版サンプル集", "https://shiorihondana.booth.pm/items/9306055", "¥0", "まずは無料で試せます。"]}, {"name": "生活に押されタイプ", "catch": "時間と体力が、先に尽きる", "desc": "あなたは、作りたい気持ちはあるのに、生活や仕事に時間と体力を押されて止まりやすい状態です。足りないのは才能ではなく、回復と小さな作業単位です。", "strengths": ["作りたい気持ちが続いている", "生活の実感がある", "無理をしない判断ができる"], "pitfalls": ["まとまった時間が取れない", "疲れて手が止まる", "罪悪感でさらに止まる"], "env": "5分で終わる作業と、休む日を先に決める形が合います。", "pace": "小さく、短く、終わりを決める進め方が合います。", "partner": "報告し合える相手がいると続きます。", "plan": ["今日は5分だけと決める", "作業を1つだけ選ぶ", "終わったら休む", "明日分はメモだけ残す"], "reco": ["今日の創作クエスト", "https://shiori-ho.github.io/today-quest/", "使える時間に合う一歩を引くのに合うかも。", "創作プロジェクト管理ボード", "https://shiorihondana.booth.pm/items/9390594", "¥700", "進み具合を一枚で見るのに合うかも。"]}], "questions": [["今の作品は、どの段階？", [["まだ材料集め", 0], ["真ん中で迷っている", 1], ["ほぼ完成、仕上げ前", 2], ["完成したが公開前", 3]]], ["止まる一番の理由は？", [["始める気持ちが温まらない", 0], ["次に何を書くか分からない", 1], ["終わらせる基準がない", 2], ["直しが終わらない", 4]]], ["机に向かって最初にすることは？", [["資料やメモを開く", 0], ["構成を見直す", 1], ["残り作業を確認する", 2], ["前回分を読み直して直す", 4]]], ["一番怖いのは？", [["書き出して材料が足りないこと", 0], ["中盤が崩れること", 1], ["公開して反応がないこと", 3], ["言葉の粗が残ること", 4]]], ["締切があると？", [["温めが短くなる", 0], ["順番を決められる", 1], ["仕上げが進む", 2], ["生活が圧迫される", 5]]], ["感想をもらう場面は？", [["材料の相談がしたい", 0], ["構成の相談がしたい", 1], ["完成の背中を押してほしい", 2], ["受け取るのが少し怖い", 3]]], ["作業時間が取れない日は？", [["材料だけ眺める", 0], ["構成メモだけ触る", 1], ["残り作業を1つ消す", 2], ["疲れて何もできない", 5]]], ["推敲はどうしている？", [["まだ先の話", 0], ["中盤を直しながら進む", 1], ["最後の確認で止まる", 2], ["何度も磨いてしまう", 4]]], ["告知や公開の準備は？", [["まだ考えていない", 0], ["完成してから考える", 1], ["準備はあるが押せない", 3], ["見せ方を磨き続けている", 4]]], ["一番欲しい助けは？", [["始めるきっかけ", 0], ["構成を見る目", 1], ["終わらせる基準", 2], ["届ける勇気", 3]]], ["作品への気持ちは？", [["材料が愛おしい", 0], ["道筋が見えれば書ける", 1], ["早く完成させたい", 2], ["大切だから慎重になる", 3]]], ["止まっている期間は？", [["始める前で長い", 0], ["中盤で長い", 1], ["仕上げで長い", 2], ["生活に押されて長い", 5]]], ["再開するときの入口は？", [["材料を眺める", 0], ["あらすじを書き直す", 1], ["残り作業一覧を見る", 2], ["5分だけ触る", 5]]], ["一番多いメモは？", [["設定や資料", 0], ["場面の順番", 1], ["残り作業リスト", 2], ["言い回しの候補", 4]]], ["完成のイメージは？", [["まだぼんやり", 0], ["結末は見える", 1], ["ほぼ見えている", 2], ["見えているが磨きたい", 4]]], ["休むことへの気持ちは？", [["温めの一部だと思う", 0], ["構成を考える時間になる", 1], ["仕上げが遅れて不安", 2], ["休まないと続かない", 5]]], ["次に進むなら、どれが一番楽？", [["5分だけ場面を書く", 0], ["転機を1つ置く", 1], ["残り作業を1つ終える", 2], ["告知文を3行書く", 3]]], ["今の自分にかけたい言葉は？", [["温まったら始めよう", 0], ["道は作ればいい", 1], ["あと少しで終わる", 2], ["届けても大丈夫", 3]]]], "stats": [13.9, 12.5, 14.0, 15.5, 19.6, 24.5], "weights": [0.667, 0.667, 0.75, 1.5, 1.714, 2.4]};
+var current=0,answers=[];
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function renderQuestion(){
+ var q=DATA.questions[current];
+ $("progress-label").textContent="質問 "+(current+1)+" / "+DATA.questions.length;
+ $("bar-fill").style.width=(current/DATA.questions.length*100)+"%";
+ $("qtext").textContent=q[0];
+ $("back").disabled=current===0;
+ var box=$("opts");box.innerHTML="";
+ q[1].forEach(function(opt,i){
+  var b=document.createElement("button");b.type="button";b.className="opt";
+  b.innerHTML="<b>"+"ABCD"[i]+"</b>"+esc(opt[0]);
+  b.addEventListener("click",function(){
+   answers[current]=i;
+   if(current<DATA.questions.length-1){current++;renderQuestion();window.scrollTo({top:0,behavior:"smooth"});}
+   else showResult();
+  });
+  box.appendChild(b);
+ });
+}
+$("back").addEventListener("click",function(){if(current>0){current--;renderQuestion();}});
+function diagnose(){
+ var scores=DATA.types.map(function(){return 0});
+ answers.forEach(function(a,i){var t=DATA.questions[i][1][a][1];scores[t]+=DATA.weights[t];});
+ var ranked=scores.map(function(s,i){return{i:i,s:s}}).sort(function(x,y){return y.s-x.s||x.i-y.i});
+ return{scores:scores,ranked:ranked};
+}
+function list(items){return "<ul>"+items.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
+function showResult(){
+ $("quiz").hidden=true;
+ var r=diagnose(),main=r.ranked[0],second=r.ranked[1],t=DATA.types[main.i],st=DATA.types[second.i];
+ var pct=DATA.stats[main.i];
+ try{localStorage.setItem("shiori-done-"+DATA.slug,JSON.stringify({result:t.name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+ var shareText=DATA.title+"の結果は「"+t.name+"」（"+pct+"%）でした。"+t.catch+"。2番目は「"+st.name+"」。あなたはどのタイプ？\nhttps://shiori-ho.github.io/"+DATA.slug+"/\n#ほんおく事件簿 "+DATA.tag;
+ var bars=r.ranked.map(function(x){
+  var w=main.s?Math.round(x.s/main.s*100):0;
+  return '<div class="barrow"><span>'+esc(DATA.types[x.i].name)+'</span><span class="track"><i style="width:'+w+'%"></i></span><span>'+x.s+'点</span></div>';
+ }).join("");
+ var plan="<ol>"+t.plan.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>";
+ $("result").innerHTML=
+ '<div class="result-card"><span class="done-badge">✓ やったよ</span>'+
+ '<p class="result-meta">プレミアム診断の結果は…</p>'+
+ '<p class="result-name">'+esc(t.name)+'</p><p class="catch">'+esc(t.catch)+'</p>'+
+ '<p class="result-desc">'+esc(t.desc)+'</p>'+
+ '<div class="stats"><div class="pct">'+pct+'%</div><p>全回答パターンのうち、このタイプになる割合です。100人いたら'+Math.round(pct)+'人くらい。世の中の人の割合ではありません。</p></div></div>'+
+ '<div class="bars"><h3>あなたのタイプ配分</h3>'+bars+'<p>2番目に近いのは <strong>'+esc(st.name)+'</strong>（'+second.s.toFixed(1)+'点）。'+esc(st.catch)+'。こちらも少し混ざっています。</p></div>'+
+ '<div class="grid">'+
+ '<div class="mini"><h3>強み</h3>'+list(t.strengths)+'</div>'+
+ '<div class="mini"><h3>つまずきやすい所</h3>'+list(t.pitfalls)+'</div>'+
+ '<div class="mini"><h3>合う環境</h3><p>'+esc(t.env)+'</p></div>'+
+ '<div class="mini"><h3>合う進め方</h3><p>'+esc(t.pace)+'</p></div>'+
+ '<div class="mini"><h3>相性・組み方</h3><p>'+esc(t.partner)+'</p></div>'+
+ '<div class="mini"><h3>7日間の小さなプラン</h3>'+plan+'</div>'+
+ '</div>'+
+ '<div class="reco"><h3>あなたに合うかも</h3><div class="reco-list">'+
+ '<a class="reco-item" href="'+t.reco[1]+'"><span class="tag">無料ツール</span><span class="name">'+esc(t.reco[0])+'</span><span class="why">'+esc(t.reco[2])+'</span></a>'+
+ '<a class="reco-item" href="'+t.reco[4]+'"><span class="tag paid">'+esc(t.reco[5])+'</span><span class="name">'+esc(t.reco[3])+'</span><span class="why">'+esc(t.reco[6])+'</span></a>'+
+ '<a class="reco-item" href="https://shiorihondana.booth.pm/items/9306055"><span class="tag">無料</span><span class="name">無料お試し版サンプル集</span><span class="why">まずは無料で、道具の相性を試せます。</span></a>'+
+ '</div></div>'+
+ '<div class="share-actions">'+
+ '<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)+'">Xでシェア</a>'+
+ '<a class="btn" target="_blank" rel="noopener" href="https://bsky.app/intent/compose?text='+encodeURIComponent(shareText)+'">Blueskyでシェア</a>'+
+ '<button class="btn" type="button" id="share-other">その他のアプリでシェア</button>'+
+ '<button class="btn" type="button" id="share-copy">結果をコピーする</button></div>'+
+ '<div class="share-fallback" id="share-fallback" hidden><p>うまく開けないときは、長押しで選んでコピーしてね。</p><textarea readonly></textarea></div>'+
+ '<div class="actions"><button class="btn" type="button" id="retry">もう一度やる</button><a class="btn" href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></div>';
+ $("result").hidden=false;
+ window.scrollTo({top:0,behavior:"smooth"});
+ function fallback(){var f=$("share-fallback");f.hidden=false;f.querySelector("textarea").value=shareText;}
+ $("share-copy").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareText).then(function(){$("share-copy").textContent="コピーしました";},fallback);}
+  else fallback();
+ });
+ $("share-other").addEventListener("click",function(){
+  if(navigator.share){navigator.share({text:shareText}).catch(function(e){if(e&&e.name!=="AbortError")fallback();});}
+  else fallback();
+ });
+ $("retry").addEventListener("click",function(){current=0;answers=[];$("result").hidden=true;$("quiz").hidden=false;renderQuestion();});
+}
+renderQuestion();
+</script>
+</body>
+</html>
