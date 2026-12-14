@@ -1,0 +1,552 @@
+<!-- 更新：2026/12/14 21:13 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="6つの質問で同人イベントの過ごし方タイプが分かる無料の娯楽診断。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>イベント参加スタイル診断｜しおり｜本棚の奥の事件簿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;
+  --sky:#5aa9c9;--sky-dark:#3d7d99;--sky-soft:#dff2fa;--sky-pale:#eef8fc;
+  --pink:#e07a9b;--pink-dark:#b04e70;--pink-soft:#fde3ec;--pink-pale:#fff1f5;
+  --line:#e8dcc8;--gold:#e8b64c;
+  --wobble:255px 18px 225px 18px/18px 225px 18px 255px;
+  --wobble2:18px 225px 18px 255px/225px 18px 255px 18px;
+}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;
+  background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.6px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);
+  padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);
+  line-height:1.3;margin:18px 0 8px;color:var(--ink)}
+h1 .accent{color:var(--pink-dark)}
+.lead{margin:0 0 6px;color:var(--soft);max-width:38em}
+.note{font-size:.88rem;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;padding:0;list-style:none}
+.chips li{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.9rem;background:var(--paper);
+  border:2px dashed #cfe3ee;padding:4px 14px;border-radius:var(--wobble2)}
+.chips li:nth-child(even){border-color:#f2c9d8}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:22px 28px 20px 30px/28px 20px 30px 22px;
+  box-shadow:0 6px 0 rgba(232,220,200,.55);padding:26px 24px;margin-top:22px}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.progress-label{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:var(--sky-dark)}
+.progress-count{font-family:"Yomogi",cursive;color:var(--pink-dark);font-size:1.05rem}
+.progress-track{height:14px;background:var(--sky-pale);border:2px solid #cfe3ee;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.progress-fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--sky) 0 10px,#7dbfdd 10px 20px);
+  border-radius:999px;transition:width .35s ease}
+.q-text{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4vw,1.5rem);line-height:1.5;margin:0 0 18px}
+.choices{display:grid;gap:12px}
+.choice{text-align:left;background:#fff;border:2px solid #d9e7ef;color:var(--ink);
+  border-radius:18px 24px 16px 26px/24px 16px 26px 18px;padding:14px 18px;line-height:1.6;
+  transition:transform .12s ease,border-color .12s ease,background .12s ease}
+.choice:hover{border-color:var(--sky);background:var(--sky-pale);transform:translateY(-1px)}
+.choice.selected{border-color:var(--pink);background:var(--pink-pale)}
+.choice .mark{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:var(--sky-dark);
+  background:var(--sky-soft);border-radius:50%;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;margin-right:10px}
+.choice.selected .mark{background:var(--pink-soft);color:var(--pink-dark)}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.back-btn{background:none;border:2px solid var(--line);color:var(--soft);padding:8px 20px;border-radius:var(--wobble);font-weight:700}
+.back-btn:disabled{opacity:.35;cursor:default}
+.back-btn:not(:disabled):hover{border-color:var(--sky);color:var(--sky-dark)}
+[hidden]{display:none!important}
+/* 結果カード */
+.result-card{position:relative;overflow:hidden;border:3px solid #f2c9d8;
+  background:linear-gradient(180deg,#fffdf7 0%,#fff6ee 100%)}
+.ribbon{position:absolute;top:0;right:34px;width:34px;height:92px;background:var(--pink);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);opacity:.92}
+.ribbon::after{content:"★";position:absolute;top:12px;left:0;right:0;text-align:center;color:#fff;font-size:1rem}
+.result-kicker{font-family:"Yomogi",cursive;color:var(--pink-dark);font-size:1.1rem;margin:0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.8rem,6vw,2.6rem);
+  line-height:1.35;margin:4px 0 2px;padding-right:56px}
+.result-name .star{color:var(--gold)}
+.result-catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:var(--sky-dark);margin:0 0 12px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.stat{flex:1 1 150px;background:var(--sky-pale);border:2px dashed #b9dcee;
+  border-radius:18px 24px 16px 26px/24px 16px 26px 18px;padding:12px 16px;text-align:center}
+.stat.pink{background:var(--pink-pale);border-color:#f2c9d8}
+.stat .num{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.7rem;line-height:1.3;color:var(--sky-dark)}
+.stat.pink .num{color:var(--pink-dark)}
+.stat .cap{font-size:.85rem;color:var(--soft);line-height:1.55}
+.rarity{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:var(--pink-soft);
+  color:var(--pink-dark);border:2px solid #f2b8cc;padding:2px 16px;border-radius:var(--wobble)}
+h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.2rem;margin:26px 0 8px;color:var(--ink)}
+h2 .dot{color:var(--pink)}
+.strengths{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.strengths li{background:#fff;border:2px solid #e3edf3;border-radius:16px 22px 14px 24px/22px 14px 24px 16px;padding:10px 16px}
+.strengths li::before{content:"★ ";color:var(--gold)}
+.axis-box{background:#fff;border:2px solid #e3edf3;border-radius:18px 24px 16px 26px/24px 16px 26px 18px;padding:14px 10px 6px}
+.axis-box svg{width:100%;height:auto;display:block}
+.pair-box{background:var(--pink-pale);border:2px dashed #f2c9d8;border-radius:18px 24px 16px 26px/24px 16px 26px 18px;padding:14px 18px}
+.pair-box p{margin:4px 0}
+.rec-list{display:grid;gap:12px}
+.rec{display:block;text-decoration:none;color:var(--ink);background:#fff;border:2px solid #d9e7ef;
+  border-radius:18px 24px 16px 26px/24px 16px 26px 18px;padding:14px 18px;transition:transform .12s ease,border-color .12s ease}
+.rec:hover{border-color:var(--sky);transform:translateY(-1px)}
+.rec.booth{border-color:#f2c9d8;background:var(--pink-pale)}
+.rec.booth:hover{border-color:var(--pink)}
+.rec .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:999px;
+  background:var(--sky-soft);color:var(--sky-dark);margin-right:8px;vertical-align:2px}
+.rec.booth .tag{background:var(--pink-soft);color:var(--pink-dark)}
+.rec .rec-title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.rec .price{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:var(--pink-dark)}
+.rec .rec-desc{display:block;color:var(--soft);font-size:.92rem;margin-top:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{border:none;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;padding:12px 26px;
+  border-radius:var(--wobble);color:#fff;background:var(--pink);box-shadow:0 4px 0 #c25f82}
+.btn:hover{background:#d96c90}
+.btn.sky{background:var(--sky);box-shadow:0 4px 0 var(--sky-dark)}
+.btn.sky:hover{background:#4c9bbd}
+.copy-status{font-size:.9rem;color:var(--sky-dark);min-height:1.6em;margin:10px 0 0}
+footer{margin-top:36px;padding:22px 6px 0;border-top:2px dashed var(--line);color:var(--soft);font-size:.92rem}
+footer a{color:var(--sky-dark);font-weight:700}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-bottom:10px}
+@media (max-width:560px){
+  .card{padding:22px 16px}
+  .ribbon{right:20px}
+  .result-name{padding-right:44px}
+  .actions .btn{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brandline">
+      <span class="brand">しおり｜本棚の奥の事件簿</span>
+      <span class="brand pink">無料・全6問</span>
+    </div>
+    <h1>イベント参加<span class="accent">スタイル診断</span></h1>
+    <p class="lead">同人イベントの過ごし方を6つの質問で聞いて、あなたに近い参加スタイルと、合うかもしれない創作の道具をお伝えします。直感で選んで大丈夫です。</p>
+    <ul class="chips" aria-label="結果タイプ一覧">
+      <li>★ 準備万端職人</li>
+      <li>★ 前夜スプリンター</li>
+      <li>★ 交流楽しみ派</li>
+      <li>★ まったり見守り派</li>
+      <li>★ 計画表マスター</li>
+    </ul>
+    <p class="note">この診断は娯楽のためのもので、医療・心理検査の本物ではありません。回答内容が外部へ送信されることはありません。</p>
+  </header>
+
+  <main>
+    <section class="card" id="quiz-card" aria-live="polite">
+      <div class="progress-row">
+        <span class="progress-label">しおりを挟みながら進めましょう</span>
+        <span class="progress-count" id="progress-count">質問 1 / 6</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <p class="q-text" id="q-text"></p>
+      <div class="choices" id="choices"></div>
+      <div class="quiz-nav">
+        <button type="button" class="back-btn" id="back-btn" disabled>← 戻る</button>
+        <span class="note">選ぶと自動で次へ進みます</span>
+      </div>
+    </section>
+
+    <section class="card result-card" id="result-card" hidden aria-live="polite">
+      <div class="ribbon" aria-hidden="true"></div>
+      <p class="result-kicker">あなたのイベント参加スタイルは……</p>
+      <p class="result-name"><span class="star" aria-hidden="true">★</span> <span id="result-name"></span></p>
+      <p class="result-catch" id="result-catch"></p>
+      <p id="result-desc"></p>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num" id="stat-pct"></div>
+          <div class="cap">この診断の全回答パターン（6問4択＝4096通り）の中で、このタイプになる割合</div>
+        </div>
+        <div class="stat pink">
+          <div class="num" id="stat-people"></div>
+          <div class="cap">100人いたら、このタイプになるのはこのくらい（回答パターン全体での換算）</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="stat-count"></div>
+          <div class="cap">4096通りの回答パターンのうち、このタイプになるパターンの数</div>
+        </div>
+      </div>
+      <p><span class="rarity" id="stat-rarity"></span></p>
+      <p class="note">割合は実際の調査人数ではなく、この診断の回答パターン全体を数えて計算した数値です。</p>
+
+      <h2><span class="dot">●</span> あなたの5つの軸</h2>
+      <div class="axis-box" id="axis-box"></div>
+      <p class="note">各軸は回答のスコア（主3点・副1点）から算出しています。目盛りは16点満点です。</p>
+
+      <div class="pair-box">
+        <p><strong>相性のいいタイプ：</strong><span id="pair-name"></span></p>
+        <p id="pair-reason"></p>
+        <p><strong>2位のタイプ：</strong><span id="second-name"></span><span id="second-note"></span></p>
+      </div>
+
+      <h2><span class="dot">●</span> あなたの強み</h2>
+      <ul class="strengths" id="strengths"></ul>
+
+      <h2><span class="dot">●</span> つまずきやすい場面</h2>
+      <p id="stumble"></p>
+
+      <h2><span class="dot">●</span> 今日の一手</h2>
+      <p id="today"></p>
+
+      <h2><span class="dot">●</span> 合うかもしれない道具</h2>
+      <p class="note">あなたのスタイルに合いそうなものを、そっと並べました。気になったものだけ覗いてみてください。</p>
+      <div class="rec-list" id="rec-list"></div>
+
+      <div class="actions">
+        <button type="button" class="btn" id="copy-btn">結果をコピーしてシェア</button>
+        <button type="button" class="btn sky" id="retry-btn">もう一度診断する</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://note.com/shiori_hondana/n/nac382a115b5c" target="_blank" rel="noopener">道具の選び方ガイド（note）</a>
+      <a href="https://shiorihondana.booth.pm/items/9306055" target="_blank" rel="noopener">無料サンプル ¥0（BOOTH）</a>
+      <a href="https://shiori-ho.github.io/creator-diagnosis/" target="_blank" rel="noopener">創作タイプ診断</a>
+    </div>
+    <p>しおり｜本棚の奥の事件簿 ― 創作する人のための、小さな道具箱。この診断は娯楽目的で、医療・心理検査の本物ではありません。回答内容が外部へ送信されることはありません。</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* タイプ順: 0準備万端職人 1前夜スプリンター 2交流楽しみ派 3まったり見守り派 4計画表マスター
+   各選択肢は主タイプに3点・副タイプに1点。同点の場合は優先順位 [4,1,0,2,3] で決める。
+   分布は6問4択=4096パターンを全列挙して算出した実数値:
+   職人900(22.0%) / スプリンター896(21.9%) / 交流868(21.2%) / まったり770(18.8%) / 計画662(16.2%) */
+var PRIORITY = [4, 1, 0, 2, 3];
+var DIAGNOSIS_URL = "https://shiori-ho.github.io/event-diagnosis/";
+var SAMPLE = { tag: "無料サンプル", title: "無料サンプル集", price: "¥0",
+  desc: "まずは無料で、道具の雰囲気を試してみたい方へ。",
+  url: "https://shiorihondana.booth.pm/items/9306055", booth: true };
+
+var QUESTIONS = [
+  { text: "Q1. イベントの1週間前、あなたの様子に近いのは？", choices: [
+    { text: "会える人を確認して、挨拶や差し入れを考える", main: 2, sub: 4 },
+    { text: "荷物リストを見ながら、少しずつ詰めていく", main: 0, sub: 2 },
+    { text: "睡眠と体力を優先して、無理のないペースを守る", main: 3, sub: 0 },
+    { text: "制作の追い込みで、一気に仕上げていく", main: 1, sub: 3 }
+  ]},
+  { text: "Q2. 当日の朝、会場に着いたらまず何をする？", choices: [
+    { text: "値札やお品書きの見え方を、丁寧に整える", main: 0, sub: 2 },
+    { text: "タイムスケジュールを確認して、順番に進める", main: 4, sub: 1 },
+    { text: "周りのサークルさんへ、笑顔で挨拶する", main: 2, sub: 4 },
+    { text: "勢いで並べて、開場しながら整えていく", main: 1, sub: 3 }
+  ]},
+  { text: "Q3. イベント中盤、あなたらしい過ごし方は？", choices: [
+    { text: "新作への反応を見て、その場で小さく工夫する", main: 1, sub: 3 },
+    { text: "休憩を挟みながら、自分のペースで見守る", main: 3, sub: 0 },
+    { text: "在庫やメモをこまめに確認して、次に活かす", main: 4, sub: 1 },
+    { text: "作品の並びやPOPを、少しずつ手直しする", main: 0, sub: 2 }
+  ]},
+  { text: "Q4. 買い物や会場の回り方で、大切にしたいのは？", choices: [
+    { text: "チェックリストと地図で、効率よく回る", main: 4, sub: 1 },
+    { text: "気になるサークルを巡って、感想を伝える", main: 2, sub: 4 },
+    { text: "見本誌や展示をじっくり見て、作り方を学ぶ", main: 0, sub: 2 },
+    { text: "欲しいものだけ無理なく、休む時間も確保する", main: 3, sub: 0 }
+  ]},
+  { text: "Q5. イベントが終わったあと、まずしたいのは？", choices: [
+    { text: "まずはゆっくり休んで、楽しかった場面を思い出す", main: 3, sub: 0 },
+    { text: "勢いのまま、次回作のアイデアをメモする", main: 1, sub: 3 },
+    { text: "収支や在庫を整理して、次回へ活かす", main: 4, sub: 1 },
+    { text: "感想やお礼を送って、つながりを育てる", main: 2, sub: 4 }
+  ]},
+  { text: "Q6. 理想のイベントの終わり方に近いのは？", choices: [
+    { text: "「また会いましょう」と、笑顔で挨拶して帰る", main: 2, sub: 4 },
+    { text: "最後まで作り切った達成感で帰る", main: 1, sub: 3 },
+    { text: "撤収まで段取りよく、忘れ物なしで帰る", main: 0, sub: 2 },
+    { text: "心地よい疲れで、好きな飲み物を買って帰る", main: 3, sub: 0 }
+  ]}
+];
+
+var TYPES = [
+  {
+    name: "準備万端職人", axis: "準備", catch: "丁寧な段取りで、当日を安心に変える人",
+    desc: "荷物も値札もお品書きも、少しずつ整えて当日を迎えるタイプです。あなたの丁寧な準備は、来てくれた人が作品を手に取りやすい空気そのものになっています。",
+    strengths: ["見え方や使いやすさへの気配りが細やか", "忘れ物や慌てごとが少なく、当日に余裕がある", "作品の魅力を、並べ方やPOPで伝えられる"],
+    stumble: "こだわりたい場所が増えると、準備の時間が長くなりがちです。「ここまでできたら十分」という目安を先に決めておくと、安心して切り上げられます。",
+    today: "次回イベント用に、荷物リストの見出しだけ先に書き出してみましょう。5分で終わる小さな一歩です。",
+    pair: 4, pairReason: "あなたの丁寧な準備と、計画表マスターの段取りが噛み合うと、当日の流れがぐっと滑らかになります。",
+    count: 900, pct: 22.0,
+    recs: [
+      { tag: "無料ツール", title: "奥付チェック", desc: "奥付の書き忘れを、イベント前にそっと確認できます。", url: "https://shiori-ho.github.io/colophon-check/" },
+      { tag: "無料ツール", title: "締切逆算ミニ", desc: "入稿日から逆算して、準備の目安日を出せます。", url: "https://shiori-ho.github.io/deadline-calc/" },
+      { tag: "BOOTH", title: "お品書き・値札メーカー", price: "¥300", desc: "お品書きと値札を、見やすく整えたい日に。", url: "https://shiorihondana.booth.pm/items/9390765", booth: true }
+    ]
+  },
+  {
+    name: "前夜スプリンター", axis: "勢い", catch: "締切の風を受けて、一気に駆け抜ける人",
+    desc: "追い込みの集中力で作品を仕上げるタイプです。イベント直前の熱量が、そのまま新作の勢いや当日の工夫につながっています。",
+    strengths: ["締切が近づくほど集中力が上がる", "その場の反応を見て、すぐ工夫できる", "「まず出してみる」勇気で作品が増えていく"],
+    stumble: "やることが直前に重なると、告知や荷造りが後回しになりやすい場面があります。告知文だけ先に下書きしておくと、当日が少し楽になります。",
+    today: "次の告知文の1行目だけ、先にメモしておきましょう。追い込みの日に、そのまま使えます。",
+    pair: 2, pairReason: "あなたの勢いと、交流楽しみ派の明るさが合わさると、ブースの空気がぱっと華やぎます。",
+    count: 896, pct: 21.9,
+    recs: [
+      { tag: "無料ツール", title: "締切逆算ミニ", desc: "入稿日から逆算して、追い込みの山場を見える化できます。", url: "https://shiori-ho.github.io/deadline-calc/" },
+      { tag: "無料ツール", title: "告知変換メーカー", desc: "告知文を、投稿先に合わせた形へさっと変換できます。", url: "https://shiori-ho.github.io/announce-convert/" },
+      { tag: "BOOTH", title: "プロジェクト管理", price: "¥700", desc: "制作の進み具合を一目で見たい日に。", url: "https://shiorihondana.booth.pm/items/9390594", booth: true }
+    ]
+  },
+  {
+    name: "交流楽しみ派", axis: "交流", catch: "人と会えることが、イベントの一番のご褒美な人",
+    desc: "挨拶や感想のやり取りを大切にするタイプです。あなたが声をかけることで、相手のイベントの一日も少し明るくなっています。",
+    strengths: ["感想やお礼を言葉にして届けられる", "新しい出会いを楽しみに変えられる", "作品の好きなところを見つけるのが上手"],
+    stumble: "会いたい人が多い日は、回る順番で迷いやすい場面があります。特に会いたい人を2〜3人だけ決めておくと、気持ちよく回れます。",
+    today: "前回のイベントで嬉しかった交流を、ひとつだけメモしておきましょう。次の挨拶のきっかけになります。",
+    pair: 1, pairReason: "あなたの明るい交流と、前夜スプリンターの勢いが合わさると、新作の熱が人へ伝わりやすくなります。",
+    count: 868, pct: 21.2,
+    recs: [
+      { tag: "無料ツール", title: "告知変換メーカー", desc: "イベント告知を、投稿先ごとに整えられます。", url: "https://shiori-ho.github.io/announce-convert/" },
+      { tag: "無料ツール", title: "感想整理", desc: "もらった感想や伝えたい感想を、やさしく整理できます。", url: "https://shiori-ho.github.io/feedback-questions/" },
+      { tag: "BOOTH", title: "人物相関図", price: "¥700", desc: "登場人物の関係を見せて、作品の入口を作りたい日に。", url: "https://shiorihondana.booth.pm/items/9390344", booth: true }
+    ]
+  },
+  {
+    name: "まったり見守り派", axis: "まったり", catch: "自分のペースを守って、イベントを味わう人",
+    desc: "無理をせず、休憩も含めて一日を楽しむタイプです。あなたの落ち着いた空気は、立ち寄った人がほっとできる場所になっています。",
+    strengths: ["体力配分が上手で、最後まで楽しめる", "作品や場の空気を、じっくり味わえる", "焦らず選べるので、後悔の少ない買い物ができる"],
+    stumble: "会場が混み合う時間帯は、少し疲れやすい場面があります。座れる場所を先に見つけておくと、安心して過ごせます。",
+    today: "次のイベントで寄りたい場所を、ひとつだけ選んでメモしましょう。欲張らない計画が、楽しさを守ります。",
+    pair: 0, pairReason: "あなたの穏やかなペースと、準備万端職人の丁寧さが合わさると、安心感のあるブースになります。",
+    count: 770, pct: 18.8,
+    recs: [
+      { tag: "無料ツール", title: "今日の創作クエスト", desc: "小さな一歩を、今日のクエストとして受け取れます。", url: "https://shiori-ho.github.io/today-quest/" },
+      { tag: "無料ツール", title: "今日の創作占い", desc: "創作の気分を、ゆるく占ってみる日に。", url: "https://shiori-ho.github.io/daily-fortune/" },
+      { tag: "BOOTH", title: "プロット構成ボード", price: "¥700", desc: "物語の流れを、自分のペースで眺めて整えたい日に。", url: "https://shiorihondana.booth.pm/items/9390480", booth: true }
+    ]
+  },
+  {
+    name: "計画表マスター", axis: "計画", catch: "段取りの地図を持って、迷わず進む人",
+    desc: "スケジュールやチェックリストで全体を見渡すタイプです。あなたの計画があるおかげで、当日の判断がぶれず、次回への改善も積み重なっていきます。",
+    strengths: ["全体の流れを見渡して、優先順位を決められる", "記録を残して、次回に活かせる", "予定外のことが起きても、立て直しが早い"],
+    stumble: "計画通りに進まない場面では、少し気持ちが揺れやすいことがあります。予備の時間を1か所入れておくと、余裕を持って受け止められます。",
+    today: "次回イベントまでの予定を、大きな節目だけ3つ書き出してみましょう。地図の骨組みができます。",
+    pair: 0, pairReason: "あなたの段取りと、準備万端職人の丁寧な仕上げが噛み合うと、準備から撤収まで安心して進められます。",
+    count: 662, pct: 16.2,
+    recs: [
+      { tag: "無料ツール", title: "締切逆算ミニ", desc: "入稿日から逆算して、計画の節目を出せます。", url: "https://shiori-ho.github.io/deadline-calc/" },
+      { tag: "無料ツール", title: "奥付チェック", desc: "提出前の確認項目を、漏れなく見直せます。", url: "https://shiori-ho.github.io/colophon-check/" },
+      { tag: "BOOTH", title: "回収台帳", price: "¥700", desc: "伏線や約束ごとの回収を、台帳で管理したい日に。", url: "https://shiorihondana.booth.pm/items/9390653", booth: true }
+    ]
+  }
+];
+
+var answers = [null, null, null, null, null, null];
+var current = 0;
+var MARKS = ["A", "B", "C", "D"];
+
+function el(id) { return document.getElementById(id); }
+
+function renderQuestion() {
+  var q = QUESTIONS[current];
+  el("progress-count").textContent = "質問 " + (current + 1) + " / 6";
+  el("progress-fill").style.width = (current / 6 * 100) + "%";
+  el("progress-bar").setAttribute("aria-valuenow", String(current));
+  el("q-text").textContent = q.text;
+  el("back-btn").disabled = current === 0;
+  var box = el("choices");
+  box.innerHTML = "";
+  q.choices.forEach(function (choice, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "choice" + (answers[current] === i ? " selected" : "");
+    var mark = document.createElement("span");
+    mark.className = "mark";
+    mark.textContent = MARKS[i];
+    btn.appendChild(mark);
+    btn.appendChild(document.createTextNode(choice.text));
+    btn.addEventListener("click", function () { choose(i, btn); });
+    box.appendChild(btn);
+  });
+}
+
+function choose(i, btn) {
+  answers[current] = i;
+  var buttons = el("choices").querySelectorAll(".choice");
+  buttons.forEach(function (b) { b.classList.remove("selected"); });
+  btn.classList.add("selected");
+  setTimeout(function () {
+    if (current < 5) {
+      current += 1;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }, 200);
+}
+
+el("back-btn").addEventListener("click", function () {
+  if (current > 0) {
+    current -= 1;
+    renderQuestion();
+  }
+});
+
+function calcScores() {
+  var scores = [0, 0, 0, 0, 0];
+  answers.forEach(function (a, qi) {
+    var choice = QUESTIONS[qi].choices[a];
+    scores[choice.main] += 3;
+    scores[choice.sub] += 1;
+  });
+  return scores;
+}
+
+function rankTypes(scores) {
+  return [0, 1, 2, 3, 4].slice().sort(function (a, b) {
+    if (scores[b] !== scores[a]) return scores[b] - scores[a];
+    return PRIORITY.indexOf(a) - PRIORITY.indexOf(b);
+  });
+}
+
+function rarityLabel(pct) {
+  if (pct >= 21) return "★ 出会いやすいタイプです";
+  if (pct >= 18) return "★ やや珍しいタイプです";
+  return "★ この診断ではいちばん珍しいタイプです";
+}
+
+function axisSvg(scores) {
+  var colors = ["#5aa9c9", "#e07a9b", "#e8a13c", "#7bb98a", "#8a7fc9"];
+  var parts = ['<svg viewBox="0 0 340 176" role="img" aria-label="5つの軸のスコアグラフ">'];
+  scores.forEach(function (score, i) {
+    var y = 14 + i * 33;
+    var w = Math.round(score / 16 * 196);
+    parts.push('<text x="4" y="' + (y + 15) + '" font-size="13" font-weight="700" fill="#3d4a57">' + TYPES[i].axis + "</text>");
+    parts.push('<rect x="76" y="' + y + '" width="196" height="18" rx="9" fill="#eef8fc"/>');
+    parts.push('<rect x="76" y="' + y + '" width="' + w + '" height="18" rx="9" fill="' + colors[i] + '"/>');
+    parts.push('<text x="280" y="' + (y + 15) + '" font-size="13" font-weight="700" fill="#3d4a57">' + score + "点</text>");
+  });
+  parts.push("</svg>");
+  return parts.join("");
+}
+
+var lastResult = null;
+
+function showResult() {
+  var scores = calcScores();
+  var ranked = rankTypes(scores);
+  var winner = TYPES[ranked[0]];
+  var second = TYPES[ranked[1]];
+  lastResult = { winner: winner, second: second, scores: scores };
+
+  el("progress-fill").style.width = "100%";
+  el("progress-bar").setAttribute("aria-valuenow", "6");
+  el("result-name").textContent = winner.name;
+  el("result-catch").textContent = winner.catch;
+  el("result-desc").textContent = winner.desc;
+  el("stat-pct").textContent = winner.pct.toFixed(1) + "%";
+  el("stat-people").textContent = "約" + Math.round(winner.pct) + "人くらい";
+  el("stat-count").textContent = winner.count + "通り";
+  el("stat-rarity").textContent = rarityLabel(winner.pct);
+  el("axis-box").innerHTML = axisSvg(scores);
+  el("pair-name").textContent = TYPES[winner.pair].name;
+  el("pair-reason").textContent = winner.pairReason;
+  el("second-name").textContent = second.name;
+  el("second-note").textContent = "（" + scores[ranked[1]] + "点）― こちらの要素も、あなたの中に息づいています。";
+
+  var ul = el("strengths");
+  ul.innerHTML = "";
+  winner.strengths.forEach(function (s) {
+    var li = document.createElement("li");
+    li.textContent = s;
+    ul.appendChild(li);
+  });
+  el("stumble").textContent = winner.stumble;
+  el("today").textContent = winner.today;
+
+  var recBox = el("rec-list");
+  recBox.innerHTML = "";
+  winner.recs.concat([SAMPLE]).forEach(function (rec) {
+    var a = document.createElement("a");
+    a.className = "rec" + (rec.booth ? " booth" : "");
+    a.href = rec.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = rec.tag;
+    a.appendChild(tag);
+    var title = document.createElement("span");
+    title.className = "rec-title";
+    title.textContent = rec.title;
+    a.appendChild(title);
+    if (rec.price) {
+      var price = document.createElement("span");
+      price.className = "price";
+      price.textContent = " " + rec.price;
+      a.appendChild(price);
+    }
+    var desc = document.createElement("span");
+    desc.className = "rec-desc";
+    desc.textContent = rec.desc;
+    a.appendChild(desc);
+    recBox.appendChild(a);
+  });
+
+  el("copy-status").textContent = "";
+  el("quiz-card").hidden = true;
+  el("result-card").hidden = false;
+  el("result-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+el("retry-btn").addEventListener("click", function () {
+  answers = [null, null, null, null, null, null];
+  current = 0;
+  lastResult = null;
+  el("result-card").hidden = true;
+  el("quiz-card").hidden = false;
+  renderQuestion();
+  el("quiz-card").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+el("copy-btn").addEventListener("click", function () {
+  if (!lastResult) return;
+  var w = lastResult.winner;
+  var text = "イベント参加スタイル診断の結果は「" + w.name + "」でした★\n" +
+    "この診断の回答パターン全体では約" + w.pct.toFixed(1) + "%（100通りあったら約" + Math.round(w.pct) + "通りくらい）のタイプです。\n" +
+    "あなたはどのタイプ？ " + DIAGNOSIS_URL + "\n" +
+    "しおり｜本棚の奥の事件簿";
+  function done() { el("copy-status").textContent = "コピーしました。お好きな場所へ貼ってシェアできます。"; }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      done();
+    } catch (e) {
+      el("copy-status").textContent = "コピーできませんでした。結果の文面を手で写してみてください。";
+    }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else {
+    fallback();
+  }
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
