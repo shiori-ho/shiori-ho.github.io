@@ -1,0 +1,394 @@
+<!-- 更新：2026/12/14 21:13 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="6つの質問で、あなたが書きがちなキャラクターの口調タイプが分かる無料診断。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>キャラクターの口調タイプ診断｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{max-width:40em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:132px;pointer-events:none}
+@media(max-width:640px){.doodles{width:84px;top:6px}.lead{padding-right:58px}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px;margin-top:24px}
+.notice{margin:0;font-size:.9rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c}
+.bar{height:14px;background:#fff;border:2px solid #d9e6ec;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink));border-radius:999px;transition:width .3s ease}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.55;margin:0 0 18px}
+.opts{display:grid;gap:11px}
+.opt{text-align:left;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);transition:transform .12s ease,border-color .12s ease}
+.opt:hover{border-color:var(--pink);transform:translateY(-1px) rotate(-.2deg)}
+.opt b{color:var(--pink);font-family:"Zen Maru Gothic",sans-serif;margin-right:8px}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.hint{font-size:.86rem;color:var(--soft)}
+.result-card{position:relative;background:linear-gradient(160deg,var(--pink-pale),var(--sky-pale));border:2px solid #eda9c0;border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:30px 24px 24px;text-align:center;overflow:hidden}
+.result-card::before{content:"";position:absolute;top:0;right:30px;width:32px;height:56px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:.85}
+.result-card::after{content:"✦ ✦ ✦";position:absolute;left:18px;top:14px;color:var(--sky);letter-spacing:6px;font-size:.9rem}
+.result-meta{font-family:"Yomogi",cursive;color:#a04a68;font-size:1.05rem;margin:0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.35;margin:6px 0}
+.catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c;margin:0}
+.line-example{max-width:34em;margin:16px auto 0;background:#fff;border:2px dashed #a8d4e8;border-radius:16px 20px 14px 22px/20px 14px 22px 16px;padding:12px 16px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
+.result-desc{text-align:left;max-width:36em;margin:16px auto 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:15px 17px}
+.mini h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 6px;color:#a04a68}
+.mini p,.mini ul{margin:0}
+.mini ul{padding-left:1.2em}
+.today{margin-top:14px;background:#fff;border:2px dashed #a8d4e8;border-radius:18px;padding:15px 17px;text-align:left}
+.today h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 4px;color:#2f637c}
+.today p{margin:0}
+.stats{margin-top:18px;background:#fff;border:2px solid #eda9c0;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:16px 18px;text-align:center}
+.stats .pct{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(2rem,7vw,2.8rem);line-height:1.15;color:#a04a68}
+.stats .pct small{font-size:1rem;color:var(--soft);font-weight:700}
+.stats p{margin:4px 0}
+.rarity{display:inline-block;background:var(--sky-soft);border:1.5px solid #a8d4e8;color:#2f637c;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;border-radius:var(--wobble);padding:1px 14px 3px}
+.chart{margin-top:14px;text-align:left}
+.chart h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 8px;color:#2f637c;text-align:center}
+.chart svg{width:100%;height:auto;display:block}
+.second{margin-top:14px;text-align:center;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c}
+.reco{margin-top:22px}
+.reco h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.2rem;margin:0 0 4px}
+.reco .sub{color:var(--soft);font-size:.92rem;margin:0 0 14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.card{display:block;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.card:hover{border-color:var(--pink)}
+.card .tag{font-family:"Yomogi",cursive;font-size:.92rem;color:#2f637c}
+.card.booth{border-color:#eda9c0;background:var(--pink-pale)}
+.card.booth .tag{color:#a04a68}
+.card b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:1.05rem;margin:2px 0}
+.card span{font-size:.9rem;color:var(--soft)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.copy-status{font-size:.9rem;color:#2f637c;min-height:1.4em;margin:8px 0 0}
+footer{margin-top:34px;text-align:center;color:var(--soft);font-size:.92rem}
+footer a{color:#2f637c}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brandline"><span class="brand">しおり｜本棚の奥の事件簿</span><span class="brand pink">無料診断</span></div>
+  <svg class="doodles" viewBox="0 0 140 110" aria-hidden="true"><path d="M18 78 q10-34 34-40 q-4 30-22 44 z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5"/><path d="M96 20 l4 12 12 1 -9 8 3 12 -10-7 -10 7 3-12 -9-8 12-1z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5"/><path d="M30 96 q24-10 48 0 q24 10 44-2" fill="none" stroke="#e07a9b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7"/></svg>
+  <h1>キャラクターの<br><span class="hl">口調タイプ診断</span></h1>
+  <p class="lead">場面ごとに「書きがちなセリフ」を選ぶだけ。あなたの手が自然に選ぶ口調のクセから、登場人物の声のタイプと、合うかもしれない道具が分かります。</p>
+</header>
+
+<section class="panel" id="quizPanel">
+  <p class="notice">これは医療・心理検査の本物ではなく、創作を楽しむための娯楽診断です。回答はこの画面の中だけで処理され、外部へ送信されることはありません。</p>
+  <div style="height:18px"></div>
+  <div class="progress-row"><span id="qCount">質問 1 / 6</span><span id="qPct">0%</span></div>
+  <div class="bar" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="barWrap"><i id="barFill"></i></div>
+  <p class="qtext" id="qText"></p>
+  <div class="opts" id="opts"></div>
+  <div class="navrow">
+    <button class="btn sky" id="backBtn" type="button">← 戻る</button>
+    <span class="hint">選ぶと自動で次へ進みます</span>
+  </div>
+</section>
+
+<section class="panel hidden" id="resultPanel" aria-live="polite"></section>
+
+<footer>
+  <p>しおり｜本棚の奥の事件簿<br>
+  <a href="https://note.com/shiori_hondana/n/nac382a115b5c">創作道具の選び方ガイド（note）</a> ／
+  <a href="https://shiorihondana.booth.pm/items/9306055">無料サンプル（BOOTH・¥0）</a></p>
+  <p>回答は画面内のみで処理し、外部送信はしません。</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+var DIAG_URL = "https://shiori-ho.github.io/voice-diagnosis/";
+var SAMPLE = {name:"無料サンプル集", price:"¥0", url:"https://shiorihondana.booth.pm/items/9306055", desc:"まず無料で試せるサンプル。気になった道具の雰囲気を確かめるのにどうぞ。"};
+
+/* 分布: 6問4択=4096通りの回答パターンを全列挙し、各パターンの判定結果を数えた実数。
+   判定は「合計点が最も高いタイプ、同点なら主選択（3点）の回数が多い方、それも同点なら並び順」。
+   割合は実在の調査データではなく、この診断の回答パターン全体での割合。 */
+var DIST_COUNTS = [776, 718, 711, 676, 633, 582]; /* 合計4096 */
+var MAX_SCORE = [13, 13, 14, 14, 14, 14]; /* 各タイプが取りうる最大点（全列挙で算出） */
+
+var TYPES = [
+ {id:"gentle", name:"そっと寄り添う口調", catch:"言葉で包んで、そばにいる声",
+  line:"「大丈夫。今日はここまででいいよ。お茶、淹れるね」",
+  desc:"あなたのセリフは、相手の気持ちを先に受け止めてから動くタイプ。強い言葉で引っ張るより、「ここにいていいよ」と居場所を作る一言が自然に出てきます。読者はこの声に安心して、キャラクター同士の距離が近づく瞬間を好きになってくれます。",
+  strengths:["相手を否定しない受け止め方が上手い","日常の小さな気づかいをセリフにできる","和解や回復の場面に温かさが出る"],
+  stumble:"全員が優しい口調になると、対立や緊張の場面で声の区別がつきにくくなりがち。誰か一人だけ言い方を少し変えると、寄り添う声がより際立ちます。",
+  today:"今日は、寄り添うキャラのセリフを1つだけ「言い切らない言い方」に書き換えてみましょう。余白が優しさになります。",
+  compat:4, compatReason:"元気なムードメーカーの明るさを受け止める側に回ると、二人の掛け合いがほっとする名コンビになります。",
+  free:[{name:"セリフ口調チェック", url:"https://shiori-ho.github.io/dialogue-check/", desc:"誰のセリフか分かるか、口調の区別を確かめる無料ツール。"},
+        {name:"感想整理シート", url:"https://shiori-ho.github.io/feedback-questions/", desc:"もらった感想を、次の一手に変えるための整理に。"}],
+  booth:{name:"人物相関図メーカー", price:"¥700", url:"https://shiorihondana.booth.pm/items/9390344", desc:"誰が誰に寄り添う関係かを図にすると、掛け合いの組み合わせが見えやすくなります。"}},
+ {id:"hot", name:"まっすぐ熱い口調", catch:"気持ちをまっすぐ言葉にする声",
+  line:"「立とう。ここで終わるのはまだ早い。一緒に行くぞ！」",
+  desc:"あなたのセリフは、気持ちを隠さずまっすぐ届けるタイプ。決意も応援も、回り道をしない言葉で場面を前に進めます。クライマックスの一言に説得力があり、読者の背中を押す力があります。",
+  strengths:["決意や宣言のセリフに勢いがある","場面の停滞を一言で動かせる","仲間を鼓舞する掛け声が得意"],
+  stumble:"熱さが続くと、静かな場面でも声が大きく聞こえてしまうことがあります。あえて小さい声の一言を挟むと、熱いセリフがもっと響きます。",
+  today:"今日は、熱い決め台詞の前に「一拍置く短いセリフ」を1つ足してみましょう。溜めが熱を強くします。",
+  compat:2, compatReason:"皮肉とユーモアのツッコミが入ると、熱さが空回りせず、笑いと勢いの両方が立つ掛け合いになります。",
+  free:[{name:"投稿フックメーカー", url:"https://shiori-ho.github.io/post-hook-maker/", desc:"熱い一言を、読まれる投稿の冒頭に変えるお手伝い。"},
+        {name:"今日の創作クエスト", url:"https://shiori-ho.github.io/today-quest/", desc:"勢いを今日の小さな一歩に変える、毎日のお題。"}],
+  booth:{name:"プロット構成ボード", price:"¥700", url:"https://shiorihondana.booth.pm/items/9390480", desc:"熱い場面をどこに置くか、物語の山場の配置を整えるのに合うかもしれません。"}},
+ {id:"wit", name:"皮肉とユーモアの口調", catch:"笑いの裏に本音を隠す声",
+  line:"「あら、悲劇の主役みたいな顔。雨まで似合ってきたね」",
+  desc:"あなたのセリフは、軽口や皮肉で場面の空気を動かすタイプ。直接言わないからこそ、本音がにじむ瞬間に読者はぐっと来ます。会話のテンポを作るのが上手で、重い場面にも息継ぎを入れられます。",
+  strengths:["会話のテンポと笑いの間が上手い","本音を隠してにじませる表現が得意","緊張した場面に息継ぎを作れる"],
+  stumble:"皮肉が続くと、読者が「この人は本当は何を思っているの？」と迷う場面も出てきます。たまに素直な一言を置くと、皮肉との落差が効きます。",
+  today:"今日は、皮肉キャラに1回だけ素直なセリフを言わせてみましょう。その一言が一番の見せ場になるかもしれません。",
+  compat:1, compatReason:"まっすぐ熱い相手の勢いにツッコミを入れると、二人の会話だけで場面が転がっていきます。",
+  free:[{name:"セリフ口調チェック", url:"https://shiori-ho.github.io/dialogue-check/", desc:"皮肉の効き具合と、誰の声かの区別を確かめる無料ツール。"},
+        {name:"タイトルメーカー", url:"https://shiori-ho.github.io/title-maker/", desc:"ひねりの効いた言葉選びを、題名づくりにも活かせます。"}],
+  booth:{name:"回収台帳", price:"¥700", url:"https://shiorihondana.booth.pm/items/9390653", desc:"軽口で撒いた伏線や約束を、回収漏れなく管理するのに合うかもしれません。"}},
+ {id:"observer", name:"静かな観察者の口調", catch:"少なく語って、多くを見ている声",
+  line:"「……雨、弱くなってきた。もう少し、ここにいようか」",
+  desc:"あなたのセリフは、言葉数を絞って周りをよく見ているタイプ。景色や小さな変化に触れる一言で、場面の空気そのものを描けます。沈黙や間を怖がらないので、読者が想像で埋める余白が生まれます。",
+  strengths:["間と沈黙の使い方が上手い","景色や小物で気持ちを語れる","一言の重みが大きい"],
+  stumble:"静かさが続くと、読者が気持ちの変化を見落とすことがあります。大事な場面では、観察したものを1つだけ言葉にすると伝わりやすくなります。",
+  today:"今日は、観察者キャラが気づいた小さな変化を1つ、セリフに入れてみましょう。静かな声に芯が通ります。",
+  compat:5, compatReason:"余韻を残す詩的な声と並ぶと、静けさ同士が響き合って、場面全体に深い余韻が残ります。",
+  free:[{name:"作中年表メーカー", url:"https://shiori-ho.github.io/timeline-age/", desc:"観察した出来事の順序と年齢を、静かに整理する無料ツール。"},
+        {name:"表記ゆれチェック", url:"https://shiori-ho.github.io/notation-check/", desc:"細部に気づく目を、表記の統一にも活かせます。"}],
+  booth:{name:"回収台帳", price:"¥700", url:"https://shiorihondana.booth.pm/items/9390653", desc:"さりげなく置いた描写や伏線を、忘れずに回収する管理に合うかもしれません。"}},
+ {id:"cheer", name:"元気なムードメーカーの口調", catch:"場を明るく照らす声",
+  line:"「わあ、新しい顔！　ねえ、星空みたいな名前、してるね」",
+  desc:"あなたのセリフは、登場するだけで場の空気が明るくなるタイプ。驚きも喜びもまっすぐ声に出るので、読者は一緒に笑って、一緒に驚けます。重くなりがちな物語に、呼吸できる場所を作ってくれます。",
+  strengths:["場の空気を明るく変える一言が得意","驚きや喜びの反応が生き生きしている","読者を物語に引き込む入口になる"],
+  stumble:"元気さが続くと、悲しい場面で声が浮いてしまうことがあります。あえて元気を出せない瞬間を描くと、その子の優しさが伝わります。",
+  today:"今日は、ムードメーカーが言葉に詰まる場面を1つ書いてみましょう。明るい子の沈黙は、強い印象を残します。",
+  compat:0, compatReason:"そっと寄り添う相手が受け止めてくれると、元気さが空回りせず、安心できる明るさになります。",
+  free:[{name:"告知文変換ツール", url:"https://shiori-ho.github.io/announce-convert/", desc:"明るい声を、作品の告知文にも活かせる無料ツール。"},
+        {name:"投稿フックメーカー", url:"https://shiori-ho.github.io/post-hook-maker/", desc:"元気な一言を、読まれる投稿の冒頭に変えるお手伝い。"}],
+  booth:{name:"お品書きメーカー", price:"¥300", url:"https://shiorihondana.booth.pm/items/9390765", desc:"明るい紹介文で作品を並べるお品書きづくりに合うかもしれません。"}},
+ {id:"poet", name:"余韻を残す詩的な口調", catch:"言葉の向こうに景色が見える声",
+  line:"「さよならは言わない。『またね』で、十分だと思う」",
+  desc:"あなたのセリフは、比喩や景色を借りて気持ちを語るタイプ。説明しないからこそ、読者の心に長く残ります。別れや再会、夜明けのような節目の場面で、物語の格を一段上げてくれる声です。",
+  strengths:["比喩や景色で気持ちを語れる","節目の場面に余韻を残せる","読者の心に長く残る一言が書ける"],
+  stumble:"詩的な言い回しが続くと、誰が何をしたいのかがぼやけることがあります。行動のセリフは平たく置くと、詩的な一言がより光ります。",
+  today:"今日は、詩的なセリフの直前に、平たい日常の一言を置いてみましょう。落差が余韻を深くします。",
+  compat:3, compatReason:"静かな観察者の落ち着いた声が隣にあると、詩的な言葉が浮かずに場面へ根づきます。",
+  free:[{name:"あらすじ3行メーカー", url:"https://shiori-ho.github.io/synopsis-maker/", desc:"余韻のある言葉を、伝わるあらすじに整える無料ツール。"},
+        {name:"タイトルメーカー", url:"https://shiori-ho.github.io/title-maker/", desc:"詩的な言葉選びを、題名づくりにも活かせます。"}],
+  booth:{name:"プロット構成ボード", price:"¥700", url:"https://shiorihondana.booth.pm/items/9390480", desc:"余韻を残す場面をどこに置くか、構成の配置を整えるのに合うかもしれません。"}}
+];
+
+/* 各選択肢: [本文, 主タイプ番号(3点), 副タイプ番号(1点)] */
+var QUESTIONS = [
+ {q:"仲間が失敗して落ち込んでいる場面。まず書きたくなる一言は？", opts:[
+   ["「大丈夫。今日はここまででいいよ。……お茶、淹れるね」",0,3],
+   ["「立とう。ここで終わるのはまだ早い。一緒に行くぞ！」",1,4],
+   ["「あら、悲劇の主役みたいな顔。雨まで似合ってきたね」",2,5],
+   ["「……雨、弱くなってきた。もう少し、ここにいようか」",3,0]]},
+ {q:"ライバルと向き合う場面。決め台詞の方向は？", opts:[
+   ["「あなたのこと、嫌いじゃないんです。だから、負けたくない」",0,5],
+   ["「勝つのは私だ。あんたの分まで、背負ってみせる」",1,0],
+   ["「ふふ、台本通りって顔してる。次の一手、見えてるよ」",2,3],
+   ["「いくよ！　全力でぶつかってこい、受け止めるから！」",4,1]]},
+ {q:"隠していた秘密が明かされた場面。反応のセリフは？", opts:[
+   ["「大丈夫、あなたのせいじゃないよ。……よし、笑って」",0,4],
+   ["「……そうか。じゃあ、最初から聞かせて。星が落ちる前に」",3,5],
+   ["「えっ、本当!?　……でも、話してくれてありがとう！」",4,0],
+   ["「知らなかったふり、してあげてたのに。月が笑ってる」",5,2]]},
+ {q:"大切な人との別れの場面。最後に言わせたい言葉は？", opts:[
+   ["「また会おう。その日まで走り続ける。笑って見送ってくれ！」",1,4],
+   ["「じゃあね。……元気で。ほんとに、似合わないけど」",3,2],
+   ["「泣くなよ！　次に会うときは、もっと強くなってるから！」",4,1],
+   ["「さよならは言わない。『またね』で、十分だと思う」",5,0]]},
+ {q:"謎の人物が登場する場面。第一声は？", opts:[
+   ["「迷子ですか？　大丈夫、案内します。ついてきてください」",0,1],
+   ["「おや、見ない顔。……何か探し物？　目は泳いでるけど」",2,3],
+   ["「わあ、新しい顔！　ねえ、星空みたいな名前、してるね」",4,5],
+   ["「扉が開く音って、運命の足音に似てる。……ふふ、冗談」",5,2]]},
+ {q:"物語のクライマックス。主人公に言わせたい一言は？", opts:[
+   ["「ここからだ！　みんな、行くぞ。未来は俺たちが掴む！」",1,4],
+   ["「ふふ、絶体絶命ってやつだね。……燃えてきた、どうしよう」",2,1],
+   ["「……見えた。あそこが、ほころびだ。ほら、笑えるくらい」",3,2],
+   ["「夜明けは、静かに来る。……ほら、もう光が差してる」",5,3]]}
+];
+
+var answers = [];
+var current = 0;
+var letters = ["A","B","C","D"];
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  document.getElementById("qCount").textContent = "質問 " + (current+1) + " / " + QUESTIONS.length;
+  var pct = Math.round(current / QUESTIONS.length * 100);
+  document.getElementById("qPct").textContent = pct + "%";
+  document.getElementById("barFill").style.width = pct + "%";
+  document.getElementById("barWrap").setAttribute("aria-valuenow", String(current));
+  document.getElementById("qText").textContent = q.q;
+  var box = document.getElementById("opts");
+  box.innerHTML = "";
+  q.opts.forEach(function(o, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    b.innerHTML = "<b>" + letters[i] + "</b>" + esc(o[0]);
+    b.addEventListener("click", function(){ choose(i); });
+    box.appendChild(b);
+  });
+  document.getElementById("backBtn").disabled = (current === 0);
+}
+
+function choose(i){
+  answers[current] = i;
+  if(current < QUESTIONS.length - 1){ current++; renderQuestion(); }
+  else { showResult(); }
+}
+
+document.getElementById("backBtn").addEventListener("click", function(){
+  if(current > 0){ current--; renderQuestion(); }
+});
+
+function scoreAll(){
+  var scores = [0,0,0,0,0,0], mains = [0,0,0,0,0,0];
+  answers.forEach(function(a, qi){
+    var o = QUESTIONS[qi].opts[a];
+    scores[o[1]] += 3; mains[o[1]]++;
+    scores[o[2]] += 1;
+  });
+  return {scores:scores, mains:mains};
+}
+
+function rankOrder(scores, mains){
+  return [0,1,2,3,4,5].sort(function(a,b){
+    if(scores[b] !== scores[a]) return scores[b] - scores[a];
+    if(mains[b] !== mains[a]) return mains[b] - mains[a];
+    return a - b;
+  });
+}
+
+function rarityLabel(pct){
+  if(pct >= 18) return "よく出るタイプ";
+  if(pct >= 16) return "ほどほどの珍しさ";
+  if(pct >= 15) return "やや珍しいタイプ";
+  return "珍しいタイプ";
+}
+
+function chartSVG(scores){
+  var W = 640, rowH = 34, labelW = 190, barW = W - labelW - 60;
+  var colors = ["#e07a9b","#5aa9c9","#e07a9b","#5aa9c9","#e07a9b","#5aa9c9"];
+  var s = '<svg viewBox="0 0 ' + W + ' ' + (rowH*6+8) + '" role="img" aria-label="タイプ別スコアの棒グラフ">';
+  TYPES.forEach(function(t, i){
+    var y = i*rowH + 4;
+    var w = Math.round(barW * scores[i] / MAX_SCORE[i]);
+    s += '<text x="' + (labelW-10) + '" y="' + (y+20) + '" text-anchor="end" font-size="15" fill="#3d4a57" font-family="Zen Maru Gothic,sans-serif" font-weight="700">' + esc(t.name.replace("の口調","").replace("口調","")) + '</text>';
+    s += '<rect x="' + labelW + '" y="' + y + '" width="' + barW + '" height="22" rx="11" fill="#eef3f6"/>';
+    if(w > 0) s += '<rect x="' + labelW + '" y="' + y + '" width="' + w + '" height="22" rx="11" fill="' + colors[i] + '"/>';
+    s += '<text x="' + (labelW+barW+10) + '" y="' + (y+17) + '" font-size="15" fill="#6b7a88">' + scores[i] + '点</text>';
+  });
+  return s + "</svg>";
+}
+
+function showResult(){
+  var r = scoreAll();
+  var order = rankOrder(r.scores, r.mains);
+  var top = order[0], second = order[1];
+  var t = TYPES[top];
+  var pct = DIST_COUNTS[top] / 4096 * 100;
+  var pctText = pct.toFixed(1);
+  var per100 = Math.round(pct);
+  var compat = TYPES[t.compat];
+
+  var recoCards = "";
+  t.free.forEach(function(f){
+    recoCards += '<a class="card" href="' + f.url + '"><span class="tag">無料ツール</span><b>' + esc(f.name) + '</b><span>' + esc(f.desc) + '</span></a>';
+  });
+  recoCards += '<a class="card booth" href="' + t.booth.url + '"><span class="tag">BOOTH ' + esc(t.booth.price) + '</span><b>' + esc(t.booth.name) + '</b><span>' + esc(t.booth.desc) + '</span></a>';
+  recoCards += '<a class="card booth" href="' + SAMPLE.url + '"><span class="tag">BOOTH ' + SAMPLE.price + '</span><b>' + esc(SAMPLE.name) + '</b><span>' + esc(SAMPLE.desc) + '</span></a>';
+
+  var strengths = t.strengths.map(function(s){ return "<li>" + esc(s) + "</li>"; }).join("");
+
+  document.getElementById("resultPanel").innerHTML =
+    '<div class="result-card">' +
+      '<p class="result-meta">✦ あなたの口調タイプは ✦</p>' +
+      '<p class="result-name">' + esc(t.name) + '</p>' +
+      '<p class="catch">' + esc(t.catch) + '</p>' +
+      '<p class="line-example">' + esc(t.line) + '</p>' +
+      '<p class="result-desc">' + esc(t.desc) + '</p>' +
+    '</div>' +
+    '<div class="stats">' +
+      '<p>このタイプが出る割合（この診断の全4096通りの回答パターンでの割合）</p>' +
+      '<p class="pct">' + pctText + '<small>%</small></p>' +
+      '<p>100人いたら <b>' + per100 + '人くらい</b> の割合です</p>' +
+      '<p><span class="rarity">' + rarityLabel(pct) + '</span></p>' +
+      '<p class="hint">※実在の調査データではなく、回答パターンの分布から計算した数値です。</p>' +
+    '</div>' +
+    '<div class="chart"><h3>あなたの回答のタイプ別スコア</h3>' + chartSVG(r.scores) + '</div>' +
+    '<p class="second">2位は「' + esc(TYPES[second].name) + '」（' + r.scores[second] + '点）。混ざると、声に幅が出ます。</p>' +
+    '<div class="grid">' +
+      '<div class="mini"><h3>この口調の強み</h3><ul>' + strengths + '</ul></div>' +
+      '<div class="mini"><h3>つまずきやすい場面</h3><p>' + esc(t.stumble) + '</p></div>' +
+      '<div class="mini"><h3>相性のいいタイプ</h3><p><b>' + esc(compat.name) + '</b><br>' + esc(t.compatReason) + '</p></div>' +
+      '<div class="mini"><h3>セリフ例</h3><p>' + esc(t.line) + '</p></div>' +
+    '</div>' +
+    '<div class="today"><h3>今日の一手</h3><p>' + esc(t.today) + '</p></div>' +
+    '<div class="reco"><h2>このタイプに合うかも、な道具</h2>' +
+      '<p class="sub">無料ツールとBOOTHの道具から、合いそうなものをそっと置いておきます。気になったものだけで大丈夫です。</p>' +
+      '<div class="cards">' + recoCards + '</div></div>' +
+    '<div class="actions">' +
+      '<button class="btn pink" id="copyBtn" type="button">結果をコピーしてシェア</button>' +
+      '<button class="btn sky" id="againBtn" type="button">もう一度診断する</button>' +
+    '</div>' +
+    '<p class="copy-status" id="copyStatus"></p>';
+
+  document.getElementById("quizPanel").classList.add("hidden");
+  document.getElementById("resultPanel").classList.remove("hidden");
+  window.scrollTo({top:0, behavior:"smooth"});
+
+  var shareText = "キャラクターの口調タイプ診断の結果は「" + t.name + "」でした。" +
+    "この診断の回答パターン全体では" + pctText + "%（100人いたら" + per100 + "人くらい）のタイプです。" +
+    "2位は「" + TYPES[second].name + "」。\n" + DIAG_URL;
+
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    var status = document.getElementById("copyStatus");
+    function done(){ status.textContent = "コピーしました。そのまま貼ってシェアできます。"; }
+    function fail(){ status.textContent = "コピーできませんでした。次の文を手で写してください：" + shareText; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(shareText).then(done, fail);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = shareText; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy") ? done() : fail(); } catch(e){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+  document.getElementById("againBtn").addEventListener("click", function(){
+    answers = []; current = 0;
+    document.getElementById("resultPanel").classList.add("hidden");
+    document.getElementById("quizPanel").classList.remove("hidden");
+    renderQuestion();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
