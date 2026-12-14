@@ -1,0 +1,387 @@
+<!-- 更新：2026/12/14 21:12 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="6つの質問で、あなたが書きがちな主人公タイプが分かる無料診断。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>あなたの作品の主人公タイプ診断｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.85rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{max-width:40em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:132px;pointer-events:none}
+@media(max-width:640px){.doodles{width:84px;top:6px}.lead{padding-right:58px}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px;margin-top:24px}
+.notice{margin:0;font-size:.9rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c}
+.bar{height:14px;background:#fff;border:2px solid #d9e6ec;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink));border-radius:999px;transition:width .3s ease}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.55;margin:0 0 18px}
+.opts{display:grid;gap:11px}
+.opt{text-align:left;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);transition:transform .12s ease,border-color .12s ease}
+.opt:hover{border-color:var(--pink);transform:translateY(-1px) rotate(-.2deg)}
+.opt b{color:var(--pink);font-family:"Zen Maru Gothic",sans-serif;margin-right:8px}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.hint{font-size:.86rem;color:var(--soft)}
+.result-card{position:relative;background:linear-gradient(160deg,var(--pink-pale),var(--sky-pale));border:2px solid #eda9c0;border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:30px 24px 24px;text-align:center;overflow:hidden;box-shadow:0 4px 0 #f2d7e1,0 18px 34px rgba(160,74,104,.10)}
+.result-card::before{content:"";position:absolute;top:0;right:30px;width:32px;height:56px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:.85}
+.result-card::after{content:"✦ ✦ ✦";position:absolute;left:18px;top:14px;color:var(--sky);letter-spacing:6px;font-size:.9rem}
+.result-meta{font-family:"Yomogi",cursive;color:#a04a68;font-size:1.05rem;margin:0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.35;margin:6px 0}
+.catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c;margin:0}
+.result-desc{text-align:left;max-width:36em;margin:16px auto 0}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px auto 0;max-width:640px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:16px 20px 14px 22px/20px 14px 22px 16px;padding:9px 16px;min-width:140px}
+.stat .num{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.45rem;color:#a04a68;line-height:1.25}
+.stat .lab{font-size:.8rem;color:var(--soft)}
+.stat-note{font-size:.8rem;color:var(--soft);margin:8px auto 0;max-width:38em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:15px 17px}
+.mini h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 6px;color:#a04a68}
+.mini p,.mini ul{margin:0}
+.mini ul{padding-left:1.2em}
+.radar-wrap{display:flex;justify-content:center;margin-top:6px}
+.radar-wrap svg{max-width:320px;width:100%;height:auto}
+.today{margin-top:14px;background:#fff;border:2px dashed #a8d4e8;border-radius:18px;padding:15px 17px;text-align:left}
+.today h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 4px;color:#2f637c}
+.today p{margin:0}
+.reco{margin-top:22px;text-align:left}
+.reco h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1.12rem;margin:0 0 10px}
+.reco-list{display:grid;gap:11px}
+.reco-item{display:block;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);text-decoration:none}
+.reco-item:hover{border-color:var(--pink)}
+.reco-item .tag{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.78rem;color:#fff;background:var(--sky);border-radius:999px;padding:1px 10px;margin-right:8px}
+.reco-item .tag.paid{background:var(--pink)}
+.reco-item .name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.reco-item .why{display:block;color:var(--soft);font-size:.92rem;margin-top:2px}
+.price{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#a04a68}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer .hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#a04a68}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<path d="M52 8 h44 v96 l-22-18 -22 18Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M64 30 h20 M64 46 h20" stroke="#e07a9b" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 24 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="88" r="5" fill="#bfe3f2"/><circle cx="132" cy="84" r="4" fill="#f2b8cc"/>
+</svg>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1>あなたの作品の<br><span class="hl">主人公タイプ診断</span></h1>
+<p class="lead">6つの質問で、あなた自身の性格ではなく「あなたが書きがちな主人公」のタイプが分かります。好きな場面や、つい選んでしまう展開を思い浮かべて答えてみてください。</p>
+</header>
+
+<section class="panel" id="quiz-panel" aria-labelledby="quiz-title">
+<h2 id="quiz-title" hidden>診断の質問</h2>
+<p class="notice">この診断は、医療・心理検査の本物ではなく、楽しむための娯楽診断です。結果は「書きがちな主人公の傾向の目安」として、気楽に受け取ってください。回答はこの画面の中だけで使い、外部に送信されません。</p>
+<div style="height:18px"></div>
+<div class="progress-row"><span id="progress-label">質問 1 / 6</span><span aria-hidden="true">✦</span></div>
+<div class="bar" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bar"><i id="bar-fill"></i></div>
+<div id="question-area" aria-live="polite"></div>
+<div class="navrow">
+<button type="button" class="btn sky" id="back" disabled>← ひとつ戻る</button>
+<span class="hint">選ぶと自動で次へ進みます</span>
+</div>
+</section>
+
+<section class="panel" id="result-panel" hidden aria-labelledby="result-title">
+<h2 id="result-title" hidden>診断結果</h2>
+<div id="result-area" aria-live="polite"></div>
+</section>
+
+<footer>
+<p class="hand">主人公は、書き手の癖から生まれる。</p>
+<p>道具の選び方に迷ったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>もどうぞ。まずは<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」（¥0）</a>から試せます。</p>
+<p>創作の進め方も気になったら、<a href="https://shiori-ho.github.io/creator-diagnosis/">創作タイプ診断</a>もどうぞ。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* タイプ定義。axes は [洞察, 推進, 優しさ, 好奇心, 柔軟さ] の傾向ベクトル（5軸グラフ算出用） */
+var TYPES={
+observer:{name:"静かな観察者",catch:"小さな違和感に、最初に気づく主人公",
+desc:"派手に動くより先に、人の表情や部屋の空気の変化を拾う主人公を書きがちなタイプです。事件や謎の場面では、誰も気に留めなかった一言や置き場所のずれに気づく姿で輝きます。台詞は少なめでも、視線や間合いで気持ちを伝える場面が得意かもしれません。",
+scene:"みんなが笑っている食卓で、一人だけ箸が止まっていることに気づく場面。",
+line:"「……ねえ、今の、聞いた？」と、静かに振り返る。",
+action:"答えを急がず、同じ場所をもう一度見に行く。",
+partner:"challenger",partnerWhy:"観察者が見つけた違和感を、挑戦者が迷わず確かめに行く組み合わせ。静と動の対比で場面が進みやすくなります。",
+today:"5分だけ、今の主人公が「気づいてしまう小さな違和感」を3つメモしてみる。",
+axes:[5,1,2,3,2],
+free:[{name:"セリフ口調チェック",url:"https://shiori-ho.github.io/dialogue-check/",why:"少なめの台詞だからこそ、口調の違いが際立つか確かめるのに合うかも。"},{name:"あらすじ3行メーカー",url:"https://shiori-ho.github.io/synopsis-maker/",why:"気づきの場面を、物語全体のどこに置くか整理するのに合うかも。"}],
+booth:{name:"人物相関図メーカー",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390344",why:"誰が誰をどう見ているか、視線の関係を図で見渡せる道具です。"}},
+challenger:{name:"まっすぐな挑戦者",catch:"迷う前に、一歩踏み出す主人公",
+desc:"考えるより先に体が動く、推進力のある主人公を書きがちなタイプです。扉を開ける、名乗り出る、約束を取りに行く。そんな「最初の一歩」の場面で物語を大きく動かします。失敗しても立ち上がる姿に、読み手がついていきやすい主人公です。",
+scene:"誰も手を挙げない場面で、「私が行く」と立ち上がる場面。",
+line:"「行ってくる。帰ったら話そう」",
+action:"地図がなくても、まず現地へ向かう。",
+partner:"observer",partnerWhy:"挑戦者が開けた扉の先で、観察者が見落としを拾う組み合わせ。勢いと丁寧さが補い合います。",
+today:"5分だけ、主人公が「迷わず踏み出す場面」の最初の一文を書いてみる。",
+axes:[2,5,2,3,2],
+free:[{name:"創作お題メーカー",url:"https://shiori-ho.github.io/idea-generator/",why:"踏み出すきっかけになる場面の種を、1つ引いてみるのに合うかも。"},{name:"あらすじ3行メーカー",url:"https://shiori-ho.github.io/synopsis-maker/",why:"勢いのある場面を、物語の流れの中に置き直すのに合うかも。"}],
+booth:{name:"プロット構成ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390480",why:"挑戦の場面を並べ替えて、山場の順番を組み立てる道具です。"}},
+supporter:{name:"影の支え手",catch:"誰かの背中を、そっと押す主人公",
+desc:"目立つ場所より一歩後ろで、道具を直したり、荷物を持ったり、言葉を添えたりする主人公を書きがちなタイプです。本人が主役を譲る分、周りの人物が輝き、物語全体の温度が上がります。別れや出発の場面で、静かな感動を運ぶのが得意かもしれません。",
+scene:"出発の朝、誰にも言わずに相棒の鞄へ弁当と手紙を入れておく場面。",
+line:"「大丈夫。あとは私がやっておくよ」",
+action:"困っている人の足りないものを、先回りして用意する。",
+partner:"wind",partnerWhy:"自由な風が遠くへ行くほど、支え手の「帰る場所」が際立つ組み合わせ。距離の描き方に幅が出ます。",
+today:"5分だけ、主人公が誰かのために用意する小さな物を1つ決めて、場面のメモにしてみる。",
+axes:[3,3,4,2,3],
+free:[{name:"セリフ口調チェック",url:"https://shiori-ho.github.io/dialogue-check/",why:"添える一言の口調が、支え手らしさに合っているか確かめるのに合うかも。"},{name:"感想整理シート",url:"https://shiori-ho.github.io/feedback-questions/",why:"読み手の感想から、支え手の場面がどう届いたか整理するのに合うかも。"}],
+booth:{name:"人物相関図メーカー",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390344",why:"誰を支えているのか、関係の全体像を図で見渡せる道具です。"}},
+explorer:{name:"好奇心の探検家",catch:"「あれ何だろう？」で物語を開く主人公",
+desc:"知らない場所、見たことのない物、答えの分からない問い。そういうものに吸い寄せられる主人公を書きがちなタイプです。世界を広げる場面や、謎の入り口に立つ場面で輝きます。主人公の好奇心が、そのまま読み手の「先が気になる」気持ちにつながりやすいのが強みです。",
+scene:"地図にない路地を見つけて、相棒の袖を引いて進んでいく場面。",
+line:"「ねえ、あれ何だと思う？　見に行こう」",
+action:"鍵のかかった扉より、開いている窓から入る方法を探す。",
+partner:"guardian",partnerWhy:"探検家が遠くへ進むほど、守り手の「帰りを待つ場所」が物語の軸になる組み合わせです。",
+today:"5分だけ、主人公が見つける「地図にないもの」を1つ決めて、名前を付けてみる。",
+axes:[3,3,1,5,4],
+free:[{name:"創作お題メーカー",url:"https://shiori-ho.github.io/idea-generator/",why:"探検の行き先になるお題を、1つ引いてみるのに合うかも。"},{name:"タイトルメーカー",url:"https://shiori-ho.github.io/title-maker/",why:"見つけた場所や物の名前から、作品の題名を広げるのに合うかも。"}],
+booth:{name:"伏線・約束 回収台帳",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390653",why:"道中で置いた伏線と回収の対応を、台帳で管理できる道具です。"}},
+guardian:{name:"優しい守り手",catch:"大切なものの前に、立てる主人公",
+desc:"誰かや何かを守るために、自分の場所を決めて立つ主人公を書きがちなタイプです。約束を守る、帰る場所を守る、傷ついた人のそばにいる。そんな場面で、静かな強さが伝わります。日常の場面でも、守っているものの存在が物語の軸になりやすい主人公です。",
+scene:"嵐の夜、店の明かりを消さずに、帰ってくる人を待つ場面。",
+line:"「ここは私が守る。先に行って」",
+action:"自分の分を分けてでも、約束の場所を離れない。",
+partner:"explorer",partnerWhy:"守り手が場所を守るからこそ、探検家が安心して遠くへ行ける組み合わせ。帰還の場面が映えます。",
+today:"5分だけ、主人公が守っているものを1つ決めて、それが一番よく見える場面をメモしてみる。",
+axes:[2,2,5,1,2],
+free:[{name:"セリフ口調チェック",url:"https://shiori-ho.github.io/dialogue-check/",why:"守る場面の台詞が、強さと優しさの両方に合っているか確かめるのに合うかも。"},{name:"あらすじ3行メーカー",url:"https://shiori-ho.github.io/synopsis-maker/",why:"守るものを軸に、物語全体を短く言い直すのに合うかも。"}],
+booth:{name:"人物相関図メーカー",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390344",why:"守る相手との関係を図にして、距離感を見渡せる道具です。"}},
+wind:{name:"自由な風",catch:"決まった道を、軽やかに外れる主人公",
+desc:"予定や常識に縛られず、気になる方へふわりと進む主人公を書きがちなタイプです。物語が固まりかけたときに、思いがけない入り口や出会いを運んできます。別れも再会も軽やかで、余韻の残る結末と相性がよいかもしれません。",
+scene:"約束の場所へ向かう途中、気になる音に誘われて寄り道する場面。",
+line:"「決めるのは、見てからでいいんじゃない？」",
+action:"地図を閉じて、風の吹く方へ歩き出す。",
+partner:"supporter",partnerWhy:"自由な風が戻ってくる場所を、支え手がそっと用意している組み合わせ。寄り道と帰還の対比が効きます。",
+today:"5分だけ、主人公の寄り道先を1つ決めて、そこで出会う人をメモしてみる。",
+axes:[2,3,1,4,5],
+free:[{name:"創作お題メーカー",url:"https://shiori-ho.github.io/idea-generator/",why:"寄り道先の種になるお題を、1つ引いてみるのに合うかも。"},{name:"投稿フック作成ツール",url:"https://shiori-ho.github.io/post-hook-maker/",why:"自由な主人公の魅力を、短い紹介文にするのに合うかも。"}],
+booth:{name:"創作プロジェクト管理ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390594",why:"散らばった発想や場面メモを、一覧で見渡せる道具です。"}}
+};
+var TYPE_ORDER=["observer","challenger","supporter","explorer","guardian","wind"];
+var AXIS_LABELS=["洞察","推進","優しさ","好奇心","柔軟さ"];
+/* 質問: 各選択肢 s はタイプ別スコア（主3点・副1点） */
+var QUESTIONS=[
+{q:"物語で「この場面、好きだな」と感じるのは？",opts:[
+{t:"静かな部屋で、主人公が小さな違和感に気づく瞬間",s:{observer:3,explorer:1}},
+{t:"迷わず一歩踏み出して、扉を開ける瞬間",s:{challenger:3,wind:1}},
+{t:"誰も知らない場所へ、地図を片手に進む瞬間",s:{explorer:3,challenger:1}},
+{t:"傷ついた誰かのそばに、そっと座る瞬間",s:{guardian:3,supporter:1}}]},
+{q:"あなたの主人公が、物語のはじめにしがちなのは？",opts:[
+{t:"まず周りを見て、人の様子を覚える",s:{observer:3,supporter:1}},
+{t:"「行ってくる」と言って、すぐ動き出す",s:{challenger:3,explorer:1}},
+{t:"困っている人の荷物を持つ、道具を直す",s:{supporter:3,guardian:1}},
+{t:"決まった道を外れて、気になる路地へ入る",s:{wind:3,explorer:1}}]},
+{q:"書きがちな台詞に近いのは？",opts:[
+{t:"「大丈夫。あとは私がやっておくよ」",s:{supporter:3,guardian:1}},
+{t:"「ねえ、あれ何だと思う？」",s:{explorer:3,observer:1}},
+{t:"「ここは私が守る。先に行って」",s:{guardian:3,challenger:1}},
+{t:"「決めるのは、見てからでいいんじゃない？」",s:{wind:3,observer:1}}]},
+{q:"困難が来たとき、あなたの主人公は？",opts:[
+{t:"一度立ち止まって、全体を見直す",s:{observer:3,guardian:1}},
+{t:"正面からぶつかって、道を切り開く",s:{challenger:3,supporter:1}},
+{t:"みんなの足りないものを補って回る",s:{supporter:3,observer:1}},
+{t:"別の入り口を探して、回り込む",s:{explorer:3,wind:1}}]},
+{q:"好きな結末の形は？",opts:[
+{t:"小さな約束を守って、日常に戻る",s:{guardian:3,supporter:1}},
+{t:"誰にも言わず、誰かの背中を押して終わる",s:{supporter:3,wind:1}},
+{t:"新しい土地へ旅立つ背中で終わる",s:{wind:3,explorer:1}},
+{t:"謎の答えに気づき、静かに微笑む",s:{observer:3,explorer:1}}]},
+{q:"相棒との関係で、書きやすいのは？",opts:[
+{t:"主人公が突っ走り、相棒が止める",s:{challenger:3,guardian:1}},
+{t:"主人公が見つけ、相棒が確かめる",s:{explorer:3,observer:1}},
+{t:"主人公が守り、相棒が本音を言う",s:{guardian:3,supporter:1}},
+{t:"二人とも自由で、約束の場所で会う",s:{wind:3,challenger:1}}]}
+];
+/* 判定: 最高スコア。同点時は主3点の選択数が多い方、それでも同点なら最後の質問で点が入った方、最後は TYPE_ORDER の順 */
+function rankTypes(scores,mains,lastScores){
+return TYPE_ORDER.slice().sort(function(a,b){
+if(scores[b]!==scores[a])return scores[b]-scores[a];
+if(mains[b]!==mains[a])return mains[b]-mains[a];
+var la=lastScores[a]||0,lb=lastScores[b]||0;
+if(lb!==la)return lb-la;
+return TYPE_ORDER.indexOf(a)-TYPE_ORDER.indexOf(b);
+});
+}
+function diagnose(answers){
+var scores={},mains={};
+TYPE_ORDER.forEach(function(k){scores[k]=0;mains[k]=0;});
+answers.forEach(function(a,i){
+var s=QUESTIONS[i].opts[a].s;
+Object.keys(s).forEach(function(k){scores[k]+=s[k];if(s[k]===3)mains[k]+=1;});
+});
+var last=QUESTIONS[QUESTIONS.length-1].opts[answers[answers.length-1]].s;
+var ranked=rankTypes(scores,mains,last);
+return{type:ranked[0],second:ranked[1],scores:scores,mains:mains,ranked:ranked};
+}
+/* 全回答パターン（4^6=4096通り）での出現分布を、その場で数える */
+function distribution(){
+var counts={};TYPE_ORDER.forEach(function(k){counts[k]=0;});
+var total=0,answers=[0,0,0,0,0,0];
+function walk(i){
+if(i===QUESTIONS.length){counts[diagnose(answers).type]+=1;total+=1;return;}
+for(var a=0;a<QUESTIONS[i].opts.length;a++){answers[i]=a;walk(i+1);}
+}
+walk(0);
+return{counts:counts,total:total};
+}
+function rarityLabel(pct){
+if(pct<16)return"少し珍しめ";
+if(pct<17.5)return"ほどよい珍しさ";
+return"出やすいタイプ";
+}
+/* 5軸: 回答スコアにタイプの傾向ベクトルを掛け、理論上の最小〜最大で0〜100に換算 */
+function axisValues(answers){
+var raw=[0,0,0,0,0],min=[0,0,0,0,0],max=[0,0,0,0,0];
+QUESTIONS.forEach(function(q,i){
+var contribs=q.opts.map(function(o){
+var v=[0,0,0,0,0];
+Object.keys(o.s).forEach(function(k){for(var j=0;j<5;j++)v[j]+=o.s[k]*TYPES[k].axes[j];});
+return v;
+});
+for(var j=0;j<5;j++){
+var vals=contribs.map(function(v){return v[j];});
+min[j]+=Math.min.apply(null,vals);
+max[j]+=Math.max.apply(null,vals);
+raw[j]+=contribs[answers[i]][j];
+}
+});
+return raw.map(function(v,j){
+var pct=(max[j]===min[j])?50:((v-min[j])/(max[j]-min[j])*100);
+return Math.max(5,Math.min(100,Math.round(pct)));
+});
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={TYPES:TYPES,QUESTIONS:QUESTIONS,TYPE_ORDER:TYPE_ORDER,AXIS_LABELS:AXIS_LABELS,diagnose:diagnose,distribution:distribution,rarityLabel:rarityLabel,axisValues:axisValues};}
+
+if(typeof document!=="undefined"){
+var $=function(id){return document.getElementById(id);};
+var answers=[],current=0,toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2400);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function copyText(text){
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("結果をコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("結果をコピーしました");},fallback);}else{fallback();}
+}
+function radarSvg(values){
+var cx=160,cy=150,R=92;
+function point(j,r){var ang=-Math.PI/2+j*2*Math.PI/5;return[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];}
+function poly(ratio){return values.map(function(v,j){var p=point(j,R*ratio);return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");}
+var grid=[0.25,0.5,0.75,1].map(function(r){return '<polygon points="'+poly(r)+'" fill="none" stroke="#d9e6ec" stroke-width="1.5"/>';}).join("");
+var spokes=values.map(function(v,j){var p=point(j,R);return '<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="#d9e6ec" stroke-width="1.5"/>';}).join("");
+var data=values.map(function(v,j){var p=point(j,R*v/100);return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
+var dots=values.map(function(v,j){var p=point(j,R*v/100);return '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="4" fill="#e07a9b"/>';}).join("");
+var labels=AXIS_LABELS.map(function(lab,j){
+var p=point(j,R+26);
+return '<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+5).toFixed(1)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#2f637c" font-family="\'Zen Maru Gothic\',sans-serif">'+esc(lab)+" "+values[j]+"</text>";
+}).join("");
+return '<svg viewBox="0 0 320 300" role="img" aria-label="5軸グラフ: '+AXIS_LABELS.map(function(l,j){return l+" "+values[j];}).join("、")+'">'+grid+spokes+
+'<polygon points="'+data+'" fill="rgba(90,169,201,.28)" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>'+dots+labels+"</svg>";
+}
+function renderQuestion(){
+var q=QUESTIONS[current];
+$("progress-label").textContent="質問 "+(current+1)+" / "+QUESTIONS.length;
+$("bar").setAttribute("aria-valuenow",String(current));
+$("bar-fill").style.width=(current/QUESTIONS.length*100)+"%";
+$("back").disabled=(current===0);
+var marks=["A","B","C","D"];
+$("question-area").innerHTML='<p class="qtext">'+esc(q.q)+'</p><div class="opts">'+
+q.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'"><b>'+marks[i]+'</b>'+esc(o.t)+'</button>';}).join("")+"</div>";
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
+b.addEventListener("click",function(){
+answers[current]=Number(b.getAttribute("data-i"));
+if(current<QUESTIONS.length-1){current++;renderQuestion();}
+else{showResult();}
+});
+});
+}
+function showResult(){
+var r=diagnose(answers),t=TYPES[r.type],second=TYPES[r.second],partner=TYPES[t.partner];
+var dist=distribution();
+var pct=dist.counts[r.type]/dist.total*100;
+var pctText=pct.toFixed(1);
+var per100=Math.round(pct);
+var values=axisValues(answers);
+$("quiz-panel").hidden=true;
+$("result-panel").hidden=false;
+var freeHtml=t.free.map(function(f){
+return '<a class="reco-item" href="'+f.url+'"><span class="tag">無料ツール</span><span class="name">'+esc(f.name)+'</span><span class="why">'+esc(f.why)+'</span></a>';
+}).join("");
+var boothHtml='<a class="reco-item" href="'+t.booth.url+'"><span class="tag paid">BOOTH</span><span class="name">'+esc(t.booth.name)+'</span> <span class="price">'+esc(t.booth.price)+'</span><span class="why">'+esc(t.booth.why)+'</span></a>';
+var sampleHtml='<a class="reco-item" href="https://shiorihondana.booth.pm/items/9306055"><span class="tag">無料</span><span class="name">無料お試し版サンプル集</span> <span class="price">¥0</span><span class="why">まずは無料サンプルで、道具の雰囲気を試してみてください。</span></a>';
+$("result-area").innerHTML=
+'<div class="result-card">'+
+'<p class="result-meta">✦ あなたが書きがちな主人公は ✦</p>'+
+'<p class="result-name">'+esc(t.name)+'</p>'+
+'<p class="catch">'+esc(t.catch)+'</p>'+
+'<p class="result-desc">'+esc(t.desc)+'</p>'+
+'<div class="stats">'+
+'<div class="stat"><div class="num">'+pctText+'%</div><div class="lab">この診断の全回答パターンでの割合</div></div>'+
+'<div class="stat"><div class="num">約'+per100+'人</div><div class="lab">100人いたら、の換算</div></div>'+
+'<div class="stat"><div class="num">'+esc(rarityLabel(pct))+'</div><div class="lab">珍しさの目安</div></div>'+
+"</div>"+
+'<p class="stat-note">割合は、実在の調査人数ではなく、この診断の全回答パターン（4の6乗＝4096通り）の中でこのタイプになる割合です。「100人いたら約'+per100+'人」は、その割合からの換算です。</p>'+
+'<div class="grid">'+
+'<div class="mini"><h3>輝く場面</h3><p>'+esc(t.scene)+"</p></div>"+
+'<div class="mini"><h3>書きがちな台詞・行動</h3><ul><li>'+esc(t.line)+"</li><li>"+esc(t.action)+"</li></ul></div>"+
+'<div class="mini"><h3>5軸グラフ</h3><div class="radar-wrap">'+radarSvg(values)+'</div><p class="hint">回答スコアから算出した目安です。</p></div>'+
+'<div class="mini"><h3>相棒タイプ・2位タイプ</h3><p><b>相棒は「'+esc(partner.name)+'」</b>が合うかもしれません。'+esc(t.partnerWhy)+'</p><p style="margin-top:8px">あなたの2位タイプは<b>「'+esc(second.name)+'」</b>でした。場面によっては、こちらの主人公も顔を出すかもしれません。</p></div>'+
+"</div>"+
+'<div class="today"><h3>今日の一手（5分）</h3><p>'+esc(t.today)+"</p></div>"+
+"</div>"+
+'<div class="reco"><h3>この主人公を書くときに、合うかもしれない道具</h3><div class="reco-list">'+freeHtml+boothHtml+sampleHtml+"</div></div>"+
+'<div class="actions">'+
+'<button type="button" class="btn pink" id="copy-result">結果をコピーする</button>'+
+'<button type="button" class="btn sky" id="retry">もう一度診断する</button>'+
+"</div>";
+$("copy-result").addEventListener("click",function(){
+copyText("主人公タイプ診断の結果は「"+t.name+"」でした。"+t.catch+"。全回答パターンでの割合は"+pctText+"%（100人いたら約"+per100+"人の換算）。あなたが書きがちな主人公は？ https://shiori-ho.github.io/hero-diagnosis/");
+});
+$("retry").addEventListener("click",function(){
+answers=[];current=0;
+$("result-panel").hidden=true;
+$("quiz-panel").hidden=false;
+renderQuestion();
+window.scrollTo({top:0,behavior:"smooth"});
+});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+$("back").addEventListener("click",function(){if(current>0){current--;renderQuestion();}});
+renderQuestion();
+}
+</script>
+</body>
+</html>
