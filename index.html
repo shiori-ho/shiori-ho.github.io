@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:19 -->
+<!-- 更新：2026/12/14 22:05 -->
 <!doctype html>
 <html lang="ja" translate="no">
 <head>
@@ -59,6 +59,35 @@ h1 .hl{ background:linear-gradient(transparent 62%, var(--pink-soft) 62%); paddi
 footer{ margin-top:34px; color:var(--ink-soft); font-size:.9rem; }
 footer a{ color:#2f637c; }
 </style>
+<style data-shiori-theme="entrance">
+.card.theme-creator-diagnosis{background:linear-gradient(160deg,#fff1f5,#eef8fc);border-color:#e07a9b}
+.card.theme-creator-diagnosis .tag{background:#dff2fa;color:#2f637c}
+.card.theme-deadline-diagnosis{background:linear-gradient(160deg,#fff0e8,#fff4dd);border-color:#d96c47}
+.card.theme-deadline-diagnosis .tag{background:#fde9c8;color:#8a5410}
+.card.theme-hero-diagnosis{background:linear-gradient(160deg,#faf0dd,#f2f7e4);border-color:#b07a3f}
+.card.theme-hero-diagnosis .tag{background:#e2edcb;color:#4c6527}
+.card.theme-block-diagnosis{background:linear-gradient(160deg,#fdf6e3,#f3effa);border-color:#d9a441}
+.card.theme-block-diagnosis .tag{background:#e6def5;color:#574a7d}
+.card.theme-genre-diagnosis{background:linear-gradient(160deg,#edf6f2,#fdf0ee);border-color:#4e8a7a}
+.card.theme-genre-diagnosis .tag{background:#f8dede;color:#8f363d}
+.card.theme-voice-diagnosis{background:linear-gradient(160deg,#f0f8f3,#edf7fc);border-color:#7ab8a0}
+.card.theme-voice-diagnosis .tag{background:#d6eef8;color:#2a6a8a}
+.card.theme-event-diagnosis{background:linear-gradient(160deg,#fdf8e2,#fff1f5);border-color:#e8b64c}
+.card.theme-event-diagnosis .tag{background:#fde3ec;color:#9c4465}
+.card.theme-input-diagnosis{background:linear-gradient(160deg,#fdf8e2,#eef1fc);border-color:#e8b64c}
+.card.theme-input-diagnosis .tag{background:#dde3f7;color:#42539c}
+.card.theme-tool-diagnosis{background:linear-gradient(160deg,#f2f5f7,#f9f1e2);border-color:#7d8a94}
+.card.theme-tool-diagnosis .tag{background:#efdfc6;color:#6e4a20}
+.card.theme-partner-diagnosis{background:linear-gradient(160deg,#fdf0f2,#eef2fc);border-color:#d96a7a}
+.card.theme-partner-diagnosis .tag{background:#dde6f8;color:#35559c}
+.card.theme-naming-diagnosis{background:linear-gradient(160deg,#fdf6e3,#eff8f0);border-color:#d9a441}
+.card.theme-naming-diagnosis .tag{background:#dcf0df;color:#356b42}
+.done-note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px;color:var(--ink-soft);font-size:.9rem}
+.done-clear{font:inherit;font-size:.85rem;cursor:pointer;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:2px 14px;color:var(--ink-soft)}
+.done-badge{display:inline-flex;align-items:center;gap:5px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.78rem;color:#8f3d5c;background:#fff;border:1.5px solid #e07a9b;border-radius:999px;padding:0 10px;margin-left:8px;vertical-align:middle}
+.done-badge .check{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#e07a9b;color:#fff;font-size:.62rem;line-height:1}
+.done-result{margin-top:6px !important;font-weight:700;color:var(--ink) !important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -66,8 +95,9 @@ footer a{ color:#2f637c; }
   <h1>創作する人のための、<span class="hl">小さな道具箱</span></h1>
   <p class="lead">小説・シナリオ・同人・イベント・公募・販売で困る場面の、無料で触れる道具を置いています。入力した内容は外部に送信されません。</p>
 
+  <p class="done-note"><span>診断の「やったよ」の印は、このブラウザの中だけに記録されます。</span><button type="button" class="done-clear" id="done-clear">やった印を消す</button></p>
   <div class="cards">
-    <a class="card" href="./creator-diagnosis/">
+    <a class="card theme-creator-diagnosis" href="./creator-diagnosis/" data-diagnosis="creator-diagnosis">
       <span class="tag pink">診断</span>
       <h2>創作タイプ診断</h2>
       <p>8問で、あなたに合う道具が分かります。</p>
@@ -77,52 +107,52 @@ footer a{ color:#2f637c; }
       <h2>今日の創作占い</h2>
       <p>今日の創作運と、小さなクエストをどうぞ。</p>
     </a>
-    <a class="card" href="./deadline-diagnosis/">
+    <a class="card theme-deadline-diagnosis" href="./deadline-diagnosis/" data-diagnosis="deadline-diagnosis">
       <span class="tag sky">診断</span>
       <h2>締切との付き合い方診断</h2>
       <p>あなたの締切タイプと、合う道具が分かります。</p>
     </a>
-    <a class="card" href="./hero-diagnosis/">
+    <a class="card theme-hero-diagnosis" href="./hero-diagnosis/" data-diagnosis="hero-diagnosis">
       <span class="tag pink">診断</span>
       <h2>あなたの作品の主人公タイプ診断</h2>
       <p>書きがちな主人公と、相棒タイプが分かります。</p>
     </a>
-    <a class="card" href="./block-diagnosis/">
+    <a class="card theme-block-diagnosis" href="./block-diagnosis/" data-diagnosis="block-diagnosis">
       <span class="tag sky">診断</span>
       <h2>創作の詰まりポイント診断</h2>
       <p>今の詰まりと、5分の一手が分かります。</p>
     </a>
-    <a class="card" href="./genre-diagnosis/">
+    <a class="card theme-genre-diagnosis" href="./genre-diagnosis/" data-diagnosis="genre-diagnosis">
       <span class="tag pink">診断</span>
       <h2>向いているジャンル診断</h2>
       <p>あなたに合うジャンルと道具が分かります。</p>
     </a>
-    <a class="card" href="./voice-diagnosis/">
+    <a class="card theme-voice-diagnosis" href="./voice-diagnosis/" data-diagnosis="voice-diagnosis">
       <span class="tag sky">診断</span>
       <h2>キャラクターの口調タイプ診断</h2>
       <p>書きがちなセリフの口調が分かります。</p>
     </a>
-    <a class="card" href="./event-diagnosis/">
+    <a class="card theme-event-diagnosis" href="./event-diagnosis/" data-diagnosis="event-diagnosis">
       <span class="tag pink">診断</span>
       <h2>イベント参加スタイル診断</h2>
       <p>同人イベントの過ごし方タイプが分かります。</p>
     </a>
-    <a class="card" href="./input-diagnosis/">
+    <a class="card theme-input-diagnosis" href="./input-diagnosis/" data-diagnosis="input-diagnosis">
       <span class="tag sky">診断</span>
       <h2>インプット・読書タイプ診断</h2>
       <p>作品の楽しみ方タイプが分かります。</p>
     </a>
-    <a class="card" href="./tool-diagnosis/">
+    <a class="card theme-tool-diagnosis" href="./tool-diagnosis/" data-diagnosis="tool-diagnosis">
       <span class="tag pink">診断</span>
       <h2>あなたの創作道具タイプ診断</h2>
       <p>万年筆、付箋、辞書。あなたはどの道具？</p>
     </a>
-    <a class="card" href="./partner-diagnosis/">
+    <a class="card theme-partner-diagnosis" href="./partner-diagnosis/" data-diagnosis="partner-diagnosis">
       <span class="tag sky">診断</span>
       <h2>創作相性・組み方診断</h2>
       <p>一緒に作るときの役割と相性が分かります。</p>
     </a>
-    <a class="card" href="./naming-diagnosis/">
+    <a class="card theme-naming-diagnosis" href="./naming-diagnosis/" data-diagnosis="naming-diagnosis">
       <span class="tag pink">診断</span>
       <h2>タイトル・ネーミングセンス診断</h2>
       <p>あなたの付け方の癖が分かります。</p>
@@ -204,5 +234,28 @@ footer a{ color:#2f637c; }
     まずは無料で試したい方は <a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a> をどうぞ。</p>
   </footer>
 </div>
+<script data-shiori-done="entrance">
+(function(){
+function paint(){
+  document.querySelectorAll("[data-diagnosis]").forEach(function(card){
+    var raw=null;try{raw=localStorage.getItem("shiori-done-"+card.getAttribute("data-diagnosis"));}catch(e){}
+    var old=card.querySelector(".done-badge");if(old)old.remove();
+    var oldR=card.querySelector(".done-result");if(oldR)oldR.remove();
+    if(!raw)return;
+    var data;try{data=JSON.parse(raw);}catch(e){data={result:raw};}
+    var b=document.createElement("span");b.className="done-badge";
+    b.innerHTML='<span class="check" aria-hidden="true">✓</span>やったよ';
+    var h=card.querySelector("h2");if(h)h.appendChild(b);
+    if(data&&data.result){var p=document.createElement("p");p.className="done-result";p.textContent="結果: "+data.result;card.appendChild(p);}
+  });
+}
+var btn=document.getElementById("done-clear");
+if(btn)btn.addEventListener("click",function(){
+  try{Object.keys(localStorage).filter(function(k){return k.indexOf("shiori-done-")===0;}).forEach(function(k){localStorage.removeItem(k);});}catch(e){}
+  paint();
+});
+paint();
+})();
+</script>
 </body>
 </html>
