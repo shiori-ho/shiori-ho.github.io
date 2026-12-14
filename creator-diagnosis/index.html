@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:50 -->
+<!-- 更新：2026/12/14 22:10 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -98,6 +98,41 @@ footer a{color:#2f637c;font-weight:700}
 .share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
 @media (max-width:360px){.share-actions .btn{flex-basis:100%}}
 </style>
+<style data-shiori-theme="creator-diagnosis">
+/* テーマ: 作業机と紙 */
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#5d6d79;--muted:#5d6d79;--sky:#5aa9c9;--blue:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--gold:#e07a9b}
+body{background-color:#fff8ec;background-image:linear-gradient(rgba(90,169,201,.14) 1px,transparent 1px),radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px);background-size:100% 34px,26px 26px;}
+h1{color:#3d4a57}
+.lead,.hint{color:#5d6d79}
+.hl{background:linear-gradient(transparent 62%,#fde3ec 62%)}
+.brand{background:#dff2fa;border-color:#5aa9c9;color:#2f637c}
+.brand.pink{background:#fde3ec;border-color:#e07a9b;color:#8f3d5c}
+.panel,.card{background:#fffdf7;border-color:#e8dcc8}
+.notice{background:#eef8fc;border-color:#5aa9c9;color:#5d6d79}
+.progress-row,.catch,.today h3,.radar-wrap h3{color:#2f637c}
+.bar{border-color:#e8dcc8}.bar i{background:linear-gradient(90deg,#5aa9c9,#e07a9b)}
+.opt{border-color:#e8dcc8}.opt:hover{border-color:#e07a9b}.opt b{color:#8f3d5c}
+.btn.sky,.btn.blue{background:#eef8fc;border-color:#5aa9c9;color:#2f637c}
+.btn.pink{background:#fff1f5;border-color:#e07a9b;color:#8f3d5c}
+.share-actions .btn.pink{background:#fff1f5;border-color:#e07a9b;color:#8f3d5c}
+.result-card{background:linear-gradient(160deg,#fff1f5,#eef8fc);border-color:#e07a9b;color:#3d4a57}
+.result-card::before{background:#e07a9b}
+.result-card::after{content:"✦ ✦ ✦";color:#5aa9c9}
+.result-meta,.mini h3,.stats .pct{color:#8f3d5c}
+.mini,.today,.stats,.radar-wrap{border-color:#e8dcc8}
+.today{border-color:#5aa9c9}
+.stats{border-color:#e07a9b}
+.rarity{background:#dff2fa;border-color:#5aa9c9;color:#2f637c}
+.done-badge{display:inline-flex;align-items:center;gap:6px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.88rem;color:#8f3d5c;background:#fff;border:2px solid #e07a9b;border-radius:999px;padding:2px 14px 3px;margin:10px auto 0}
+.done-badge .check{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e07a9b;color:#fff;font-size:.72rem;line-height:1}
+</style>
+<style>
+/* 入口リンク（ほんおくの棚） */
+.entrance-back{margin:0 0 10px}
+.entrance-more{margin-top:14px;text-align:center}
+.entrance-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:2px dashed #7fb6cc;border-radius:999px;background:rgba(255,255,255,.85);color:#3d4a57;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.4}
+.entrance-link:hover,.entrance-link:focus-visible{text-decoration:underline}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -108,6 +143,7 @@ footer a{color:#2f637c;font-weight:700}
 <path d="M118 24 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
 <circle cx="28" cy="88" r="5" fill="#bfe3f2"/><circle cx="132" cy="84" r="4" fill="#f2b8cc"/>
 </svg>
+<div class="entrance-back"><a class="entrance-link" href="https://shiori-ho.github.io/">← ほんおくの棚へ戻る</a></div>
 <div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
 <h1>創作タイプ診断<br><span class="hl">あなたに合う道具はどれ？</span></h1>
 <p class="lead">8つの質問に答えると、今のあなたの創作の進め方に合うかもしれない道具をご案内します。直感で選んで大丈夫です。</p>
@@ -372,7 +408,7 @@ $("result-area").innerHTML=
 '</div>'+
 "</div>"+
 '<div class="reco"><h3>あなたに合うかもしれない道具</h3><div class="reco-list">'+freeHtml+boothHtml+sampleHtml+"</div></div>"+
-'<div class="share-actions"><a class="btn pink" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button><button type="button" class="btn pink" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>'+
+'<div class="share-actions"><a class="btn pink" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button><button type="button" class="btn pink" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div><div class="entrance-more"><a class="entrance-link" href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></div>'+
 '<div class="actions">'+
 '<button type="button" class="btn sky" id="retry">もう一度診断する</button>'+
 "</div>";
@@ -389,6 +425,29 @@ window.scrollTo({top:0,behavior:"smooth"});
 $("back").addEventListener("click",function(){if(current>0){current--;renderQuestion();}});
 renderQuestion();
 }
+</script>
+<script data-shiori-done="creator-diagnosis">
+(function(){
+var KEY="shiori-done-creator-diagnosis",last="";
+function visible(el){for(var n=el;n&&n!==document.body;n=n.parentElement){var s=getComputedStyle(n);if(s.display==="none"||s.visibility==="hidden")return false;if(n.hidden)return false;}return true;}
+function check(){
+  var el=document.getElementById("result-name")||document.getElementById("result-type")||document.querySelector(".result-name");
+  if(!el)return;
+  var name=(el.textContent||"").replace(/★/g,"").trim();
+  if(!name||name===last||!visible(el))return;
+  last=name;
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+  var card=el.closest?el.closest(".result-card"):null;
+  if(!card)card=el.parentElement;
+  if(card&&!card.querySelector(".done-badge")){
+    var b=document.createElement("p");b.className="done-badge";
+    b.innerHTML='<span class="check" aria-hidden="true">✓</span>やったよ';
+    card.insertBefore(b,card.firstChild);
+  }
+}
+new MutationObserver(check).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden","class","style"]});
+check();
+})();
 </script>
 </body>
 </html>
