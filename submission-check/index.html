@@ -1,0 +1,959 @@
+<!-- 更新：2026/12/14 20:57 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<meta name="description" content="文字数から400字詰め原稿用紙の枚数や、40字×30行などの形式別ページ数を換算し、公募への応募前チェックもできる無料ツールです。入力内容は外部に送信されません。" />
+<link rel="icon" href="data:," />
+<title>公募フォーマット換算＆応募前チェック｜しおり｜本棚の奥の事件簿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+:root{
+  --cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+  --sky:#5aa9c9; --sky-deep:#2f637c; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+  --pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+  --line:#e8dcc8; --warn:#b4552d; --warn-bg:#fdf0e4;
+  --radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+  --radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+  background:
+    radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+    var(--cream);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button{ font:inherit; cursor:pointer; min-height:42px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible{
+  outline:3px solid var(--sky); outline-offset:2px;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:20px 18px 56px; }
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px; }
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.brand{
+  font-family:"Yomogi",cursive; font-size:1.02rem; color:#4a7d94;
+  background:var(--sky-soft); padding:2px 14px 4px;
+  border:2px solid #a8d4e8; border-radius:var(--radius-wobble);
+}
+h1{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+  font-size:clamp(1.8rem,5.2vw,2.95rem); line-height:1.32; margin:16px 0 8px; letter-spacing:.01em;
+}
+h1 .hl-sky{ background:linear-gradient(transparent 62%, var(--sky-soft) 62%); padding:0 .08em; }
+h1 .hl-sky2{ background:linear-gradient(transparent 62%, #bfe3f2 62%); padding:0 .08em; }
+.lead{ max-width:44em; margin:0; color:var(--ink-soft); }
+.doodles{ position:absolute; right:2px; top:16px; width:168px; pointer-events:none; }
+@media (max-width:760px){ .doodles{ width:96px; top:8px; opacity:.92; } .lead{ padding-right:52px; } }
+
+.warn-strip{
+  margin:22px 0 0; font-size:.95rem; color:#7a3d1e;
+  background:var(--warn-bg); border:2px dashed #e0a878;
+  border-radius:16px 19px 15px 20px/19px 15px 20px 16px; padding:12px 16px;
+}
+.warn-strip b{ font-family:"Zen Maru Gothic",sans-serif; }
+
+/* ---------- layout / panel ---------- */
+.layout{ display:grid; grid-template-columns:410px 1fr; gap:26px; align-items:start; margin-top:26px; }
+@media (max-width:920px){ .layout{ grid-template-columns:1fr; } }
+.panel{
+  background:var(--paper); border:2px solid var(--line);
+  border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+  box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+  padding:22px 22px 24px;
+}
+.form-panel{ position:sticky; top:16px; }
+@media (max-width:920px){ .form-panel{ position:static; } }
+.panel h2, .section-title{
+  font-family:"Zen Maru Gothic",sans-serif; font-size:1.28rem; margin:0 0 4px;
+  display:flex; align-items:center; gap:9px;
+}
+.num{
+  display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+  background:var(--sky); color:#fff; font-size:.95rem; border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+}
+.num.pink{ background:var(--pink); }
+.sub{ margin:0 0 16px; color:var(--ink-soft); font-size:.92rem; }
+
+/* ---------- form ---------- */
+label.field{ display:block; margin-bottom:15px; }
+.lab{
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1rem; margin-bottom:5px;
+}
+.req{ font-size:.72rem; font-weight:700; color:#fff; background:var(--sky); border-radius:999px; padding:1px 9px; line-height:1.7; }
+.opt{ font-size:.72rem; font-weight:700; color:#4a7d94; background:var(--sky-soft); border-radius:999px; padding:1px 9px; line-height:1.7; }
+.hint{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400; font-family:"Noto Sans JP",sans-serif; }
+input[type="text"], input[type="number"], input[type="date"], textarea{
+  width:100%; font:inherit; color:var(--ink); background:#fff;
+  border:2px solid #d9e6ec; border-radius:14px 16px 13px 17px/16px 13px 17px 14px;
+  padding:10px 13px; min-height:46px;
+}
+textarea{ min-height:96px; resize:vertical; line-height:1.7; }
+input:focus, textarea:focus{ border-color:var(--sky); outline:none; box-shadow:0 0 0 3px var(--sky-soft); }
+::placeholder{ color:#a9b6c0; }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+@media (max-width:480px){ .grid2{ grid-template-columns:1fr; } }
+.unit-row{ display:flex; align-items:center; gap:8px; }
+.unit-row input{ flex:1; min-width:0; }
+.unit{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; color:var(--ink-soft); flex:none; }
+
+.btn{
+  border:2px solid var(--ink); border-radius:var(--radius-wobble);
+  padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  background:#fff; color:var(--ink); transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg); }
+.btn:active{ transform:translateY(1px); }
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:var(--sky-deep); }
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c; }
+.btn.small{ min-height:38px; padding:4px 14px; font-size:.9rem; }
+.sample-row{ display:flex; gap:9px; flex-wrap:wrap; margin:2px 0 16px; }
+.promise{
+  margin:16px 0 0; font-size:.86rem; color:var(--ink-soft);
+  background:var(--sky-pale); border:1.5px dashed #a8d4e8; border-radius:14px; padding:10px 13px;
+}
+.note-box{
+  margin:14px 0 0; font-size:.88rem; color:var(--ink-soft);
+  background:var(--pink-pale); border:1.5px dashed #eda9c0; border-radius:14px; padding:11px 14px;
+}
+.note-box b{ color:#8f3d5c; font-family:"Zen Maru Gothic",sans-serif; }
+.note-box p{ margin:0; }
+.note-box p + p{ margin-top:6px; }
+.count-line{ font-size:.88rem; color:var(--ink-soft); margin:6px 2px 0; }
+.count-line b{ color:var(--sky-deep); font-family:"Zen Maru Gothic",sans-serif; }
+
+/* ---------- モード切替 ---------- */
+.tabs{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; }
+.tab{
+  min-height:40px; padding:5px 16px; border-radius:999px; background:#fff;
+  border:2px solid #d9e6ec; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:.93rem; color:var(--ink-soft);
+}
+.tab[aria-pressed="true"]{ background:var(--sky); border-color:var(--sky); color:#fff; }
+.mode-pane[hidden]{ display:none; }
+
+/* ---------- 換算結果 ---------- */
+.genko-card{
+  position:relative; background:#fff; border:2px solid #bcdcee;
+  border-radius:10px 26px 26px 10px/10px 30px 30px 10px;
+  box-shadow:0 3px 0 #d7ecf5, 0 14px 30px rgba(74,125,148,.10);
+  padding:26px 28px 22px 40px; overflow:hidden;
+}
+.genko-card::before{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg, rgba(90,169,201,.10) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(0deg, rgba(90,169,201,.10) 0 1px, transparent 1px 34px);
+}
+.genko-card::after{
+  content:""; position:absolute; left:18px; top:14px; bottom:14px;
+  border-left:2px dashed #f2b8cc; pointer-events:none;
+}
+.sticky-note{
+  position:absolute; top:12px; right:18px; transform:rotate(3deg); z-index:1;
+  font-family:"Yomogi",cursive; font-size:.95rem; color:var(--sky-deep);
+  background:#fde9a8; border:1.5px solid #ecd27e; border-radius:4px 4px 14px 4px;
+  padding:3px 14px 5px; box-shadow:0 3px 6px rgba(122,96,52,.15);
+}
+.genko-inner{ position:relative; z-index:1; }
+.genko-label{ margin:0; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; color:var(--ink-soft); }
+.genko-main{
+  margin:2px 0 0; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+  font-size:clamp(1.7rem,4.6vw,2.5rem); line-height:1.35; color:var(--sky-deep);
+}
+.genko-main .big{ font-size:1.35em; }
+.genko-sub{ margin:6px 0 0; color:var(--ink-soft); font-size:.94rem; }
+.limit-judge{
+  margin:14px 0 0; font-size:.93rem; border-radius:14px; padding:10px 14px;
+  border:1.5px dashed #a8d4e8; background:var(--sky-pale); color:var(--ink);
+}
+.limit-judge b{ font-family:"Zen Maru Gothic",sans-serif; }
+.limit-judge.over{ border-color:#e0a878; background:var(--warn-bg); color:#7a3d1e; }
+.limit-judge[hidden]{ display:none; }
+
+.format-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+@media (max-width:560px){ .format-grid{ grid-template-columns:1fr; } }
+.format-card{
+  background:#fff; border:2px solid var(--line);
+  border-radius:16px 19px 15px 20px/19px 15px 20px 16px; padding:14px 16px 12px;
+}
+.format-card.custom{ border-color:#bcdcee; background:var(--sky-pale); }
+.f-name{ margin:0; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.02rem; }
+.f-per{ margin:0; font-size:.82rem; color:var(--ink-soft); }
+.f-pages{ margin:6px 0 0; font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.45rem; color:var(--sky-deep); line-height:1.4; }
+.f-pages .unit-s{ font-size:.95rem; }
+.f-detail{ margin:2px 0 0; font-size:.86rem; color:var(--ink-soft); }
+.copy-row{ display:flex; gap:9px; flex-wrap:wrap; margin-top:18px; align-items:center; }
+
+/* ---------- チェックリスト ---------- */
+.check-panel{ margin-top:30px; }
+.check-head{ display:flex; align-items:flex-start; gap:14px; flex-wrap:wrap; }
+.check-head .grow{ flex:1; min-width:220px; }
+.confirm-date{ width:230px; flex:none; }
+@media (max-width:560px){ .confirm-date{ width:100%; } }
+.progress-row{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:18px 0 6px; }
+.progress-label{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.1rem; }
+.progress-bar{
+  flex:1; min-width:140px; height:16px; background:#fff;
+  border:2px solid #d9e6ec; border-radius:999px; overflow:hidden;
+}
+.progress-fill{
+  height:100%; width:0%;
+  background:linear-gradient(90deg,#6db6d6,#e58bab);
+  border-radius:999px; transition:width .25s ease;
+}
+.progress-msg{ color:var(--ink-soft); font-size:.9rem; }
+fieldset{ border:0; margin:0; padding:0; }
+legend{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.02rem; padding:0; margin:20px 0 8px; }
+legend .legend-tag{
+  display:inline-block; padding:2px 14px 4px; border:2px solid; border-radius:var(--radius-wobble2); background:#fff;
+}
+.legend-sky{ color:var(--sky-deep); background:var(--sky-soft) !important; border-color:#7dbcd8 !important; }
+.legend-pink{ color:#8f3d5c; background:var(--pink-soft) !important; border-color:#eda9c0 !important; }
+.check-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+@media (max-width:760px){ .check-list{ grid-template-columns:1fr; } }
+.check-item{
+  display:flex; gap:11px; align-items:flex-start; background:#fff;
+  border:2px solid var(--line); border-radius:16px 19px 15px 20px/19px 15px 20px 16px;
+  padding:12px 15px; cursor:pointer; transition:background .12s ease, border-color .12s ease;
+}
+.check-item:hover{ border-color:#cfe2ec; }
+.check-item input[type="checkbox"]{
+  width:24px; height:24px; flex:none; margin:3px 0 0; accent-color:var(--sky); cursor:pointer;
+}
+.check-item .c-body{ min-width:0; }
+.check-item .c-name{ display:block; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; line-height:1.55; }
+.check-item .c-hint{ display:block; font-size:.84rem; color:var(--ink-soft); line-height:1.65; margin-top:2px; }
+.check-item.done{ background:var(--sky-pale); border-color:#bcdcee; }
+.check-item.done .c-name{ color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--pink); text-decoration-thickness:2px; }
+.check-actions{ display:flex; gap:9px; flex-wrap:wrap; margin-top:22px; }
+
+/* ---------- footer / toast ---------- */
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.92rem; }
+footer .hand{ font-family:"Yomogi",cursive; font-size:1.05rem; color:#4a7d94; margin:0 0 6px; }
+footer p{ margin:4px 0; }
+footer a{ color:var(--sky-deep); font-weight:700; }
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translate(-50%,16px); opacity:0; pointer-events:none;
+  background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  padding:10px 22px; border-radius:999px; transition:opacity .2s ease, transform .2s ease; z-index:20;
+  max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; } html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg class="doodles" viewBox="0 0 176 128" aria-hidden="true">
+    <!-- 原稿用紙 -->
+    <g transform="rotate(-5 52 64)">
+      <rect x="18" y="14" width="68" height="96" rx="5" fill="#fffdf7" stroke="#5aa9c9" stroke-width="3"/>
+      <path d="M35 14 v96 M52 14 v96 M69 14 v96" stroke="#bfe3f2" stroke-width="2"/>
+      <path d="M18 38 h68 M18 62 h68 M18 86 h68" stroke="#bfe3f2" stroke-width="2"/>
+      <path d="M24 26 h5 M41 26 h5 M58 26 h5 M75 26 h5 M24 50 h5 M41 50 h5 M58 50 h5" stroke="#3d4a57" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M24 74 h5 M41 74 h5" stroke="#e07a9b" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <!-- 封筒 -->
+    <g transform="rotate(6 128 84)">
+      <rect x="92" y="58" width="74" height="50" rx="6" fill="#fffdf7" stroke="#e07a9b" stroke-width="3"/>
+      <path d="M94 62 l35 26 35-26" fill="none" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="152" cy="72" r="7" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5"/>
+      <path d="M148.5 72 l2.5 2.5 4.5-5" fill="none" stroke="#e07a9b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path d="M150 12 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5-7.5 -7.5-2.5 7.5-2.5Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="102" cy="34" r="4" fill="#bfe3f2"/>
+    <circle cx="24" cy="120" r="3.5" fill="#f2b8cc"/>
+  </svg>
+  <div class="brandline">
+    <span class="brand">しおり｜本棚の奥の事件簿</span>
+  </div>
+  <h1><span class="hl-sky">公募の枚数</span>を換算して、<br><span class="hl-sky2">応募前</span>に確かめる。</h1>
+  <p class="lead">文字数を入れるだけで、400字詰め原稿用紙の枚数と、40字×30行などの形式別のページ数が分かります。行数から逆に数えることもできます。下のチェックリストで、送る前に見落としやすい所も一緒に確かめられます。</p>
+  <p class="warn-strip"><b>賞ごとの条件は、ここでは固定していません。</b>枚数・字数の数え方やファイル形式などの条件は賞ごとに違い、募集要項が更新されることもあります。応募する前に、<b>募集要項の最新版を確認してください</b>。</p>
+</header>
+
+<div class="layout">
+  <!-- ===== 入力 ===== -->
+  <section class="panel form-panel" aria-labelledby="form-title">
+    <h2 id="form-title"><span class="num">1</span>分量を入れる</h2>
+    <p class="sub">入力するたびに、右の換算結果がその場で変わります。</p>
+
+    <div class="sample-row">
+      <button type="button" class="btn sky small" id="sample-btn">サンプルを入れる</button>
+      <button type="button" class="btn small" id="clear-btn">入力を全部消す</button>
+    </div>
+
+    <div class="tabs" role="group" aria-label="換算の方法">
+      <button type="button" class="tab" data-mode="chars" aria-pressed="true">文字数から換算</button>
+      <button type="button" class="tab" data-mode="lines" aria-pressed="false">行数から換算</button>
+    </div>
+
+    <form id="calc-form" novalidate>
+      <div class="mode-pane" id="pane-chars">
+        <label class="field">
+          <span class="lab">作品の文字数 <span class="req">基本</span></span>
+          <span class="hint">空白や改行を含むかどうかは賞ごとに違います。数え方は募集要項で確認してください</span>
+          <span class="unit-row">
+            <input type="text" id="in-chars" inputmode="numeric" placeholder="例：24,800" autocomplete="off">
+            <span class="unit">字</span>
+          </span>
+        </label>
+
+        <label class="field">
+          <span class="lab">本文を貼って数える <span class="opt">任意</span></span>
+          <span class="hint">貼り付けた本文は、この画面の中だけで数えます。保存も送信もしません</span>
+          <textarea id="in-text" placeholder="ここに本文を貼り付けると、文字数を数えます"></textarea>
+        </label>
+        <p class="count-line" id="count-line" aria-live="polite"></p>
+        <div class="sample-row" style="margin-top:10px">
+          <button type="button" class="btn sky small" id="use-count-btn">数えた文字数を使う</button>
+        </div>
+      </div>
+
+      <div class="mode-pane" id="pane-lines" hidden>
+        <label class="field">
+          <span class="lab">作品の総行数 <span class="req">基本</span></span>
+          <span class="hint">書式を設定した原稿で、本文が何行あるかを入れてください。空行も1行として数えます</span>
+          <span class="unit-row">
+            <input type="text" id="in-total-lines" inputmode="numeric" placeholder="例：620" autocomplete="off">
+            <span class="unit">行</span>
+          </span>
+        </label>
+        <div class="grid2">
+          <label class="field">
+            <span class="lab">1行の文字数</span>
+            <span class="unit-row">
+              <input type="text" id="in-line-chars" inputmode="numeric" placeholder="例：40" autocomplete="off">
+              <span class="unit">字</span>
+            </span>
+          </label>
+          <label class="field">
+            <span class="lab">1ページの行数</span>
+            <span class="unit-row">
+              <input type="text" id="in-page-lines" inputmode="numeric" placeholder="例：30" autocomplete="off">
+              <span class="unit">行</span>
+            </span>
+          </label>
+        </div>
+        <p class="count-line" id="lines-line" aria-live="polite"></p>
+      </div>
+
+      <div class="grid2" style="margin-top:6px">
+        <label class="field">
+          <span class="lab">字数の下限 <span class="opt">任意</span></span>
+          <span class="unit-row">
+            <input type="text" id="in-min" inputmode="numeric" placeholder="例：10,000" autocomplete="off">
+            <span class="unit">字</span>
+          </span>
+        </label>
+        <label class="field">
+          <span class="lab">字数の上限 <span class="opt">任意</span></span>
+          <span class="unit-row">
+            <input type="text" id="in-max" inputmode="numeric" placeholder="例：30,000" autocomplete="off">
+            <span class="unit">字</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span class="lab">指定形式・1行の文字数 <span class="opt">任意</span></span>
+          <span class="hint">募集要項で指定された書式があるときに入れてください</span>
+          <span class="unit-row">
+            <input type="text" id="in-custom-chars" inputmode="numeric" placeholder="例：42" autocomplete="off">
+            <span class="unit">字</span>
+          </span>
+        </label>
+        <label class="field">
+          <span class="lab">指定形式・1ページの行数 <span class="opt">任意</span></span>
+          <span class="unit-row">
+            <input type="text" id="in-custom-lines" inputmode="numeric" placeholder="例：34" autocomplete="off">
+            <span class="unit">行</span>
+          </span>
+        </label>
+      </div>
+    </form>
+
+    <div class="note-box">
+      <p><b>実際の枚数は、もう少し増えます</b></p>
+      <p>この換算は、文字が隙間なく詰まっている前提の概算です。実際の原稿では、改行・空行・会話行の行末の空き・章の区切りなどで行数が増えるため、実際の枚数やページ数は換算より多くなることがあります。最終的には、指定された書式で実際に組んだ原稿の枚数で確認してください。</p>
+    </div>
+
+    <p class="promise">入力した内容は、この画面の中だけで使います。入力内容は外部に送信されませんし、保存もされません。</p>
+  </section>
+
+  <!-- ===== 換算結果 ===== -->
+  <section aria-labelledby="result-title">
+    <h2 class="section-title" id="result-title"><span class="num">2</span>換算結果</h2>
+    <p class="sub">400字詰め原稿用紙の枚数と、形式ごとのページ数の概算です。</p>
+
+    <div class="genko-card">
+      <span class="sticky-note" id="sticky-note">400字詰め換算</span>
+      <div class="genko-inner" aria-live="polite">
+        <p class="genko-label" id="genko-label">400字詰め原稿用紙（20字×20行）で</p>
+        <p class="genko-main" id="genko-main"></p>
+        <p class="genko-sub" id="genko-sub"></p>
+        <p class="limit-judge" id="limit-judge" hidden></p>
+      </div>
+    </div>
+
+    <div class="format-grid" id="format-grid"></div>
+
+    <div class="copy-row">
+      <button type="button" class="btn sky small" id="copy-result">換算結果をコピー</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== 応募前チェックリスト ===== -->
+<section class="panel check-panel" aria-labelledby="check-title">
+  <div class="check-head">
+    <div class="grow">
+      <h2 id="check-title"><span class="num pink">3</span>応募前チェックリスト</h2>
+      <p class="sub" style="margin-bottom:0">確かめた項目にチェックを入れてください。未チェックの項目だけをコピーして、メモや付箋に残せます。</p>
+    </div>
+    <label class="field confirm-date" style="margin-bottom:0">
+      <span class="lab">募集要項を確認した日</span>
+      <input type="date" id="in-confirm-date">
+    </label>
+  </div>
+
+  <p class="warn-strip" style="margin-top:16px"><b>条件の数値は、ここでは決めていません。</b>枚数・字数の上限やファイル形式などは賞ごとに違います。応募する前に、<b>募集要項の最新版を確認してください</b>。<span id="confirm-date-note"></span></p>
+
+  <div class="progress-row">
+    <span class="progress-label" id="progress-label" aria-live="polite"></span>
+    <div class="progress-bar" role="progressbar" id="progress-bar" aria-label="チェックの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <span class="progress-msg" id="progress-msg"></span>
+  </div>
+
+  <div id="check-groups"></div>
+
+  <div class="check-actions">
+    <button type="button" class="btn pink small" id="copy-unchecked">未チェック項目をコピー</button>
+    <button type="button" class="btn small" id="uncheck-all">全部チェックを外す</button>
+  </div>
+</section>
+
+<footer>
+  <p class="hand">封をする前に、もう一度だけ。</p>
+  <p>創作の道具はほかにもあります。</p>
+  <p><a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+  <p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/*PURE-BEGIN*/
+/* 換算の計算だけを行う関数群。画面の部品には触れません。 */
+function parseCount(raw){
+  if (raw === null || raw === undefined) return null;
+  var s = String(raw).replace(/[,\s　]/g, "");
+  if (s === "") return null;
+  if (!/^\d+$/.test(s)) return null;
+  var n = Number(s);
+  if (!isFinite(n) || n < 0) return null;
+  return n;
+}
+function ceilDiv(a, b){
+  if (b === null || b === undefined || b <= 0) return null;
+  if (a === null || a === undefined || a < 0) return null;
+  if (a === 0) return 0;
+  return Math.ceil(a / b);
+}
+/* 文字数 chars を、1ページ per 字の形式で数えた結果を返します。 */
+function pagesFor(chars, per){
+  if (chars === null || chars === undefined || chars < 0) return null;
+  if (per === null || per === undefined || per <= 0) return null;
+  var pages = ceilDiv(chars, per);
+  var lastPageChars = chars === 0 ? 0 : chars - (pages - 1) * per;
+  return {
+    per: per,
+    pages: pages,
+    exact: chars / per,
+    lastPageChars: lastPageChars,
+    roomOnLastPage: chars === 0 ? per : per - lastPageChars
+  };
+}
+/* 行数から、収容できる文字数の上限とページ数を返します。 */
+function estimateFromLines(totalLines, lineChars, pageLines){
+  if (totalLines === null || totalLines === undefined || totalLines < 0) return null;
+  if (lineChars === null || lineChars === undefined || lineChars <= 0) return null;
+  return {
+    capacityChars: totalLines * lineChars,
+    pages: (pageLines && pageLines > 0) ? ceilDiv(totalLines, pageLines) : null
+  };
+}
+/* 下限・上限（どちらも任意）に対して、文字数が収まっているかを返します。 */
+function judgeLimit(chars, min, max){
+  if (chars === null || chars === undefined) return null;
+  var hasMin = (min !== null && min !== undefined);
+  var hasMax = (max !== null && max !== undefined);
+  if (!hasMin && !hasMax) return null;
+  if (hasMin && hasMax && min > max) return { state: "invalid" };
+  if (hasMax && chars > max) return { state: "over", diff: chars - max };
+  if (hasMin && chars < min) return { state: "under", diff: min - chars };
+  return {
+    state: "within",
+    roomToMax: hasMax ? max - chars : null,
+    aboveMin: hasMin ? chars - min : null
+  };
+}
+/* 貼り付けた本文の文字数を、数え方ごとに返します。 */
+function countText(text){
+  var s = (text === null || text === undefined) ? "" : String(text);
+  var chars = Array.from(s);
+  var noNewline = chars.filter(function(c){ return c !== "\n" && c !== "\r"; }).length;
+  var noSpace = chars.filter(function(c){
+    return c !== "\n" && c !== "\r" && c !== " " && c !== "　" && c !== "\t";
+  }).length;
+  var lines = s === "" ? 0 : s.split(/\r\n|\r|\n/).length;
+  return { total: chars.length, noNewline: noNewline, noSpace: noSpace, lines: lines };
+}
+function formatNumber(n){
+  if (n === null || n === undefined) return "―";
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+function formatExact(x){
+  if (x === null || x === undefined) return "―";
+  var rounded = Math.round(x * 10) / 10;
+  return (rounded % 1 === 0) ? String(rounded) : rounded.toFixed(1);
+}
+/*PURE-END*/
+
+var $ = function(id){ return document.getElementById(id); };
+var inputs = {
+  chars: $("in-chars"), text: $("in-text"),
+  totalLines: $("in-total-lines"), lineChars: $("in-line-chars"), pageLines: $("in-page-lines"),
+  min: $("in-min"), max: $("in-max"),
+  customChars: $("in-custom-chars"), customLines: $("in-custom-lines"),
+  confirmDate: $("in-confirm-date")
+};
+
+var SAMPLE = {
+  chars: "24,800", totalLines: "620", lineChars: "40", pageLines: "30",
+  min: "10,000", max: "30,000", customChars: "42", customLines: "34"
+};
+
+var FORMATS = [
+  { name: "40字×30行", lineChars: 40, pageLines: 30, note: "公募で指定されることの多い形式です" },
+  { name: "30字×40行", lineChars: 30, pageLines: 40, note: "1ページの文字数は40字×30行と同じです" },
+  { name: "20字×20行", lineChars: 20, pageLines: 20, note: "400字詰め原稿用紙と同じ分量です" },
+  { name: "40字×40行", lineChars: 40, pageLines: 40, note: "行数が多い分、ページ数は少なめになります" }
+];
+
+var currentMode = "chars";
+var lastResult = null; /* コピー用に直近の換算結果を保持します */
+
+/* ---------- toast / copy ---------- */
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
+function copyText(text, doneMsg){
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast(doneMsg); }
+    catch(e){ toast("コピーできませんでした。長押しで選んでください"); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(doneMsg); }, fallback);
+  } else { fallback(); }
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ---------- 換算結果の表示 ---------- */
+function currentChars(){
+  /* 換算の元になる文字数と、その出どころを返します。 */
+  if (currentMode === "lines"){
+    var est = estimateFromLines(
+      parseCount(inputs.totalLines.value),
+      parseCount(inputs.lineChars.value),
+      parseCount(inputs.pageLines.value)
+    );
+    if (!est) return { chars: null, estimate: true, est: null };
+    return { chars: est.capacityChars, estimate: true, est: est };
+  }
+  return { chars: parseCount(inputs.chars.value), estimate: false, est: null };
+}
+
+function renderCountLine(){
+  var counts = countText(inputs.text.value);
+  var el = $("count-line");
+  if (counts.total === 0){
+    el.textContent = "本文を貼り付けると、ここに文字数が出ます。";
+    return counts;
+  }
+  el.innerHTML =
+    "空白・改行を除いて <b>" + formatNumber(counts.noSpace) + "字</b>／" +
+    "改行だけを除いて <b>" + formatNumber(counts.noNewline) + "字</b>／" +
+    "全部で <b>" + formatNumber(counts.total) + "字</b>（" + formatNumber(counts.lines) + "行）";
+  return counts;
+}
+
+function renderLinesLine(est){
+  var el = $("lines-line");
+  if (!est){
+    el.textContent = "総行数と1行の文字数を入れると、ここに概算が出ます。";
+    return;
+  }
+  var text = "収容できる文字数の上限は、約 <b>" + formatNumber(est.capacityChars) + "字</b> です。";
+  if (est.pages !== null){
+    text += "この書式では <b>" + formatNumber(est.pages) + "ページ</b> 分です。";
+  }
+  text += "行末の空きがある分、実際の文字数はこれより少なくなります。";
+  el.innerHTML = text;
+}
+
+function renderResult(){
+  var source = currentChars();
+  var chars = source.chars;
+  renderCountLine();
+  renderLinesLine(source.est);
+
+  var main = $("genko-main"), sub = $("genko-sub"), judgeEl = $("limit-judge");
+  var grid = $("format-grid");
+  grid.innerHTML = "";
+  lastResult = null;
+
+  if (chars === null){
+    main.textContent = "文字数を入れると、ここに枚数が出ます。";
+    sub.textContent = currentMode === "lines"
+      ? "総行数と1行の文字数を入れてください。"
+      : "まずはサンプルボタンからどうぞ。";
+    judgeEl.hidden = true;
+    return;
+  }
+
+  var genko = pagesFor(chars, 400);
+  var prefix = source.estimate ? "上限の約" : "";
+  main.innerHTML = prefix + formatNumber(chars) + "字は、<span class=\"big\">" +
+    formatNumber(genko.pages) + "枚</span>分です。";
+  sub.textContent =
+    "割り算では " + formatExact(genko.exact) + "枚分で、" +
+    (chars === 0
+      ? "まだ1枚目が始まっていません。"
+      : "最後の1枚には " + formatNumber(genko.lastPageChars) + "字分が入っています。") +
+    (source.estimate ? "行数からの概算のため、実際の文字数とは少しずれます。" : "");
+
+  /* 下限・上限の判定 */
+  var min = parseCount(inputs.min.value);
+  var max = parseCount(inputs.max.value);
+  var judge = judgeLimit(chars, min, max);
+  if (!judge){
+    judgeEl.hidden = true;
+  } else {
+    judgeEl.hidden = false;
+    judgeEl.className = "limit-judge" + (judge.state === "over" || judge.state === "under" || judge.state === "invalid" ? " over" : "");
+    if (judge.state === "invalid"){
+      judgeEl.innerHTML = "<b>下限と上限の大小が逆になっています。</b>入力を確かめてください。";
+    } else if (judge.state === "over"){
+      judgeEl.innerHTML = "<b>上限を " + formatNumber(judge.diff) + "字 超えています。</b>" +
+        "上限 " + formatNumber(max) + "字に対して、現在は" + prefix + formatNumber(chars) + "字です。";
+    } else if (judge.state === "under"){
+      judgeEl.innerHTML = "<b>下限まで、あと " + formatNumber(judge.diff) + "字 です。</b>" +
+        "下限 " + formatNumber(min) + "字に対して、現在は" + prefix + formatNumber(chars) + "字です。";
+    } else {
+      var parts = [];
+      if (judge.aboveMin !== null) parts.push("下限より " + formatNumber(judge.aboveMin) + "字 多く");
+      if (judge.roomToMax !== null) parts.push("上限まで あと " + formatNumber(judge.roomToMax) + "字");
+      judgeEl.innerHTML = "<b>字数の範囲に収まっています。</b>" + parts.join("、") + "です。";
+    }
+  }
+
+  /* 形式ごとのカード */
+  var rows = FORMATS.map(function(f){
+    return { name: f.name, note: f.note, custom: false,
+             result: pagesFor(chars, f.lineChars * f.pageLines) };
+  });
+  var customChars = parseCount(inputs.customChars.value);
+  var customLines = parseCount(inputs.customLines.value);
+  if (customChars && customLines){
+    rows.push({
+      name: "指定形式 " + customChars + "字×" + customLines + "行",
+      note: "募集要項で指定された書式として入れた形式です",
+      custom: true,
+      result: pagesFor(chars, customChars * customLines)
+    });
+  }
+
+  rows.forEach(function(row){
+    var card = document.createElement("div");
+    card.className = "format-card" + (row.custom ? " custom" : "");
+    var r = row.result;
+    card.innerHTML =
+      '<p class="f-name">' + esc(row.name) + "</p>" +
+      '<p class="f-per">1ページ ' + formatNumber(r.per) + "字／" + esc(row.note) + "</p>" +
+      '<p class="f-pages">約 ' + formatNumber(r.pages) + ' <span class="unit-s">ページ</span></p>' +
+      '<p class="f-detail">割り算では ' + formatExact(r.exact) + "ページ分" +
+      (chars === 0 ? "です。" : "で、最後のページには " + formatNumber(r.lastPageChars) + "字分が入ります。") +
+      "</p>";
+    grid.appendChild(card);
+  });
+
+  lastResult = { chars: chars, estimate: source.estimate, genko: genko, rows: rows, judge: judge, min: min, max: max };
+}
+
+/* ---------- チェックリスト ---------- */
+var CHECK_GROUPS = [
+  {
+    name: "原稿と分量", tagClass: "legend-sky",
+    items: [
+      { name: "枚数・字数の下限と上限に収まっている",
+        hint: "数え方（空白や改行を含むかどうか）と、換算の方法が募集要項の指定どおりかまで含めて確かめます。" },
+      { name: "未発表作品であることを確認した",
+        hint: "同人誌への掲載やWeb公開が「発表済み」に当たるかどうかは賞ごとに違います。募集要項の定義を確認してください。" },
+      { name: "タイトルとペンネームの表記がそろっている",
+        hint: "本文ファイル、応募フォーム、ファイル名で、表記や旧字体・記号の使い方が食い違っていないか見比べます。" },
+      { name: "応募用ファイルを開いて、最初から最後まで見た",
+        hint: "文字化け、ページの抜け、途中で切れていないかを通して見ます。送るファイルそのものを開くのが確実です。" }
+    ]
+  },
+  {
+    name: "ファイルと形式", tagClass: "legend-pink",
+    items: [
+      { name: "ファイル形式が指定どおり",
+        hint: "文書ファイル、PDF、テキストなど、受け付けている形式は賞ごとに違います。拡張子まで含めて確認します。" },
+      { name: "ファイル名が指定どおり",
+        hint: "指定がある場合はそのとおりに。指定がない場合も、タイトルとペンネームが分かる名前にしておくと安心です。" },
+      { name: "用紙と書式が指定どおり",
+        hint: "用紙サイズ、縦書き・横書き、1行の文字数と行数、文字の大きさなど、指定がある項目を一つずつ合わせます。" },
+      { name: "応募フォームと本文ファイルの内容が一致している",
+        hint: "タイトル、ペンネーム、字数、あらすじなど、両方に書く項目が食い違っていないか最後に見比べます。" }
+    ]
+  },
+  {
+    name: "連絡先と締切", tagClass: "legend-sky",
+    items: [
+      { name: "連絡先が最新で、連絡を受け取れる",
+        hint: "メールアドレス、住所、電話番号など、応募フォームに入れた連絡先に実際に連絡が届く状態か確かめます。" },
+      { name: "締切の日時を確認した",
+        hint: "日付だけでなく、締切の時刻と、必着か消印有効かまで確認します。郵送の場合は届くまでの日数も見ておきます。" },
+      { name: "応募方法と送付先を確認した",
+        hint: "応募フォーム、メール、郵送のどれかと、送付先の宛名やメールの件名の指定があるかどうかを確かめます。" },
+      { name: "送ったものの控えを保存した",
+        hint: "送った本文ファイルと、応募フォームに入力した内容のコピーを手元に残しておくと、後の確認に使えます。" }
+    ]
+  }
+];
+
+var checkBoxes = [];
+
+function renderChecklist(){
+  var box = $("check-groups");
+  box.innerHTML = "";
+  checkBoxes = [];
+  CHECK_GROUPS.forEach(function(group){
+    var fs = document.createElement("fieldset");
+    var legend = document.createElement("legend");
+    legend.innerHTML = '<span class="legend-tag ' + group.tagClass + '">' + esc(group.name) + "</span>";
+    fs.appendChild(legend);
+    var ul = document.createElement("ul");
+    ul.className = "check-list";
+    group.items.forEach(function(item){
+      var li = document.createElement("li");
+      var label = document.createElement("label");
+      label.className = "check-item";
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      var body = document.createElement("span");
+      body.className = "c-body";
+      body.innerHTML = '<span class="c-name">' + esc(item.name) + "</span>" +
+                       '<span class="c-hint">' + esc(item.hint) + "</span>";
+      label.appendChild(cb);
+      label.appendChild(body);
+      li.appendChild(label);
+      ul.appendChild(li);
+      checkBoxes.push({ input: cb, name: item.name, itemEl: label });
+      cb.addEventListener("change", function(){
+        label.classList.toggle("done", cb.checked);
+        renderProgress();
+      });
+    });
+    fs.appendChild(ul);
+    box.appendChild(fs);
+  });
+  renderProgress();
+}
+
+function renderProgress(){
+  var total = checkBoxes.length;
+  var done = checkBoxes.filter(function(c){ return c.input.checked; }).length;
+  $("progress-label").textContent = done + "／" + total + " 完了";
+  var pct = total ? Math.round(done / total * 100) : 0;
+  $("progress-fill").style.width = pct + "%";
+  $("progress-bar").setAttribute("aria-valuenow", String(pct));
+  $("progress-msg").textContent =
+    done === 0 ? "ひとつずつ、確かめていきましょう。" :
+    done === total ? "全部確かめました。おつかれさまでした。" :
+    "あと " + (total - done) + " 項目です。";
+}
+
+/* ---------- 確認日 ---------- */
+function formatDateJP(iso){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return "";
+  return m[1] + "年" + Number(m[2]) + "月" + Number(m[3]) + "日";
+}
+function renderConfirmDate(){
+  var jp = formatDateJP(inputs.confirmDate.value);
+  $("confirm-date-note").textContent = jp
+    ? "（募集要項を確認した日：" + jp + "）"
+    : "確認した日を入れると、ここに残せます。";
+}
+function setToday(){
+  var now = new Date();
+  var mm = String(now.getMonth() + 1).padStart(2, "0");
+  var dd = String(now.getDate()).padStart(2, "0");
+  inputs.confirmDate.value = now.getFullYear() + "-" + mm + "-" + dd;
+  renderConfirmDate();
+}
+
+/* ---------- events ---------- */
+Object.keys(inputs).forEach(function(k){
+  if (k === "confirmDate") return;
+  inputs[k].addEventListener("input", renderResult);
+  inputs[k].addEventListener("change", renderResult);
+});
+inputs.confirmDate.addEventListener("change", renderConfirmDate);
+inputs.confirmDate.addEventListener("input", renderConfirmDate);
+
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click", function(){
+    currentMode = tab.getAttribute("data-mode");
+    document.querySelectorAll(".tab").forEach(function(t){
+      t.setAttribute("aria-pressed", String(t === tab));
+    });
+    $("pane-chars").hidden = currentMode !== "chars";
+    $("pane-lines").hidden = currentMode !== "lines";
+    $("sticky-note").textContent = currentMode === "lines" ? "行数からの概算" : "400字詰め換算";
+    renderResult();
+  });
+});
+
+$("use-count-btn").addEventListener("click", function(){
+  var counts = countText(inputs.text.value);
+  if (counts.total === 0){
+    toast("先に本文を貼り付けてください");
+    return;
+  }
+  inputs.chars.value = formatNumber(counts.noSpace);
+  renderResult();
+  toast("空白・改行を除いた " + formatNumber(counts.noSpace) + "字を入れました");
+});
+
+function fillSample(silent){
+  inputs.chars.value = SAMPLE.chars;
+  inputs.totalLines.value = SAMPLE.totalLines;
+  inputs.lineChars.value = SAMPLE.lineChars;
+  inputs.pageLines.value = SAMPLE.pageLines;
+  inputs.min.value = SAMPLE.min;
+  inputs.max.value = SAMPLE.max;
+  inputs.customChars.value = SAMPLE.customChars;
+  inputs.customLines.value = SAMPLE.customLines;
+  renderResult();
+  if (!silent) toast("サンプルを入れました。自分の作品の数値に書き換えて使えます");
+}
+$("sample-btn").addEventListener("click", function(){ fillSample(false); });
+$("clear-btn").addEventListener("click", function(){
+  ["chars","text","totalLines","lineChars","pageLines","min","max","customChars","customLines"]
+    .forEach(function(k){ inputs[k].value = ""; });
+  renderResult();
+  toast("入力を消しました");
+});
+$("calc-form").addEventListener("submit", function(e){ e.preventDefault(); });
+
+$("copy-result").addEventListener("click", function(){
+  if (!lastResult){
+    toast("先に文字数か行数を入れてください");
+    return;
+  }
+  var r = lastResult;
+  var lines = [];
+  lines.push("公募フォーマット換算（" + (r.estimate ? "行数からの概算・上限" : "文字数から換算") + "）");
+  lines.push("文字数：" + (r.estimate ? "約" : "") + formatNumber(r.chars) + "字");
+  lines.push("400字詰め原稿用紙（20字×20行）：" + formatNumber(r.genko.pages) + "枚分（割り算では " + formatExact(r.genko.exact) + "枚分）");
+  r.rows.forEach(function(row){
+    lines.push(row.name + "（1ページ " + formatNumber(row.result.per) + "字）：約 " +
+      formatNumber(row.result.pages) + "ページ（割り算では " + formatExact(row.result.exact) + "ページ分）");
+  });
+  if (r.judge && r.judge.state !== "invalid"){
+    if (r.judge.state === "over") lines.push("字数の判定：上限を " + formatNumber(r.judge.diff) + "字 超えています。");
+    else if (r.judge.state === "under") lines.push("字数の判定：下限まで、あと " + formatNumber(r.judge.diff) + "字です。");
+    else lines.push("字数の判定：下限・上限の範囲に収まっています。");
+  }
+  lines.push("");
+  lines.push("※改行・空行・会話行の空きなどで、実際の枚数は換算より増えることがあります。");
+  lines.push("※条件は賞ごとに違います。募集要項の最新版を確認してください。");
+  copyText(lines.join("\n"), "換算結果をコピーしました");
+});
+
+$("copy-unchecked").addEventListener("click", function(){
+  var rest = checkBoxes.filter(function(c){ return !c.input.checked; });
+  var done = checkBoxes.length - rest.length;
+  var jp = formatDateJP(inputs.confirmDate.value);
+  var lines = [];
+  lines.push("応募前チェック（" + done + "／" + checkBoxes.length + " 完了）");
+  if (jp) lines.push("募集要項を確認した日：" + jp);
+  lines.push("");
+  if (!rest.length){
+    lines.push("未チェックの項目はありません。全部確かめました。");
+  } else {
+    lines.push("まだ確かめていない項目：");
+    rest.forEach(function(c){ lines.push("・" + c.name); });
+  }
+  lines.push("");
+  lines.push("※条件は賞ごとに違います。募集要項の最新版を確認してください。");
+  copyText(lines.join("\n"),
+    rest.length ? "未チェック " + rest.length + " 項目をコピーしました"
+                : "チェック結果をコピーしました");
+});
+
+$("uncheck-all").addEventListener("click", function(){
+  checkBoxes.forEach(function(c){
+    c.input.checked = false;
+    c.itemEl.classList.remove("done");
+  });
+  renderProgress();
+  toast("チェックを全部外しました");
+});
+
+/* ---------- init: サンプルで即デモ ---------- */
+renderChecklist();
+setToday();
+fillSample(true);
+})();
+</script>
+</body>
+</html>
