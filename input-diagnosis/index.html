@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:50 -->
+<!-- 更新：2026/12/14 22:10 -->
 <!DOCTYPE html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -108,11 +108,47 @@
 .share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
 @media (max-width:360px){.share-actions .btn{flex-basis:100%}}
 </style>
+<style data-shiori-theme="input-diagnosis">
+/* テーマ: 読書灯と星空 */
+:root{--cream:#232c4a;--paper:#fffaf0;--ink:#3d3a4a;--soft:#625d72;--muted:#625d72;--sky:#7a8fd0;--blue:#7a8fd0;--sky-soft:#dde3f7;--sky-pale:#eef1fc;--pink:#e8b64c;--pink-soft:#fbf0cd;--pink-pale:#fdf8e2;--line:#d9d2e0;--gold:#e8b64c}
+body{background-color:#232c4a;background-image:radial-gradient(circle,#f7ead0 1.6px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.75) 1.1px,transparent 1.5px),radial-gradient(circle at 85% 8%,rgba(232,182,76,.35) 0 60px,transparent 120px);background-size:72px 72px,44px 44px,auto;background-position:0 0,18px 22px,0 0;}
+h1{color:#fdf6e3}
+.lead,.hint{color:#d9def2}
+.hl{background:linear-gradient(transparent 62%,#fbf0cd 62%)}
+.brand{background:#dde3f7;border-color:#7a8fd0;color:#42539c}
+.brand.pink{background:#fbf0cd;border-color:#e8b64c;color:#8a6414}
+.panel,.card{background:#fffaf0;border-color:#d9d2e0}
+.notice{background:#eef1fc;border-color:#7a8fd0;color:#625d72}
+.progress-row,.catch,.today h3,.radar-wrap h3{color:#42539c}
+.bar{border-color:#d9d2e0}.bar i{background:linear-gradient(90deg,#7a8fd0,#e8b64c)}
+.opt{border-color:#d9d2e0}.opt:hover{border-color:#e8b64c}.opt b{color:#8a6414}
+.btn.sky,.btn.blue{background:#eef1fc;border-color:#7a8fd0;color:#42539c}
+.btn.pink{background:#fdf8e2;border-color:#e8b64c;color:#8a6414}
+.share-actions .btn.pink{background:#fdf8e2;border-color:#e8b64c;color:#8a6414}
+.result-card{background:linear-gradient(160deg,#fdf8e2,#eef1fc);border-color:#e8b64c;color:#3d3a4a}
+.result-card::before{background:#e8b64c}
+.result-card::after{content:"★ ★ ★";color:#7a8fd0}
+.result-meta,.mini h3,.stats .pct{color:#8a6414}
+.mini,.today,.stats,.radar-wrap{border-color:#d9d2e0}
+.today{border-color:#7a8fd0}
+.stats{border-color:#e8b64c}
+.rarity{background:#dde3f7;border-color:#7a8fd0;color:#42539c}
+.done-badge{display:inline-flex;align-items:center;gap:6px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.88rem;color:#8a6414;background:#fff;border:2px solid #e8b64c;border-radius:999px;padding:2px 14px 3px;margin:10px auto 0}
+.done-badge .check{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e8b64c;color:#fff;font-size:.72rem;line-height:1}
+</style>
+<style>
+/* 入口リンク（ほんおくの棚） */
+.entrance-back{margin:0 0 10px}
+.entrance-more{margin-top:14px;text-align:center}
+.entrance-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:2px dashed #7fb6cc;border-radius:999px;background:rgba(255,255,255,.85);color:#3d4a57;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.4}
+.entrance-link:hover,.entrance-link:focus-visible{text-decoration:underline}
+</style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <p class="brand">しおり｜本棚の奥の事件簿</p>
+    <div class="entrance-back"><a class="entrance-link" href="https://shiori-ho.github.io/">← ほんおくの棚へ戻る</a></div>
+<p class="brand">しおり｜本棚の奥の事件簿</p>
     <h1>インプット・<span class="accent">読書タイプ診断</span></h1>
     <p class="lead">本や作品の楽しみ方を聞く6問で、あなたの「読み方のくせ」を見つけます。</p>
   </header>
@@ -179,7 +215,7 @@
     <p class="note">読む楽しみを、作る楽しみにもつなげたいときに。無理のない範囲でどうぞ。</p>
     <div class="reco" id="reco"></div>
 
-    <div class="share-actions"><a class="btn " id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn blue" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn ghost" id="share-other">その他のアプリでシェア</button><button type="button" class="btn blue" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>
+    <div class="share-actions"><a class="btn " id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn blue" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn ghost" id="share-other">その他のアプリでシェア</button><button type="button" class="btn blue" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div><div class="entrance-more"><a class="entrance-link" href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></div>
     <div class="actions">
       <button class="btn ghost" id="retry-btn" type="button">もう一度診断する</button>
     </div>
@@ -475,6 +511,29 @@ function shareText(){
 wireShare(shareText, function(){
   $("copied-msg").textContent="コピーしました。そのまま貼ってシェアできます。";
 });
+</script>
+<script data-shiori-done="input-diagnosis">
+(function(){
+var KEY="shiori-done-input-diagnosis",last="";
+function visible(el){for(var n=el;n&&n!==document.body;n=n.parentElement){var s=getComputedStyle(n);if(s.display==="none"||s.visibility==="hidden")return false;if(n.hidden)return false;}return true;}
+function check(){
+  var el=document.getElementById("result-name")||document.getElementById("result-type")||document.querySelector(".result-name");
+  if(!el)return;
+  var name=(el.textContent||"").replace(/★/g,"").trim();
+  if(!name||name===last||!visible(el))return;
+  last=name;
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+  var card=el.closest?el.closest(".result-card"):null;
+  if(!card)card=el.parentElement;
+  if(card&&!card.querySelector(".done-badge")){
+    var b=document.createElement("p");b.className="done-badge";
+    b.innerHTML='<span class="check" aria-hidden="true">✓</span>やったよ';
+    card.insertBefore(b,card.firstChild);
+  }
+}
+new MutationObserver(check).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden","class","style"]});
+check();
+})();
 </script>
 </body>
 </html>
