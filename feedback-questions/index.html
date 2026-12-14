@@ -1,0 +1,445 @@
+<!doctype html>
+<!-- 更新：2026/12/14 21:07 -->
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<meta name="description" content="読み手に渡す質問リストを作り、もらった感想を良い点・気になった点・次に直すことに分けて整理できる、しおりの無料創作支援ツールです。" />
+<link rel="icon" href="data:," />
+<title>感想整理・読み手への質問メーカー｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--ink-soft:#6b7a88;
+--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;
+--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;
+--line:#e8dcc8;--warn:#b4552d;--warn-bg:#fdf0e4;
+--radius-wobble:255px 18px 225px 18px/18px 225px 18px 255px;
+--radius-wobble2:18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;
+background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:42px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#a04a68;background:var(--pink-soft);padding:2px 14px 4px;border:2px solid #f2b8cc;border-radius:var(--radius-wobble);display:inline-block}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.85rem,5.2vw,2.9rem);line-height:1.35;margin:16px 0 8px}
+h1.hl-pink{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em}
+h1.hl-sky{background:linear-gradient(transparent 62%,var(--sky-soft) 62%);padding:.05em}
+.lead{max-width:43em;margin:0;color:var(--ink-soft)}
+.doodles{position:absolute;right:2px;top:14px;width:168px;pointer-events:none}
+@media(max-width:760px){.doodles{width:104px;top:6px;opacity:.92}.lead{padding-right:58px}}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:26px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px}
+.panel h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.28rem;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;background:var(--pink);color:#fff;font-size:.95rem;border-radius:50% 46% 54% 48%/48% 54% 46% 52%}
+.num.sky{background:var(--sky)}
+.sub{margin:0 0 16px;color:var(--ink-soft);font-size:.92rem}
+label.field{display:block;margin-bottom:16px}
+.lab{display:flex;align-items:baseline;gap:8px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin-bottom:5px;flex-wrap:wrap}
+.opt{font-size:.72rem;font-weight:700;color:#4a7d94;background:var(--sky-soft);border-radius:999px;padding:1px 9px;line-height:1.7}
+.hint{display:block;font-size:.82rem;color:var(--ink-soft);font-weight:400}
+input[type="text"],textarea,select{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9e6ec;border-radius:14px 16px 13px 17px/16px 13px 17px 14px;padding:10px 13px;min-height:46px;resize:vertical}
+input[type="text"]:focus,textarea:focus,select:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px var(--pink-soft)}
+::placeholder{color:#a9b6c0}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin-bottom:7px;padding:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid #d9e6ec;border-radius:999px;padding:5px 13px 5px 10px;cursor:pointer;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.92rem;min-height:40px}
+.checks label:has(input:checked){background:var(--pink-soft);border-color:#eda9c0;color:#8f3d5c}
+.checks input{accent-color:var(--pink);width:18px;height:18px;margin:0}
+.btn{border:2px solid var(--ink);border-radius:var(--radius-wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);transition:transform.12s ease}
+.btn:hover{transform:translateY(-1px) rotate(-.3deg)}
+.btn:active{transform:translateY(1px)}
+.btn.sky{background:var(--sky-soft);border-color:#7dbcd8;color:#2f637c}
+.btn.pink{background:var(--pink-soft);border-color:#eda9c0;color:#8f3d5c}
+.btn.primary{width:100%;font-size:1.1rem;padding:13px 18px;color:#fff;background:linear-gradient(135deg,#e58bab,#6db6d6);border-color:#a04a68;box-shadow:0 4px 0 #a04a68}
+.btn.small{min-height:38px;padding:4px 14px;font-size:.9rem}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.promise{margin:14px 0 0;font-size:.86rem;color:var(--ink-soft);background:var(--pink-pale);border:1.5px dashed #eda9c0;border-radius:14px;padding:10px 13px}
+.msg{display:none;margin:12px 0 0;color:var(--warn);background:var(--warn-bg);border-radius:12px;padding:9px 13px;font-size:.9rem}
+.msg.show{display:block}
+.result{margin-top:20px}
+.result h3{font-family:"Zen Maru Gothic",sans-serif;margin:0 0 8px;font-size:1.08rem}
+.letter{background:#fff;border:2px solid #f2d7e1;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:18px 18px 14px;position:relative;box-shadow:0 2px 0 #f7e3eb}
+.letter::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;border-radius:18px 22px 0 0;background:repeating-linear-gradient(45deg,var(--pink-soft) 0 14px,#fff 14px 24px,var(--sky-soft) 24px 38px,#fff 38px 48px);opacity:.85}
+.letter pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:8px 0 0;line-height:1.8}
+.empty{text-align:center;padding:30px 20px;color:var(--ink-soft);background:#fff;border:2px dashed #dcc9a4;border-radius:22px}
+.empty.big{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.08rem;color:var(--ink);margin:6px 0 4px}
+.sticky-note{border-radius:6px 18px 8px 20px/18px 8px 20px 6px;padding:14px 16px 6px;margin-bottom:14px;border:2px solid}
+.sticky-note.good{background:#eef8fc;border-color:#a8d4e8;transform:rotate(-.4deg)}
+.sticky-note.concern{background:#fff1f5;border-color:#f2b8cc;transform:rotate(.4deg)}
+.sticky-note.next{background:#fff8ec;border-color:#e8d3a2;transform:rotate(-.3deg)}
+.sticky-note textarea{border-color:transparent;background:rgba(255,255,255,.75)}
+.saved-note{font-size:.84rem;color:var(--ink-soft);margin:10px 0 0}
+footer{margin-top:44px;text-align:center;color:var(--ink-soft);font-size:.92rem}
+footer.hand{font-family:"Yomogi",cursive;font-size:1.05rem;color:#a04a68}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity.2s ease,transform.2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 180 125" aria-hidden="true">
+<!-- 手紙 -->
+<rect x="18" y="42" width="92" height="62" rx="9" fill="#fffdf7" stroke="#e07a9b" stroke-width="3" transform="rotate(-4 64 73)"/>
+<path d="M22 50 L64 82 L106 48" fill="none" stroke="#e07a9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="96" cy="92" r="9" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5"/>
+<path d="M92 92 q4-5 8 0 q-4 5-8 0Z" fill="#e07a9b"/>
+<!-- 吹き出し -->
+<path d="M116 18 q34-8 44 12 q8 20-14 30 q-16 7-30 1 l-12 12 3-17 q-10-24 9-38Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="128" cy="38" r="3.4" fill="#5aa9c9"/><circle cx="142" cy="38" r="3.4" fill="#5aa9c9"/><circle cx="156" cy="38" r="3.4" fill="#5aa9c9"/>
+<!-- 付箋 -->
+<path d="M126 82 h38 v34 l-12 10 h-26Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M152 126 v-10 h12" fill="#fff" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M134 94 h22 M134 104 h16" stroke="#c98aa0" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<span class="brand">しおり｜本棚の奥の事件簿</span>
+<h1>感想を、<span class="hl-pink">次の改稿</span>へ<br>つなげる<span class="hl-sky">質問</span>に。</h1>
+<p class="lead">「面白かったです」で終わらせないために、読み手が答えやすい質問を先に渡しましょう。もらった感想は、良い点・気になった点・次に直すことに分けて残せます。</p>
+</header>
+
+<div class="layout">
+<!-- ===== 機能1 ===== -->
+<section class="panel" aria-labelledby="q-title">
+<h2 id="q-title"><span class="num">1</span>読み手への質問を作る</h2>
+<p class="sub">知りたいことを選ぶと、そのまま渡せる質問リストにします。全部に答えてもらう必要はありません。</p>
+
+<div class="row" style="margin:0 0 16px">
+<button type="button" class="btn pink small" id="sample">サンプルを入れる</button>
+</div>
+
+<label class="field">
+<span class="lab">作品名 <span class="opt">任意</span></span>
+<input type="text" id="in-title" placeholder="例：雨上がりの本屋" autocomplete="off">
+</label>
+
+<label class="field">
+<span class="lab">作品の種類</span>
+<select id="in-type">
+<option value="short">短編</option>
+<option value="long">長編</option>
+<option value="serial">連載</option>
+<option value="scenario">シナリオ・脚本</option>
+<option value="essay">詩・エッセイ</option>
+<option value="other">その他</option>
+</select>
+</label>
+
+<fieldset>
+<legend>知りたいこと（複数選べます）</legend>
+<div class="checks" id="cats">
+<label><input type="checkbox" value="readability" checked>読みやすさ</label>
+<label><input type="checkbox" value="characters" checked>人物</label>
+<label><input type="checkbox" value="plot">展開</label>
+<label><input type="checkbox" value="ending">結末</label>
+<label><input type="checkbox" value="world">世界観</label>
+<label><input type="checkbox" value="prose">文章</label>
+<label><input type="checkbox" value="opening">冒頭・つかみ</label>
+<label><input type="checkbox" value="feeling">感情・余韻</label>
+</div>
+</fieldset>
+
+<button type="button" class="btn primary" id="make">質問リストを作る</button>
+<p class="msg" id="q-msg" role="alert"></p>
+<p class="promise">入力した内容は外部へ送信されません。この画面の中だけで質問文を作ります。</p>
+
+<div class="result" aria-live="polite">
+<h3>読み手に渡す文面</h3>
+<div id="q-result">
+<div class="empty">
+<svg width="76" height="52" viewBox="0 0 76 52" aria-hidden="true"><rect x="6" y="8" width="64" height="38" rx="7" fill="#fff1f5" stroke="#e07a9b" stroke-width="3"/><path d="M9 13 L38 34 L67 13" fill="none" stroke="#e07a9b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<p class="big">まだ質問がありません</p>
+<p>知りたいことを選んで「質問リストを作る」を押してください。</p>
+</div>
+</div>
+<div class="row" id="q-actions" hidden>
+<button type="button" class="btn sky small" id="q-copy">質問リストをコピー</button>
+</div>
+</div>
+</section>
+
+<!-- ===== 機能2 ===== -->
+<section class="panel" aria-labelledby="org-title">
+<h2 id="org-title"><span class="num sky">2</span>もらった感想を整理する</h2>
+<p class="sub">感想を貼って、付箋に分けて書き写しましょう。直すかどうかは、全部読んでから決めれば大丈夫です。</p>
+
+<label class="field">
+<span class="lab">もらった感想</span>
+<span class="hint">そのまま貼ってください。あとで見返すための控えです</span>
+<textarea id="in-feedback" rows="6" placeholder="例：主人公の決断の場面が印象に残りました。ただ、中盤の説明が長く感じて、一度読み止まってしまいました。"></textarea>
+</label>
+
+<div class="sticky-note good">
+<label class="field" style="margin:0">
+<span class="lab">良い点</span>
+<span class="hint">褒められたところ、残したいところ</span>
+<textarea id="in-good" rows="3" placeholder="例：主人公の決断の場面が印象に残った、と言ってもらえた"></textarea>
+</label>
+</div>
+
+<div class="sticky-note concern">
+<label class="field" style="margin:0">
+<span class="lab">気になった点</span>
+<span class="hint">引っかかったところ、迷ったと言われたところ</span>
+<textarea id="in-concern" rows="3" placeholder="例：中盤の説明が長く、一度読み止まった"></textarea>
+</label>
+</div>
+
+<div class="sticky-note next">
+<label class="field" style="margin:0">
+<span class="lab">次に直すこと</span>
+<span class="hint">感想を受けて、自分で決めた直し方を書きます</span>
+<textarea id="in-next" rows="3" placeholder="例：中盤の説明を場面に分けて、会話の中で少しずつ出す"></textarea>
+</label>
+</div>
+
+<div class="row">
+<button type="button" class="btn sky small" id="org-copy">整理結果をコピー</button>
+<button type="button" class="btn small" id="org-clear">整理欄を全部消す</button>
+</div>
+<p class="saved-note" id="saved-note">入力はこの端末のブラウザにだけ保存されます。外部へ送信されません。</p>
+</section>
+</div>
+
+<footer>
+<p class="hand">感想は、作品への手紙。質問は、その返事の書き方です。</p>
+<p>創作の道具はほかにもあります。<br>
+<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+<p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* LOGIC START */
+var TYPE_LABELS = {
+short: "短編", long: "長編", serial: "連載",
+scenario: "シナリオ・脚本", essay: "詩・エッセイ", other: "作品"
+};
+var TYPE_QUESTIONS = {
+short: ["読み終わるまでの長さは、ちょうどよく感じましたか。長く感じた、または物足りなかった場面があれば教えてください。"],
+long: ["途中で休憩を入れたくなった場所はありましたか。その章や場面を教えてください。"],
+serial: ["この話の終わり方は、次も読みたいと思える形でしたか。気になったまま残ったことは何ですか。"],
+scenario: ["台詞だけを読んで、誰がどこで何をしているか想像できましたか。分かりにくかった場面を教えてください。"],
+essay: ["言葉のリズムや行の長さで、読み止まったところはありましたか。声に出して読みたくなった一文はありますか。"],
+other: ["この作品の長さや形は、内容に合っていると感じましたか。"]
+};
+var QUESTION_BANK = {
+readability: { label: "読みやすさ", questions: [
+"一度読み止まってしまった場所はありましたか。あったら、その場面や理由を教えてください。",
+"説明が足りなくて迷ったところ、反対に説明が多すぎて先へ進みにくかったところはありましたか。",
+"場面が切り替わるとき、場所や時間の変化はすぐに分かりましたか。"
+]},
+characters: { label: "人物", questions: [
+"一番印象に残った人物は誰ですか。どの場面でそう感じましたか。",
+"人物の行動で「なぜそうしたのだろう」と引っかかったところはありましたか。",
+"もっと知りたいと思った人物や、関係が分かりにくかった人物はいますか。"
+]},
+plot: { label: "展開", questions: [
+"先が気になって読み進めた場面はどこですか。反対に、退屈に感じた場面はありましたか。",
+"出来事の順番で、入れ替えた方が分かりやすいと感じたところはありましたか。",
+"伏線や前振りに気づいた場面はありましたか。回収のされ方は納得できましたか。"
+]},
+ending: { label: "結末", questions: [
+"結末は納得できましたか。意外だった、または物足りなかった点があれば教えてください。",
+"読み終わったあと、登場人物のその後が気になりましたか。誰のことが気になりましたか。",
+"結末までの流れで、急に感じたところや、長く感じたところはありましたか。"
+]},
+world: { label: "世界観", questions: [
+"舞台や世界のルールは、説明なしでもだいたい想像できましたか。分からなかった言葉はありますか。",
+"この世界ならではだと感じた描写はありましたか。どの場面ですか。",
+"現実と違う決まりごとで、理由が知りたくなったものはありましたか。"
+]},
+prose: { label: "文章", questions: [
+"心に残った一文や、声に出して読みたくなった表現はありましたか。",
+"同じ言い回しが続いて気になったところ、読みにくかった文はありましたか。",
+"会話と地の文のバランスは、読みやすいと感じましたか。"
+]},
+opening: { label: "冒頭・つかみ", questions: [
+"最初の数行で、続きを読みたいと思いましたか。思わなかった場合、何が足りなかったですか。",
+"冒頭で知りたくなったことは何ですか。その答えは、ちょうどよい頃に出てきましたか。",
+"題名から想像した内容と、実際に読んだ内容にずれはありましたか。"
+]},
+feeling: { label: "感情・余韻", questions: [
+"読んでいる間、一番心が動いた場面はどこですか。どんな気持ちになりましたか。",
+"読み終わったあとに残った気持ちを、一言で言うと何ですか。",
+"誰かに勧めるとしたら、どんな人に、どんな言葉で勧めますか。"
+]}
+};
+
+function buildQuestionText(title, type, categoryKeys) {
+var cleanTitle = (title || "").trim();
+var typeLabel = TYPE_LABELS[type] || TYPE_LABELS.other;
+var lines = [];
+lines.push(cleanTitle? "『" + cleanTitle + "』（" + typeLabel + "）を読んでくださって、ありがとうございます。"
+: "作品（" + typeLabel + "）を読んでくださって、ありがとうございます。");
+lines.push("改稿の参考にしたいので、答えられる範囲で教えてください。全部に答えなくて大丈夫です。一言だけでも嬉しいです。");
+lines.push("");
+var n = 0;
+(categoryKeys || []).forEach(function (key) {
+var group = QUESTION_BANK[key];
+if (!group) return;
+    lines.push("■ " + group.label);
+group.questions.forEach(function (q) { n++; lines.push(n + ". " + q);});
+lines.push("");
+});
+var extra = TYPE_QUESTIONS[type] || TYPE_QUESTIONS.other;
+  lines.push("■ この形ならではのこと");
+extra.forEach(function (q) { n++; lines.push(n + ". " + q);});
+lines.push("");
+lines.push("最後に、上の質問にないことでも、気づいたことがあれば自由に書いてください。");
+return lines.join("\n");
+}
+
+function buildOrganizedText(title, feedback, good, concern, next) {
+var cleanTitle = (title || "").trim();
+var lines = [];
+lines.push(cleanTitle? "感想整理：『" + cleanTitle + "』": "感想整理");
+lines.push("");
+lines.push("■ もらった感想");
+lines.push((feedback || "").trim() || "（まだ貼られていません）");
+lines.push("");
+lines.push("■ 良い点");
+lines.push((good || "").trim() || "（未記入）");
+lines.push("");
+lines.push("■ 気になった点");
+lines.push((concern || "").trim() || "（未記入）");
+lines.push("");
+lines.push("■ 次に直すこと");
+lines.push((next || "").trim() || "（未記入）");
+return lines.join("\n");
+}
+/* LOGIC END */
+
+(function () {
+var $ = function (id) { return document.getElementById(id);};
+var STORAGE_KEY = "shiori-feedback-questions-v1";
+var fields = {
+title: $("in-title"), type: $("in-type"),
+feedback: $("in-feedback"), good: $("in-good"),
+concern: $("in-concern"), next: $("in-next")
+};
+var lastQuestions = "";
+
+var toastTimer = null;
+function toast(msg) {
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function () { el.classList.remove("show");}, 2200);
+}
+function copyText(text, doneMsg) {
+function fallback() {
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); toast(doneMsg);}
+catch (e) { toast("コピーできませんでした。長押しで選んでください");}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(text).then(function () { toast(doneMsg);}, fallback);
+} else { fallback();}
+}
+function esc(s) {
+return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function selectedCats() {
+return Array.prototype.slice.call(document.querySelectorAll("#cats input:checked"))
+.map(function (c) { return c.value;});
+}
+
+function save() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify({
+title: fields.title.value, type: fields.type.value, cats: selectedCats(),
+feedback: fields.feedback.value, good: fields.good.value,
+concern: fields.concern.value, next: fields.next.value
+}));
+$("saved-note").textContent = "この端末のブラウザに保存しました。外部へ送信されません。";
+} catch (e) {
+$("saved-note").textContent = "このブラウザでは保存できませんでした。整理結果はコピーして持ち帰ってください。";
+}
+}
+function restore() {
+try {
+var raw = localStorage.getItem(STORAGE_KEY);
+if (!raw) return;
+var d = JSON.parse(raw);
+if (d.title) fields.title.value = d.title;
+if (d.type && TYPE_LABELS[d.type]) fields.type.value = d.type;
+if (Array.isArray(d.cats)) {
+document.querySelectorAll("#cats input").forEach(function (c) {
+c.checked = d.cats.indexOf(c.value)!== -1;
+});
+}
+["feedback", "good", "concern", "next"].forEach(function (k) {
+if (d[k]) fields[k].value = d[k];
+});
+} catch (e) { /* 保存が読めない場合は初期値のまま */}
+}
+
+function makeQuestions() {
+var cats = selectedCats();
+var msg = $("q-msg");
+if (!cats.length) {
+msg.textContent = "知りたいことを1つ以上選んでください。";
+msg.classList.add("show");
+return;
+}
+msg.classList.remove("show");
+lastQuestions = buildQuestionText(fields.title.value, fields.type.value, cats);
+$("q-result").innerHTML = '<div class="letter"><pre>' + esc(lastQuestions) + "</pre></div>";
+$("q-actions").hidden = false;
+save();
+toast("質問リストを作りました");
+}
+
+$("make").addEventListener("click", makeQuestions);
+$("q-copy").addEventListener("click", function () {
+if (lastQuestions) copyText(lastQuestions, "質問リストをコピーしました");
+});
+$("sample").addEventListener("click", function () {
+fields.title.value = "雨上がりの本屋";
+fields.type.value = "short";
+document.querySelectorAll("#cats input").forEach(function (c) {
+c.checked = ["readability", "characters", "ending"].indexOf(c.value)!== -1;
+});
+makeQuestions();
+});
+$("org-copy").addEventListener("click", function () {
+copyText(buildOrganizedText(fields.title.value, fields.feedback.value,
+fields.good.value, fields.concern.value, fields.next.value), "整理結果をコピーしました");
+});
+$("org-clear").addEventListener("click", function () {
+["feedback", "good", "concern", "next"].forEach(function (k) { fields[k].value = "";});
+save();
+toast("整理欄を全部消しました");
+});
+Object.keys(fields).forEach(function (k) {
+fields[k].addEventListener("input", save);
+fields[k].addEventListener("change", save);
+});
+document.querySelectorAll("#cats input").forEach(function (c) {
+c.addEventListener("change", save);
+});
+
+restore();
+})();
+</script>
+</body>
+</html>
