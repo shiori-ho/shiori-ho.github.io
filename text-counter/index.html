@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 20:17 -->
+<!-- 更新：2026/12/14 21:52 -->
 <!doctype html>
 <html lang="ja" translate="no">
 <head>
@@ -68,6 +68,15 @@ footer a{color:#2f637c;font-weight:700}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity.2s ease,transform.2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 結果シェアボタン（診断版と同じ型） */
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;max-width:100%;box-sizing:border-box;text-align:center}
+.share-actions .btn{flex:1 1 42%;min-height:48px;padding:10px 12px;font-size:.95rem;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.share-actions .btn.pink{background:#fff1f5;border-color:#eda9c0;color:#8f3d5c}
+.share-fallback{margin-top:12px;max-width:100%;box-sizing:border-box;text-align:left}
+.share-fallback p{font-size:.9rem;margin:0 0 6px}
+.share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+.share-fallback[hidden]{display:none!important}
+@media (max-width:360px){.share-actions .btn{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -118,6 +127,7 @@ footer a{color:#2f637c;font-weight:700}
 <div class="row">
 <button type="button" class="btn small pink" id="copy-summary">結果サマリーをコピー</button>
 </div>
+<div id="share-area"></div>
 </section>
 </div>
 
@@ -141,6 +151,29 @@ function fmt(n){return n.toLocaleString("ja-JP");}
 function copyText(text){
 function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("結果サマリーをコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("結果サマリーをコピーしました");},fallback);}else{fallback();}
+}
+/* 結果シェア（X／Bluesky／その他アプリ／コピー）。診断版の実装を流用し、カードごとに使えるよう範囲指定にした */
+function shareHtml(){
+return '<div class="share-actions"><a class="btn pink share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky share-other">その他のアプリでシェア</button><button type="button" class="btn pink share-copy">結果をコピーする</button></div><div class="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>';
+}
+function showShareFallback(scope,text){var box=scope?scope.querySelector(".share-fallback"):null;if(!box)return;var ta=box.querySelector("textarea");box.hidden=false;if(ta){ta.value=text;ta.focus();ta.select();}}
+function copyShareText(text,scope,onCopied){
+function done(){if(onCopied)onCopied();else toast("シェア文をコピーしました");}
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}document.body.removeChild(ta);if(ok)done();else showShareFallback(scope,text);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+}
+function wireShare(scope,getText,onCopied){
+if(!scope)return;
+var x=scope.querySelector(".share-x"),b=scope.querySelector(".share-bsky"),o=scope.querySelector(".share-other"),c=scope.querySelector(".share-copy");
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyShareText(text,scope,onCopied);});}else{copyShareText(text,scope,onCopied);}});
+if(c)c.addEventListener("click",function(){copyShareText(getText(),scope,onCopied);});
+}
+function counterShareText(){
+var chars=$("st-chars").textContent;
+var head=(chars==="0")?"文字数と読了時間を数えました。":chars+"文字、読了"+$("st-read400").textContent+"でした。";
+return head+"\nhttps://shiori-ho.github.io/text-counter/\n#ほんおく事件簿 #文字数";
 }
 function readTime(chars,perMin){
 if(chars===0)return "0分";
@@ -202,6 +235,8 @@ $("copy-summary").addEventListener("click",function(){
 if($("in-text").value.trim()===""){toast("先に文章を入れてください");return;}
 copyText(lastSummary);
 });
+$("share-area").innerHTML=shareHtml();
+wireShare($("share-area"),counterShareText,function(){toast("シェア文をコピーしました");});
 update();
 })();
 </script>
