@@ -1,0 +1,370 @@
+<!-- 更新：2026/12/14 21:16 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="6つの質問で、今のあなたのタイトルの付け方の癖が分かる無料診断。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>タイトル・ネーミングセンス診断｜今の付け方の癖は？｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{max-width:40em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:132px;pointer-events:none}
+@media(max-width:640px){.doodles{width:84px;top:6px}.lead{padding-right:58px}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px;margin-top:24px}
+.notice{margin:0;font-size:.9rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c}
+.bar{height:14px;background:#fff;border:2px solid #d9e6ec;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink));border-radius:999px;transition:width .3s ease}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.55;margin:0 0 18px}
+.opts{display:grid;gap:11px}
+.opt{text-align:left;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);transition:transform .12s ease,border-color .12s ease}
+.opt:hover{border-color:var(--pink);transform:translateY(-1px) rotate(-.2deg)}
+.opt b{color:var(--pink);font-family:"Zen Maru Gothic",sans-serif;margin-right:8px}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.hint{font-size:.86rem;color:var(--soft)}
+.result-card{position:relative;background:linear-gradient(160deg,var(--pink-pale),var(--sky-pale));border:2px solid #eda9c0;border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:30px 24px 24px;text-align:center;overflow:hidden}
+.result-card::before{content:"";position:absolute;top:0;right:30px;width:32px;height:56px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:.85}
+.result-card::after{content:"✦ ✦ ✦";position:absolute;left:18px;top:14px;color:var(--sky);letter-spacing:6px;font-size:.9rem}
+.result-meta{font-family:"Yomogi",cursive;color:#a04a68;font-size:1.05rem;margin:0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.35;margin:6px 0}
+.catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c;margin:0}
+.result-desc{text-align:left;max-width:36em;margin:16px auto 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:15px 17px}
+.mini h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 6px;color:#a04a68}
+.mini p,.mini ul{margin:0}
+.mini ul{padding-left:1.2em}
+.today{margin-top:14px;background:#fff;border:2px dashed #a8d4e8;border-radius:18px;padding:15px 17px;text-align:left}
+.today h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 4px;color:#2f637c}
+.today p{margin:0}
+.stats{margin-top:18px;background:#fff;border:2px solid #eda9c0;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:16px 18px;text-align:center}
+.stats .pct{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(2rem,7vw,2.8rem);line-height:1.15;color:#a04a68}
+.stats .pct small{font-size:.45em}
+.rarity{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.85rem;color:#2f637c;background:var(--sky-soft);border:1.5px solid #a8d4e8;border-radius:999px;padding:1px 14px;margin-top:6px}
+.stats p{margin:8px 0 0}
+.stats .note{font-size:.82rem;color:var(--soft);text-align:left}
+.radar-wrap{margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:16px 14px 10px;text-align:center}
+.radar-wrap h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0;color:#2f637c}
+.radar-wrap svg{max-width:340px;width:100%;height:auto}
+.radar-note{font-size:.82rem;color:var(--soft);text-align:left;margin:4px 6px 8px}
+.reco{margin-top:22px;text-align:left}
+.reco h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1.12rem;margin:0 0 10px}
+.reco-list{display:grid;gap:11px}
+.reco-item{display:block;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);text-decoration:none}
+.reco-item:hover{border-color:var(--pink)}
+.reco-item.primary{border:3px solid var(--sky);background:var(--sky-pale);padding:17px 19px}
+.reco-item.primary .name{font-size:1.12rem}
+.reco-item .tag{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.78rem;color:#fff;background:var(--sky);border-radius:999px;padding:1px 10px;margin-right:8px}
+.reco-item .tag.paid{background:var(--pink)}
+.reco-item .name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.reco-item .why{display:block;color:var(--soft);font-size:.92rem;margin-top:2px}
+.price{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#a04a68}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer .hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#a04a68}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<path d="M52 8 h44 v96 l-22-18 -22 18Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M64 30 h20 M64 46 h20" stroke="#e07a9b" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 24 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="88" r="5" fill="#bfe3f2"/><circle cx="132" cy="84" r="4" fill="#f2b8cc"/>
+</svg>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1>タイトル・ネーミングセンス診断<br><span class="hl">今の付け方の癖は？</span></h1>
+<p class="lead">好きなタイトルの選び方を6つ聞いて、今のあなたの付け方の癖を言葉にします。センスの良し悪しを決めるものではありません。直感で選んで大丈夫です。</p>
+</header>
+
+<section class="panel" id="quiz-panel" aria-labelledby="quiz-title">
+<h2 id="quiz-title" hidden>診断の質問</h2>
+<p class="notice">この診断は娯楽診断で、医療・心理検査ではありません。結果は「今の付け方の癖の目安」として、気楽に受け取ってください。回答はこの画面の中だけで使い、外部に送信されません。</p>
+<div style="height:18px"></div>
+<div class="progress-row"><span id="progress-label">質問 1 / 6</span><span aria-hidden="true">✦</span></div>
+<div class="bar" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bar"><i id="bar-fill"></i></div>
+<div id="question-area" aria-live="polite"></div>
+<div class="navrow">
+<button type="button" class="btn sky" id="back" disabled>← ひとつ戻る</button>
+<span class="hint">選ぶと自動で次へ進みます</span>
+</div>
+</section>
+
+<section class="panel" id="result-panel" hidden aria-labelledby="result-title">
+<h2 id="result-title" hidden>診断結果</h2>
+<div id="result-area" aria-live="polite"></div>
+</section>
+
+<footer>
+<p class="hand">題名は、作品への小さな案内板。</p>
+<p>道具の選び方に迷ったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>もどうぞ。まずは<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」（¥0）</a>から試せます。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* タイプ定義：センスの断定ではなく「今の付け方の癖」 */
+var TYPES={
+scene:{name:"情景を切り取る命名",catch:"場面が浮かぶ題名に、心が動く人",
+desc:"夕方の駅や雨上がりの路地のような、場面の言葉から題名を作る癖があります。読み手の頭の中に絵が浮かぶので、作品の空気感が先に届きやすいのが持ち味です。",
+strengths:["作品の空気感が題名から伝わる","印象に残る場面の言葉を選べる","表紙や紹介文と絵がつながりやすい"],
+stumble:"情景が美しい分、何の話かは伝わりにくくなることがあります。サブタイトルやあらすじで、物語の約束を少し補うと届きやすくなるかもしれません。",
+today:"一番印象的な場面を1つ選び、その場面の言葉だけで題名候補を3つ書いてみる。",
+free:[{name:"タイトル候補メーカー",url:"https://shiori-ho.github.io/title-maker/",why:"場面の言葉を入れ替えて、情景の切り取り方を何通りも試せます。"},{name:"あらすじ3行メーカー",url:"https://shiori-ho.github.io/synopsis-maker/",why:"情景の題名に、物語の約束を3行で添える整理に合うかも。"}],
+booth:{name:"プロット構成ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390480",why:"切り取った場面を物語の流れのどこに置くか、並べて見渡せる道具です。"}},
+wordplay:{name:"言葉遊び命名",catch:"二重の意味や、ずらしの面白さが好きな人",
+desc:"語呂合わせ、対句、既存の言葉を少しずらす造語など、言葉そのものの仕掛けから題名を作る癖があります。意味に気づいた瞬間の楽しさが、読み手の記憶に残りやすいのが持ち味です。",
+strengths:["題名自体に発見の楽しさがある","短い言葉で印象を残せる","シリーズ名や章題にも応用しやすい"],
+stumble:"仕掛けが先に立つと、作品の内容が伝わりにくくなることがあります。言葉遊びの裏に、内容へつながる手がかりを1つ残すと伝わりやすくなるかもしれません。",
+today:"作品のキーワードを2つ選び、組み合わせや言い換えで候補を5つ出してみる。",
+free:[{name:"タイトル候補メーカー",url:"https://shiori-ho.github.io/title-maker/",why:"言葉の組み合わせを量産して、仕掛けの効いた候補を探せます。"},{name:"投稿フック作成ツール",url:"https://shiori-ho.github.io/post-hook-maker/",why:"題名の仕掛けを、投稿の書き出しでも活かす型が見つかるかも。"}],
+booth:{name:"伏線・約束 回収台帳",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390653",why:"題名や章題に仕込んだ言葉の約束を、回収まで台帳で管理できる道具です。"}},
+straight:{name:"まっすぐ伝える命名",catch:"何の話か分かる題名を、大事にする人",
+desc:"ジャンルや約束が一目で伝わる題名を選ぶ癖があります。読み手が迷わず手に取れるので、届けたい相手に届きやすいのが持ち味です。分かりやすさは、立派な設計です。",
+strengths:["読み手が内容を想像しやすい","検索や紹介で見つけてもらいやすい","告知文と題名の約束がそろう"],
+stumble:"伝わりやすさを優先すると、他の作品と似た題名になることがあります。固有名詞や具体的な小物を1つ足すと、まっすぐなまま個性が出るかもしれません。",
+today:"題名候補に、作品だけの固有名詞か小物を1つ足した版を作って比べてみる。",
+free:[{name:"投稿フック作成ツール",url:"https://shiori-ho.github.io/post-hook-maker/",why:"題名の約束を、投稿の書き出しでもまっすぐ届ける型にできます。"},{name:"媒体別 告知文変換メーカー",url:"https://shiori-ho.github.io/announce-convert/",why:"題名と紹介文を媒体ごとの形に変換して、伝わり方をそろえられます。"}],
+booth:{name:"お品書き・値札メーカー",price:"¥300",url:"https://shiorihondana.booth.pm/items/9390765",why:"題名や価格が見やすく伝わるお品書きを、短時間で整える道具です。"}},
+mystery:{name:"謎を残す命名",catch:"意味が気になる余白に、惹かれる人",
+desc:"意味を全部は明かさず、「どういうこと？」と気になる余白を残す題名を選ぶ癖があります。読み始める理由を題名の時点で作れるのが持ち味です。",
+strengths:["読み始めるきっかけを題名で作れる","読後に意味が変わる題名になりやすい","考察や感想の話題になりやすい"],
+stumble:"余白が大きすぎると、内容の手がかりがなくて手に取ってもらえないことがあります。謎の隣に、ジャンルや場面の手がかりを少し置くと入りやすくなるかもしれません。",
+today:"今の題名候補について、「読後に意味が変わるか」を一言メモしてみる。",
+free:[{name:"タイトル候補メーカー",url:"https://shiori-ho.github.io/title-maker/",why:"余白の残し方を変えた候補を並べて、気になり具合を比べられます。"},{name:"創作お題メーカー",url:"https://shiori-ho.github.io/idea-generator/",why:"謎の種になる言葉を引いて、題名の余白の材料にできるかも。"}],
+booth:{name:"プロット構成ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390480",why:"題名に残した謎を、物語のどこで明かすか構成の上で確かめられる道具です。"}},
+sound:{name:"音の響き命名",catch:"声に出したときの気持ちよさを、大事にする人",
+desc:"意味より先に、読んだときのリズムや音の並びで題名を選ぶ癖があります。口に出して言いやすい題名は、人に紹介されるときにも残りやすいのが持ち味です。",
+strengths:["口に出して言いやすく、紹介されやすい","リズムで印象に残る","章題や台詞の言葉選びにも活きる"],
+stumble:"響きが気持ちいい分、意味の伝わり方は後回しになることがあります。声に出して読んだあと、「何の話か伝わるか」も一度確かめると安心です。",
+today:"候補を声に出して読み、息継ぎの位置が気持ちいい順に並べ替えてみる。",
+free:[{name:"タイトル候補メーカー",url:"https://shiori-ho.github.io/title-maker/",why:"響きの違う候補を並べて、声に出して比べる材料にできます。"},{name:"セリフ口調チェック",url:"https://shiori-ho.github.io/dialogue-check/",why:"言葉の響きや口調の違いを確かめる感覚を、題名選びにも活かせるかも。"}],
+booth:{name:"お品書き・値札メーカー",price:"¥300",url:"https://shiorihondana.booth.pm/items/9390765",why:"声に出して気持ちいい題名を、見た目でも読みやすく並べる道具です。"}},
+person:{name:"人物を主役にする命名",catch:"その子に会いたくなる題名が、好きな人",
+desc:"主人公の名前、あだ名、関係の呼び名から題名を作る癖があります。読み手が人物に会いたくなって手に取る、キャラクターの魅力が入口になるのが持ち味です。",
+strengths:["人物への興味が読み始める理由になる","シリーズや続編で名前が育っていく","感想で人物名が話題になりやすい"],
+stumble:"名前だけだと、どんな物語かは伝わりにくいことがあります。名前の隣に、その子の事情や約束を短く添えると入りやすくなるかもしれません。",
+today:"主人公の名前の隣に、その子の事情を表す短い言葉を添えた候補を3つ書く。",
+free:[{name:"タイトル候補メーカー",url:"https://shiori-ho.github.io/title-maker/",why:"人物名と事情の言葉の組み合わせを、何通りも試せます。"},{name:"セリフ口調チェック",url:"https://shiori-ho.github.io/dialogue-check/",why:"その子らしい呼び名や口調を確かめて、題名の人物像を深めるのに合うかも。"}],
+booth:{name:"人物相関図メーカー",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390344",why:"題名に立てる人物と、周りの関係を図にして見渡せる道具です。"}}
+};
+var TYPE_ORDER=["scene","wordplay","straight","mystery","sound","person"];
+/* 出現割合: 全回答パターン 4^6=4096 通りを現行ロジックで数えた分布（実在の調査人数ではない）。
+   scene 736 / wordplay 642 / straight 607 / mystery 687 / sound 727 / person 697 */
+var STATS={
+scene:{count:736,pct:18.0,per100:18,rarity:"6タイプでいちばん多い・仲間が多い結果",compat:"person",compatWhy:"情景を切り取る命名の場面に、人物を主役にする命名の「その子」が立つと、絵と人物の両方が伝わりそうです。"},
+wordplay:{count:642,pct:15.7,per100:16,rarity:"回答パターン分布で6タイプ中5番目に多い・やや珍しい",compat:"sound",compatWhy:"言葉遊び命名の仕掛けに、音の響き命名のリズムが合わさると、意味も口当たりも残る題名になりそうです。"},
+straight:{count:607,pct:14.8,per100:15,rarity:"6タイプでいちばん珍しい結果",compat:"mystery",compatWhy:"まっすぐ伝える命名の分かりやすさが土台にあると、謎を残す命名の余白が安心して楽しめそうです。"},
+mystery:{count:687,pct:16.8,per100:17,rarity:"回答パターン分布で6タイプ中4番目に多い・ほどほど",compat:"straight",compatWhy:"謎を残す命名の余白に、まっすぐ伝える命名の手がかりが少し添うと、気になるのに手に取りやすい題名になりそうです。"},
+sound:{count:727,pct:17.7,per100:18,rarity:"回答パターン分布で6タイプ中2番目に多い",compat:"wordplay",compatWhy:"音の響き命名の気持ちいいリズムに、言葉遊び命名の二重の意味が乗ると、声に出しても意味でも残りそうです。"},
+person:{count:697,pct:17.0,per100:17,rarity:"回答パターン分布で6タイプ中3番目に多い・真ん中くらい",compat:"scene",compatWhy:"人物を主役にする命名の「その子」に、情景を切り取る命名の場面が添うと、会いたい気持ちと空気感が一緒に届きそうです。"}
+};
+/* レーダー6軸: 各軸は対応タイプの回答スコア。100%は理論上の最大点（情景14・言葉遊び13・まっすぐ13・謎13・響き14・人物13）で割って正規化する。 */
+var AXES=[
+{key:"scene",label:"情景",max:14},
+{key:"wordplay",label:"言葉遊び",max:13},
+{key:"straight",label:"まっすぐ",max:13},
+{key:"mystery",label:"謎",max:13},
+{key:"sound",label:"響き",max:14},
+{key:"person",label:"人物",max:13}
+];
+function axisValues(scores){
+return AXES.map(function(a){
+var v=Math.round((scores[a.key]||0)/a.max*100);
+if(v<0)v=0;if(v>100)v=100;
+return{key:a.key,label:a.label,score:scores[a.key]||0,max:a.max,value:v};
+});
+}
+function secondType(type,scores,answers){
+var last=QUESTIONS[QUESTIONS.length-1].opts[answers[answers.length-1]].s;
+var rest=TYPE_ORDER.filter(function(k){return k!==type;});
+rest.sort(function(a,b){
+if(scores[b]!==scores[a])return scores[b]-scores[a];
+var la=last[a]||0,lb=last[b]||0;
+if(lb!==la)return lb-la;
+return TYPE_ORDER.indexOf(a)-TYPE_ORDER.indexOf(b);
+});
+return rest[0];
+}
+
+/* 質問: 各選択肢 s はタイプ別スコア（主3点・副1点）。各タイプが主になる選択肢は4つずつで均等。 */
+var QUESTIONS=[
+{q:"本屋や配信サイトで、つい目が止まるタイトルは？",opts:[
+{t:"夕焼けの駅みたいに、場面が浮かぶもの",s:{scene:3,wordplay:1}},
+{t:"語呂合わせや二重の意味があるもの",s:{wordplay:3,straight:1}},
+{t:"何の話か、一目で分かるもの",s:{straight:3,mystery:1}},
+{t:"意味が気になって、手に取ってしまうもの",s:{mystery:3,sound:1}}]},
+{q:"自分の作品に題名をつけるなら、最初に浮かぶのは？",opts:[
+{t:"声に出して気持ちいい、響きのいい言葉",s:{sound:3,person:1}},
+{t:"主人公の名前や、あだ名",s:{person:3,scene:1}},
+{t:"いちばん印象的な場面の言葉",s:{scene:3,wordplay:1}},
+{t:"知っている言葉を少しずらした、造語",s:{wordplay:3,straight:1}}]},
+{q:"候補がいくつかあるとき、決め手になるのは？",opts:[
+{t:"内容やジャンルが、まっすぐ伝わるか",s:{straight:3,mystery:1}},
+{t:"続きが気になる、余白の残り方",s:{mystery:3,sound:1}},
+{t:"読んだときのリズムや、音の並び",s:{sound:3,person:1}},
+{t:"人物が立って見えるか、その子らしいか",s:{person:3,scene:1}}]},
+{q:"長いタイトルについては、どう感じる？",opts:[
+{t:"長くても、情景が広がるなら好き",s:{scene:3,wordplay:1}},
+{t:"長さより、伝わるかどうかで決めたい",s:{straight:3,mystery:1}},
+{t:"言葉の組み合わせが面白ければ、長くてもいい",s:{wordplay:3,straight:1}},
+{t:"息継ぎのリズムがよければ、長くても読みやすい",s:{sound:3,person:1}}]},
+{q:"サブタイトルを付けるとしたら、どんなものを？",opts:[
+{t:"本編の謎を、少しだけほのめかすもの",s:{mystery:3,sound:1}},
+{t:"人物同士の関係や、呼び名を添えるもの",s:{person:3,scene:1}},
+{t:"ジャンルや物語の約束を、補うもの",s:{straight:3,mystery:1}},
+{t:"本題と韻や対句になる、言葉遊びのもの",s:{wordplay:3,straight:1}}]},
+{q:"友達にタイトルを見せて、いちばん嬉しい一言は？",opts:[
+{t:"「その場面、見えた気がする」",s:{scene:3,wordplay:1}},
+{t:"「声に出すと、気持ちいいね」",s:{sound:3,person:1}},
+{t:"「どういう意味？　気になる」",s:{mystery:3,sound:1}},
+{t:"「その子に、会いたくなった」",s:{person:3,scene:1}}]}
+];
+/* 判定: 最高スコア。同点時は、最後の質問で点が入ったタイプを優先し、それでも同点なら TYPE_ORDER の順 */
+function diagnose(answers){
+var scores={};TYPE_ORDER.forEach(function(k){scores[k]=0;});
+answers.forEach(function(a,i){var s=QUESTIONS[i].opts[a].s;Object.keys(s).forEach(function(k){scores[k]+=s[k];});});
+var max=-1;TYPE_ORDER.forEach(function(k){if(scores[k]>max)max=scores[k];});
+var tied=TYPE_ORDER.filter(function(k){return scores[k]===max;});
+if(tied.length===1)return{type:tied[0],scores:scores};
+var last=QUESTIONS[QUESTIONS.length-1].opts[answers[answers.length-1]].s;
+var lastTied=tied.filter(function(k){return last[k];});
+if(lastTied.length){lastTied.sort(function(a,b){return last[b]-last[a];});return{type:lastTied[0],scores:scores};}
+return{type:tied[0],scores:scores};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={TYPES:TYPES,QUESTIONS:QUESTIONS,TYPE_ORDER:TYPE_ORDER,diagnose:diagnose,STATS:STATS,AXES:AXES,axisValues:axisValues,secondType:secondType};}
+
+if(typeof document!=="undefined"){
+var $=function(id){return document.getElementById(id);};
+var answers=[],current=0,toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2400);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function copyText(text){
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("結果をコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("結果をコピーしました");},fallback);}else{fallback();}
+}
+function renderQuestion(){
+var q=QUESTIONS[current];
+$("progress-label").textContent="質問 "+(current+1)+" / "+QUESTIONS.length;
+$("bar").setAttribute("aria-valuenow",String(current));
+$("bar-fill").style.width=(current/QUESTIONS.length*100)+"%";
+$("back").disabled=(current===0);
+var marks=["A","B","C","D"];
+$("question-area").innerHTML='<p class="qtext">'+esc(q.q)+'</p><div class="opts">'+
+q.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'"><b>'+marks[i]+'</b>'+esc(o.t)+'</button>';}).join("")+"</div>";
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
+b.addEventListener("click",function(){
+answers[current]=Number(b.getAttribute("data-i"));
+if(current<QUESTIONS.length-1){current++;renderQuestion();}
+else{showResult();}
+});
+});
+}
+function radarSvg(scores){
+var vals=axisValues(scores),cx=150,cy=138,R=92,n=vals.length;
+function pt(i,r){var ang=-Math.PI/2+i*2*Math.PI/n;return (cx+r*Math.cos(ang)).toFixed(1)+","+(cy+r*Math.sin(ang)).toFixed(1);}
+var grid=[0.25,0.5,0.75,1].map(function(f){
+return '<polygon points="'+vals.map(function(_,i){return pt(i,R*f);}).join(" ")+'" fill="none" stroke="#d9e6ec" stroke-width="1.5"/>';
+}).join("");
+var spokes=vals.map(function(_,i){
+var ang=-Math.PI/2+i*2*Math.PI/n;
+return '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(ang)).toFixed(1)+'" y2="'+(cy+R*Math.sin(ang)).toFixed(1)+'" stroke="#d9e6ec" stroke-width="1.5"/>';
+}).join("");
+var shape='<polygon points="'+vals.map(function(v,i){return pt(i,R*v.value/100);}).join(" ")+'" fill="rgba(224,122,155,.32)" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>';
+var dots=vals.map(function(v,i){
+var ang=-Math.PI/2+i*2*Math.PI/n,r=R*v.value/100;
+return '<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="4" fill="#5aa9c9" stroke="#fff" stroke-width="1.5"/>';
+}).join("");
+var labels=vals.map(function(v,i){
+var ang=-Math.PI/2+i*2*Math.PI/n,r=R+26;
+var x=cx+r*Math.cos(ang),y=cy+r*Math.sin(ang);
+var anchor2=Math.abs(Math.cos(ang))<0.3?"middle":(Math.cos(ang)>0?"start":"end");
+return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+anchor2+'" dominant-baseline="middle" font-size="14" font-weight="700" fill="#3d4a57" font-family="Zen Maru Gothic,sans-serif">'+v.label+" "+v.value+"</text>";
+}).join("");
+var aria=vals.map(function(v){return v.label+" "+v.value;}).join("、");
+return '<svg viewBox="-46 -6 392 288" role="img" aria-label="6軸レーダーチャート。'+aria+'（各軸100が最大）">'+grid+spokes+shape+dots+labels+"</svg>";
+}
+function showResult(){
+var r=diagnose(answers),t=TYPES[r.type],st=STATS[r.type],second=secondType(r.type,r.scores,answers),compat=TYPES[st.compat];
+$("quiz-panel").hidden=true;
+$("result-panel").hidden=false;
+var freeHtml=t.free.map(function(f,i){
+return '<a class="reco-item'+(i===0?" primary":"")+'" href="'+f.url+'"><span class="tag">'+(i===0?"まず試すなら・無料ツール":"無料ツール")+'</span><span class="name">'+esc(f.name)+'</span><span class="why">'+esc(f.why)+'</span></a>';
+}).join("");
+var boothHtml='<a class="reco-item" href="'+t.booth.url+'"><span class="tag paid">BOOTH・合うかも</span><span class="name">'+esc(t.booth.name)+'</span> <span class="price">'+esc(t.booth.price)+'</span><span class="why">しおりのおすすめです。'+esc(t.booth.why)+'</span></a>';
+var sampleHtml='<a class="reco-item" href="https://shiorihondana.booth.pm/items/9306055"><span class="tag">無料</span><span class="name">無料お試し版サンプル集</span> <span class="price">¥0</span><span class="why">まずは無料サンプルで、道具の雰囲気を試してみてください。</span></a>';
+$("result-area").innerHTML=
+'<div class="result-card">'+
+'<p class="result-meta">✦ 今のあなたの付け方は ✦</p>'+
+'<p class="result-name">'+esc(t.name)+'</p>'+
+'<p class="catch">'+esc(t.catch)+'</p>'+
+'<p class="result-desc">'+esc(t.desc)+'</p>'+
+'<div class="grid">'+
+'<div class="mini"><h3>この癖の強み</h3><ul>'+t.strengths.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul></div>"+
+'<div class="mini"><h3>裏側のつまずき</h3><p>'+esc(t.stumble)+"</p></div>"+
+"</div>"+
+'<div class="today"><h3>今日の一手</h3><p>'+esc(t.today)+"</p></div>"+
+'<div class="stats"><div class="pct">'+st.pct.toFixed(1)+'<small>%</small></div>'+
+'<span class="rarity">'+esc(st.rarity)+'</span>'+
+'<p>全回答パターン4096通りのうち'+st.count+'通り（'+st.pct.toFixed(1)+'%）がこの結果になります。<br>100人いたら <strong>'+st.per100+'人くらい</strong> の換算になります。</p>'+
+'<p class="note">※ 世の中の人の割合ではありません。6問×4択の全4096通りの回答パターンを数えた分布からの換算で、娯楽診断の目安です。</p></div>'+
+'<div class="radar-wrap"><h3>あなたの6軸バランス</h3>'+radarSvg(r.scores)+
+'<p class="radar-note">情景・言葉遊び・まっすぐ・謎・響き・人物の6軸（軸の順番は固定）です。各軸は、あなたの回答でその傾向に入った点数を、その軸の理論上の最大点（情景14・言葉遊び13・まっすぐ13・謎13・響き14・人物13点）で割って100点満点に直した値で、グラフの数値がその値です。</p></div>'+
+'<div class="grid">'+
+'<div class="mini"><h3>相性のいいタイプ</h3><p><strong>'+esc(compat.name)+'</strong><br>'+esc(st.compatWhy)+'</p></div>'+
+'<div class="mini"><h3>次に近いタイプ（2位）</h3><p><strong>'+esc(TYPES[second].name)+'</strong>（'+r.scores[second]+'点）<br>'+esc(TYPES[second].catch)+'。こちらも少し混ざっているかもしれません。</p></div>'+
+'</div>'+
+"</div>"+
+'<div class="reco"><h3>次の一手に合うかもしれない道具</h3><div class="reco-list">'+freeHtml+boothHtml+sampleHtml+"</div></div>"+
+'<div class="actions">'+
+'<button type="button" class="btn pink" id="copy-result">結果をコピーする</button>'+
+'<button type="button" class="btn sky" id="retry">もう一度診断する</button>'+
+"</div>";
+$("copy-result").addEventListener("click",function(){
+copyText("タイトル・ネーミングセンス診断の結果は「"+t.name+"」でした。"+t.catch+"。あなたはどの付け方？ https://shiori-ho.github.io/naming-diagnosis/ #タイトル診断 #創作");
+});
+$("retry").addEventListener("click",function(){
+answers=[];current=0;
+$("result-panel").hidden=true;
+$("quiz-panel").hidden=false;
+renderQuestion();
+window.scrollTo({top:0,behavior:"smooth"});
+});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+$("back").addEventListener("click",function(){if(current>0){current--;renderQuestion();}});
+renderQuestion();
+}
+</script>
+</body>
+</html>
