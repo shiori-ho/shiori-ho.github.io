@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 20:57 -->
+<!-- 更新：2026/12/14 21:52 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -222,6 +222,15 @@ footer a{ color:#2f637c; font-weight:700; }
 @media (prefers-reduced-motion: reduce){
   *{ transition:none !important; } html{ scroll-behavior:auto; }
 }
+/* 結果シェアボタン（診断版と同じ型） */
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;max-width:100%;box-sizing:border-box;text-align:center}
+.share-actions .btn{flex:1 1 42%;min-height:48px;padding:10px 12px;font-size:.95rem;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.share-actions .btn.pink{background:#fff1f5;border-color:#eda9c0;color:#8f3d5c}
+.share-fallback{margin-top:12px;max-width:100%;box-sizing:border-box;text-align:left}
+.share-fallback p{font-size:.9rem;margin:0 0 6px}
+.share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+.share-fallback[hidden]{display:none!important}
+@media (max-width:360px){.share-actions .btn{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -371,6 +380,7 @@ footer a{ color:#2f637c; font-weight:700; }
       <h2 class="section-title" id="timeline-title"><span class="num">3</span>作中年表<span class="count-note" id="event-count"></span></h2>
       <p class="sub">糸に旗を留めるように、古い出来事から順に並んでいます。</p>
       <div id="timeline-box"></div>
+      <div id="share-area"></div>
     </section>
 
     <section class="panel" style="margin-top:30px" aria-labelledby="age-title">
@@ -702,6 +712,32 @@ function toast(msg){
   el.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+/* 結果シェア（X／Bluesky／その他アプリ／コピー）。診断版の実装を流用し、カードごとに使えるよう範囲指定にした */
+function shareHtml(){
+return '<div class="share-actions"><a class="btn pink share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky share-other">その他のアプリでシェア</button><button type="button" class="btn pink share-copy">結果をコピーする</button></div><div class="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>';
+}
+function showShareFallback(scope,text){var box=scope?scope.querySelector(".share-fallback"):null;if(!box)return;var ta=box.querySelector("textarea");box.hidden=false;if(ta){ta.value=text;ta.focus();ta.select();}}
+function copyShareText(text,scope,onCopied){
+function done(){if(onCopied)onCopied();else toast("シェア文をコピーしました");}
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}document.body.removeChild(ta);if(ok)done();else showShareFallback(scope,text);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+}
+function wireShare(scope,getText,onCopied){
+if(!scope)return;
+var x=scope.querySelector(".share-x"),b=scope.querySelector(".share-bsky"),o=scope.querySelector(".share-other"),c=scope.querySelector(".share-copy");
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyShareText(text,scope,onCopied);});}else{copyShareText(text,scope,onCopied);}});
+if(c)c.addEventListener("click",function(){copyShareText(getText(),scope,onCopied);});
+}
+function timelineShareText(){
+  var total = state.events.length + state.persons.length + state.refs.length;
+  var head = total === 0
+    ? "作中年表を作りました。年齢の計算ミスを減らせます。"
+    : "作中年表を作りました。出来事" + state.events.length + "件・人物" + state.persons.length +
+      "人・基準年" + state.refs.length + "件で、年齢の計算ミスを減らせます。";
+  return head + "\nhttps://shiori-ho.github.io/timeline-age/\n#ほんおく事件簿 #作中年表";
 }
 function showError(id, msg){
   var el = $(id);
@@ -1158,6 +1194,8 @@ $("blank-btn").addEventListener("click", function(){
 });
 
 /* ---------- 初期表示 ---------- */
+$("share-area").innerHTML = shareHtml();
+wireShare($("share-area"), timelineShareText, function(){ toast("シェア文をコピーしました"); });
 renderAll();
 saveState();
 })();
