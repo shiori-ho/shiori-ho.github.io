@@ -1,0 +1,209 @@
+<!-- 更新：2026/12/14 20:17 -->
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="文字数・行数・会話文の割合・読了時間・原稿用紙換算をその場で出す無料ツール。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>文字数・読了時間カウンター｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.85rem,5.2vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl-sky{background:linear-gradient(transparent 62%,var(--sky-soft) 62%);padding:.05em.1em}
+.hl-pink{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em.1em}
+.lead{max-width:42em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:150px;pointer-events:none}
+@media(max-width:760px){.doodles{width:92px;top:6px}.lead{padding-right:64px}}
+.layout{display:grid;grid-template-columns:1fr 400px;gap:26px;align-items:start;margin-top:26px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px}
+.panel h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.22rem;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;background:var(--pink);color:#fff;font-size:.95rem;border-radius:50% 46% 54% 48%/48% 54% 46% 52%}
+.num.sky{background:var(--sky)}
+.sub{margin:0 0 14px;color:var(--soft);font-size:.92rem}
+textarea{width:100%;font:inherit;line-height:1.9;color:var(--ink);background:#fff repeating-linear-gradient(transparent,transparent 1.9em,#eef4f7 1.9em,#eef4f7 calc(1.9em + 1px));border:2px solid #d9e6ec;border-radius:14px 16px 13px 17px/16px 13px 17px 14px;padding:12px 14px;min-height:340px;resize:vertical}
+textarea:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px var(--sky-soft)}
+::placeholder{color:#a9b6c0}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);transition:transform.12s ease}
+.btn:hover{transform:translateY(-1px) rotate(-.3deg)}
+.btn.small{min-height:40px;padding:5px 15px;font-size:.92rem}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.promise{margin:14px 0 0;font-size:.86rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.stat{background:#fff;border:2px solid var(--line);border-radius:16px 19px 15px 20px/19px 15px 20px 16px;padding:13px 15px}
+.stat.wide{grid-column:1/-1}
+.stat.label{font-size:.83rem;color:var(--soft);font-family:"Zen Maru Gothic",sans-serif;font-weight:700}
+.stat.value{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.55rem;line-height:1.35;color:#2f637c;overflow-wrap:anywhere}
+.stat.pink.value{color:#8f3d5c}
+.stat.unit{font-size:.85rem;font-weight:700;color:var(--soft);margin-left:3px}
+.stat.note{font-size:.82rem;color:var(--soft)}
+.bar{height:14px;background:var(--sky-pale);border:2px solid #a8d4e8;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink));border-radius:999px;transition:width.25s ease}
+.words{margin-top:16px}
+.words h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 8px}
+.word-list{display:flex;flex-wrap:wrap;gap:7px}
+.word-chip{background:var(--pink-pale);border:1.5px solid #f2b8cc;color:#8f3d5c;border-radius:999px;padding:2px 12px;font-size:.88rem;font-weight:700}
+.word-chip span{color:var(--soft);font-weight:400}
+.words.none{color:var(--soft);font-size:.9rem;margin:0}
+footer{margin-top:42px;text-align:center;color:var(--soft);font-size:.9rem}
+footer.hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity.2s ease,transform.2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<rect x="14" y="78" width="124" height="22" rx="5" fill="#fff3d9" stroke="#d9b26a" stroke-width="3" transform="rotate(-5 76 89)"/>
+<path d="M30 82 v9 M48 80 v9 M66 79 v9 M84 77 v9 M102 76 v9 M120 74 v9" stroke="#d9b26a" stroke-width="3" stroke-linecap="round"/>
+<path d="M96 14 l14 40 -12 4 -14-40Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M98 58 l-8 14 16-6Z" fill="#fff3d9" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M40 26 l2.5 7.5 7.5 2.5 -7.5 2.5 -2.5 7.5 -2.5-7.5 -7.5-2.5 7.5-2.5Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="24" cy="58" r="4.5" fill="#bfe3f2"/>
+</svg>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1><span class="hl-sky">文字数</span>・<span class="hl-pink">読了時間</span>カウンター</h1>
+<p class="lead">文章を貼ると、文字数・行数・会話文の割合・読了時間の目安・原稿用紙換算をその場で出します。入力しながら変わるので、推敲の目安にもどうぞ。</p>
+</header>
+
+<div class="layout">
+<section class="panel" aria-labelledby="input-title">
+<h2 id="input-title"><span class="num">1</span>文章を貼る</h2>
+<p class="sub">原稿や下書きを、そのまま貼り付けてください。</p>
+<textarea id="in-text" placeholder="ここに文章を貼り付けてください。&#10;入力するたびに、右の数字が変わります。" aria-label="数える文章"></textarea>
+<div class="row">
+<button type="button" class="btn small sky" id="sample">サンプル文を入れる</button>
+<button type="button" class="btn small" id="clear">消す</button>
+</div>
+<p class="promise">貼った文章はこの画面の中だけで数えます。外部に送信されません。</p>
+</section>
+
+<section class="panel" aria-labelledby="result-title">
+<h2 id="result-title"><span class="num sky">2</span>数えた結果</h2>
+<p class="sub">読了時間は、ゆっくり読む場合と慣れた読み方の場合の目安です。</p>
+<div class="stats">
+<div class="stat"><div class="label">文字数（空白・改行を除く）</div><div class="value"><span id="st-chars">0</span><span class="unit">字</span></div></div>
+<div class="stat pink"><div class="label">文字数（空白・改行を含む）</div><div class="value"><span id="st-chars-all">0</span><span class="unit">字</span></div></div>
+<div class="stat"><div class="label">行数</div><div class="value"><span id="st-lines">0</span><span class="unit">行</span></div></div>
+<div class="stat pink"><div class="label">段落数</div><div class="value"><span id="st-paras">0</span><span class="unit">段落</span></div></div>
+<div class="stat wide"><div class="label">会話文の割合（「」の中の文字）</div><div class="value"><span id="st-talk">0</span><span class="unit">％</span></div><div class="bar" aria-hidden="true"><div class="bar-fill" id="talk-bar"></div></div><div class="note" id="talk-note">会話文はまだありません</div></div>
+<div class="stat"><div class="label">読了時間の目安（400字/分）</div><div class="value" id="st-read400">0分</div><div class="note">ゆっくり味わう読み方</div></div>
+<div class="stat pink"><div class="label">読了時間の目安（600字/分）</div><div class="value" id="st-read600">0分</div><div class="note">慣れた読み方</div></div>
+<div class="stat wide"><div class="label">原稿用紙換算（400字詰め）</div><div class="value"><span id="st-pages">0</span><span class="unit">枚</span></div><div class="note">空白・改行を除いた文字数からの換算です</div></div>
+</div>
+<div class="words">
+<h3>よく出てくる言葉</h3>
+<div class="word-list" id="word-list"><p class="none">文章を入れると、繰り返し出てくる言葉を表示します。</p></div>
+</div>
+<div class="row">
+<button type="button" class="btn small pink" id="copy-summary">結果サマリーをコピー</button>
+</div>
+</section>
+</div>
+
+<footer>
+<p class="hand">数えることは、仕上げることの半分。</p>
+<p>創作の道具はほかにもあります。よかったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>や<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a>もどうぞ。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var SAMPLE="　雨上がりの駅前で、美咲は古い文房具店の前に立っていた。\n「今日で閉店なんだって」\n　貼り紙の文字が、少しだけ滲んで見えた。店の中では、店主のおばあさんが忘れ物棚を一つずつ拭いている。\n「この棚、どうするんですか」\n「持ち主が来るまで、預かっておくつもりだったんだけどね」\n　美咲は棚の隅に、自分の名前の書かれた封筒を見つけた。十年前に置き忘れた、兄への手紙だった。";
+var STOP={"こと":1,"もの":1,"ため":1,"よう":1,"とき":1,"ところ":1,"それ":1,"これ":1,"あれ":1,"ここ":1,"そこ":1,"あそこ":1,"私":1,"自分":1,"今日":1,"明日":1,"昨日":1,"今":1,"もう":1,"まだ":1,"とても":1,"少し":1,"たくさん":1,"本当":1,"そして":1,"しかし":1,"けれど":1,"だから":1,"でも":1,"また":1,"その":1,"この":1,"あの":1,"どの":1,"いる":1,"ある":1,"する":1,"なる":1,"できる":1,"思う":1,"言う":1,"見る":1,"行く":1,"来る":1};
+var toastTimer=null,lastSummary="";
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function fmt(n){return n.toLocaleString("ja-JP");}
+function copyText(text){
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("結果サマリーをコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("結果サマリーをコピーしました");},fallback);}else{fallback();}
+}
+function readTime(chars,perMin){
+if(chars===0)return "0分";
+var totalSec=Math.ceil(chars/perMin*60);
+if(totalSec<60)return "約"+totalSec+"秒";
+var min=Math.floor(totalSec/60),sec=totalSec%60;
+if(min>=60){var h=Math.floor(min/60),m=min%60;return "約"+h+"時間"+(m?m+"分":"");}
+return "約"+min+"分"+(sec?sec+"秒":"");
+}
+function topWords(text){
+var cleaned=text.replace(/[「」『』（）()\[\]、。・…―—\-!?！？:：;；"']/g," ");
+var tokens=cleaned.split(/[\s　]+/).filter(Boolean);
+var counts={};
+function add(w){if(w.length<2||STOP[w])return;counts[w]=(counts[w]||0)+1;}
+tokens.forEach(function(tok){
+/* 助詞で大まかに区切る簡易版 */
+tok.split(/(?:は|が|を|に|へ|と|の|で|も|から|まで|より|こと|もの|ため|よう|とき|ところ|さん|ちゃん|くん|たち|です|ます|した|して|する|いる|ある|ない|れる|られる|せる|させる|たい|たく|ながら|けれど|けど|ので|のに|なら|たら|ても|でも)/).forEach(add);
+});
+return Object.keys(counts).map(function(w){return{word:w,count:counts[w]};})
+.filter(function(x){return x.count>=2;})
+.sort(function(a,b){return b.count-a.count||a.word.length-b.word.length;})
+.slice(0,8);
+}
+function update(){
+var text=$("in-text").value;
+var charsAll=Array.from(text).length;
+var chars=Array.from(text.replace(/[\s　]/g,"")).length;
+var lines=text===""?0:text.split("\n").length;
+var paras=text.split(/\n\s*\n/).filter(function(p){return p.trim()!=="";}).length;
+if(text.trim()!==""&&paras===0)paras=1;
+var talkChars=0,m;
+var re=/「([^」]*)」/g;
+while((m=re.exec(text))!==null){talkChars+=Array.from(m[1].replace(/[\s　]/g,"")).length;}
+var talkPct=chars===0?0:Math.round(talkChars/chars*1000)/10;
+var pages=chars===0?0:Math.round(chars/400*10)/10;
+$("st-chars").textContent=fmt(chars);
+$("st-chars-all").textContent=fmt(charsAll);
+$("st-lines").textContent=fmt(lines);
+$("st-paras").textContent=fmt(paras);
+$("st-talk").textContent=talkPct;
+$("talk-bar").style.width=Math.min(100,talkPct)+"%";
+$("talk-note").textContent=talkChars===0?"会話文はまだありません":"会話文は "+fmt(talkChars)+" 字です";
+$("st-read400").textContent=readTime(chars,400);
+$("st-read600").textContent=readTime(chars,600);
+$("st-pages").textContent=pages;
+var words=topWords(text);
+var list=$("word-list");
+if(words.length===0){
+list.innerHTML='<p class="none">'+(text.trim()===""?"文章を入れると、繰り返し出てくる言葉を表示します。":"2回以上出てくる言葉は、まだ見つかりませんでした。")+"</p>";
+}else{
+list.innerHTML=words.map(function(x){return '<span class="word-chip">'+esc(x.word)+' <span>×'+x.count+"</span></span>";}).join("");
+}
+lastSummary="文字数："+fmt(chars)+"字（空白・改行を含むと"+fmt(charsAll)+"字）／行数："+fmt(lines)+"行／段落数："+fmt(paras)+"段落／会話文の割合："+talkPct+"％／読了時間の目安："+readTime(chars,400)+"（400字/分）、"+readTime(chars,600)+"（600字/分）／原稿用紙換算："+pages+"枚（400字詰め）";
+}
+$("in-text").addEventListener("input",update);
+$("sample").addEventListener("click",function(){$("in-text").value=SAMPLE;update();toast("サンプル文を入れました");});
+$("clear").addEventListener("click",function(){$("in-text").value="";update();$("in-text").focus();});
+$("copy-summary").addEventListener("click",function(){
+if($("in-text").value.trim()===""){toast("先に文章を入れてください");return;}
+copyText(lastSummary);
+});
+update();
+})();
+</script>
+</body>
+</html>
