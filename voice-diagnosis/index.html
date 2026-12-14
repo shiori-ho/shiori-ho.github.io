@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:13 -->
+<!-- 更新：2026/12/14 21:36 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -87,6 +87,15 @@ h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9r
 footer{margin-top:34px;text-align:center;color:var(--soft);font-size:.92rem}
 footer a{color:#2f637c}
 .hidden{display:none}
+
+/* 結果シェアボタン */
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;max-width:100%;box-sizing:border-box}
+.share-actions .btn{flex:1 1 42%;min-height:48px;padding:10px 12px;font-size:.95rem;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.share-actions .btn.pink{background:#fff1f5;border-color:#eda9c0;color:#8f3d5c}
+.share-fallback{margin-top:12px;max-width:100%;box-sizing:border-box}
+.share-fallback p{font-size:.9rem;margin:0 0 6px}
+.share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+@media (max-width:360px){.share-actions .btn{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -123,6 +132,18 @@ footer a{color:#2f637c}
 
 <script>
 "use strict";
+/* 結果シェア（X／Bluesky／その他アプリ／コピー）。シェア文は各ページの既存生成をそのまま使う */
+function showShareFallback(text){var box=document.getElementById("share-fallback");if(!box)return;var ta=box.querySelector("textarea");box.hidden=false;if(ta){ta.value=text;ta.focus();ta.select();}}
+function copyText(text,onCopied){
+function done(){if(onCopied)onCopied();else if(typeof toast==="function")toast("結果をコピーしました");}
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}document.body.removeChild(ta);if(ok)done();else showShareFallback(text);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}
+function wireShare(getText,onCopied){
+var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(c)c.addEventListener("click",function(){copyText(getText(),onCopied);});}
 var DIAG_URL = "https://shiori-ho.github.io/voice-diagnosis/";
 var SAMPLE = {name:"無料サンプル集", price:"¥0", url:"https://shiorihondana.booth.pm/items/9306055", desc:"まず無料で試せるサンプル。気になった道具の雰囲気を確かめるのにどうぞ。"};
 
@@ -351,8 +372,8 @@ function showResult(){
     '<div class="reco"><h2>このタイプに合うかも、な道具</h2>' +
       '<p class="sub">無料ツールとBOOTHの道具から、合いそうなものをそっと置いておきます。気になったものだけで大丈夫です。</p>' +
       '<div class="cards">' + recoCards + '</div></div>' +
+    '<div class="share-actions"><a class="btn pink" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button><button type="button" class="btn pink" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>' +
     '<div class="actions">' +
-      '<button class="btn pink" id="copyBtn" type="button">結果をコピーしてシェア</button>' +
       '<button class="btn sky" id="againBtn" type="button">もう一度診断する</button>' +
     '</div>' +
     '<p class="copy-status" id="copyStatus"></p>';
@@ -363,21 +384,10 @@ function showResult(){
 
   var shareText = "キャラクターの口調タイプ診断の結果は「" + t.name + "」でした。" +
     "この診断の回答パターン全体では" + pctText + "%（100人いたら" + per100 + "人くらい）のタイプです。" +
-    "2位は「" + TYPES[second].name + "」。\n" + DIAG_URL;
+    "2位は「" + TYPES[second].name + "」。\n" + DIAG_URL + " #本棚の奥の事件簿 #口調診断";
 
-  document.getElementById("copyBtn").addEventListener("click", function(){
-    var status = document.getElementById("copyStatus");
-    function done(){ status.textContent = "コピーしました。そのまま貼ってシェアできます。"; }
-    function fail(){ status.textContent = "コピーできませんでした。次の文を手で写してください：" + shareText; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(shareText).then(done, fail);
-    } else {
-      var ta = document.createElement("textarea");
-      ta.value = shareText; document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy") ? done() : fail(); } catch(e){ fail(); }
-      document.body.removeChild(ta);
-    }
+  wireShare(function(){ return shareText; }, function(){
+    document.getElementById("copyStatus").textContent = "コピーしました。そのまま貼ってシェアできます。";
   });
   document.getElementById("againBtn").addEventListener("click", function(){
     answers = []; current = 0;
