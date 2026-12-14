@@ -1,0 +1,764 @@
+<!-- 更新：2026/12/14 20:35 -->
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<meta name="description" content="締切日から逆算して、1日に進める文字数・ページ数の目安を出す無料ツール。しおり｜本棚の奥の事件簿" />
+<link rel="icon" href="data:," />
+<title>締切逆算ミニ｜しおり｜本棚の奥の事件簿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box;}
+:root{
+--cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+--sky:#5aa9c9; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+--pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+--line:#e8dcc8; --warn:#b4552d; --warn-bg:#fdf0e4;
+--radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+--radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth;}
+body{
+margin:0; color:var(--ink);
+font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+background:
+radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+var(--cream);
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+overflow-x:hidden;
+}
+button{ font:inherit; cursor:pointer; min-height:42px;}
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible{
+outline:3px solid var(--sky); outline-offset:2px;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:20px 18px 64px;}
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px;}
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.brand{
+font-family:"Yomogi",cursive; font-size:1.02rem; color:#4a7d94;
+background:var(--sky-soft); padding:2px 14px 4px;
+border:2px solid #a8d4e8; border-radius:var(--radius-wobble);
+}
+.brand.pink{ background:var(--pink-soft); border-color:#f2b8cc; color:#a04a68;}
+h1{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+font-size:clamp(1.9rem,5.2vw,3rem); line-height:1.3; margin:16px 0 8px; letter-spacing:.01em;
+}
+.hl-sky{ background:linear-gradient(transparent 62%, var(--sky-soft) 62%); padding:0.08em;}
+.hl-pink{ background:linear-gradient(transparent 62%, var(--pink-soft) 62%); padding:0.08em;}
+.lead{ max-width:42em; margin:0; color:var(--ink-soft);}
+.doodles{ position:absolute; right:2px; top:18px; width:160px; pointer-events:none;}
+@media (max-width:760px){.doodles{ width:96px; top:8px; opacity:.92;}.lead{ padding-right:58px;}}
+
+/* ---------- layout ---------- */
+.layout{ display:grid; grid-template-columns:410px 1fr; gap:26px; align-items:start; margin-top:26px;}
+@media (max-width:920px){.layout{ grid-template-columns:1fr;}}
+.panel{
+background:var(--paper); border:2px solid var(--line);
+border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+padding:22px 22px 24px;
+}
+.form-panel{ position:sticky; top:16px;}
+@media (max-width:920px){.form-panel{ position:static;}}
+.panel h2{
+font-family:"Zen Maru Gothic",sans-serif; font-size:1.25rem; margin:0 0 4px;
+display:flex; align-items:center; gap:9px;
+}
+.panel h2.num{
+display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+background:var(--pink); color:#fff; font-size:.95rem; border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+}
+.panel.sub{ margin:0 0 16px; color:var(--ink-soft); font-size:.92rem;}
+
+/* ---------- form ---------- */
+label.field{ display:block; margin-bottom:15px;}
+.field.lab{
+display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1rem; margin-bottom:5px;
+}
+.req{ font-size:.72rem; font-weight:700; color:#fff; background:var(--pink); border-radius:999px; padding:1px 9px; line-height:1.7;}
+.opt{ font-size:.72rem; font-weight:700; color:#4a7d94; background:var(--sky-soft); border-radius:999px; padding:1px 9px; line-height:1.7;}
+.hint{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400; font-family:"Noto Sans JP",sans-serif;}
+input[type="date"], input[type="number"], select{
+width:100%; max-width:100%; font:inherit; color:var(--ink); background:#fff;
+border:2px solid #d9e6ec; border-radius:14px 16px 13px 17px/16px 13px 17px 14px;
+padding:10px 13px; min-height:46px;
+}
+input:focus, select:focus{ border-color:var(--sky); outline:none; box-shadow:0 0 0 3px var(--sky-soft);}
+::placeholder{ color:#a9b6c0;}
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:430px){.row2{ grid-template-columns:1fr;}}
+.unit-toggle{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-bottom:15px;}
+.unit-toggle button{
+border:2px solid #d9e6ec; background:#fff; color:var(--ink-soft);
+border-radius:var(--radius-wobble); padding:8px 10px;
+font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+}
+.unit-toggle button[aria-pressed="true"]{ background:var(--sky); border-color:var(--sky); color:#fff;}
+.unit-toggle button:last-child[aria-pressed="true"]{ background:var(--pink); border-color:var(--pink);}
+.sample-row{ display:flex; gap:9px; flex-wrap:wrap; margin:2px 0 16px;}
+.btn{
+border:2px solid var(--ink); border-radius:var(--radius-wobble);
+padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+background:#fff; color:var(--ink); transition:transform.12s ease, background.12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg);}
+.btn:active{ transform:translateY(1px);}
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:#2f637c;}
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c;}
+.btn.primary{
+width:100%; font-size:1.12rem; padding:13px 18px; color:#fff;
+background:linear-gradient(135deg,#6db6d6,#e58bab); border-color:#4a7d94;
+box-shadow:0 4px 0 #4a7d94;
+}
+.btn.primary:active{ box-shadow:0 1px 0 #4a7d94;}
+.btn.small{ min-height:38px; padding:4px 14px; font-size:.9rem;}
+.promise{
+margin:14px 0 0; font-size:.86rem; color:var(--ink-soft);
+background:var(--sky-pale); border:1.5px dashed #a8d4e8; border-radius:14px; padding:10px 13px;
+}
+.form-msg{ display:none; margin:12px 0 0; color:var(--warn); background:var(--warn-bg); border-radius:12px; padding:9px 13px; font-size:.9rem;}
+.form-msg.show{ display:block;}
+
+/* ---------- results ---------- */
+.toolbar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;}
+.toolbar h2{ font-family:"Zen Maru Gothic",sans-serif; font-size:1.35rem; margin:0;}
+.toolbar.spacer{ flex:1;}
+.big-answer{
+text-align:center; background:var(--paper); border:2px solid var(--line);
+border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+box-shadow:0 3px 0 #efe2c8; padding:22px 18px 18px; margin-bottom:16px;
+}
+.big-answer.cap{ font-family:"Yomogi",cursive; color:#4a7d94; font-size:1.05rem; margin:0;}
+.big-answer.num{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+font-size:clamp(2rem,7vw,3.2rem); line-height:1.25; margin:2px 0;
+background:linear-gradient(transparent 64%, var(--pink-soft) 64%);
+display:inline-block; padding:0.15em;
+}
+.big-answer.note{ color:var(--ink-soft); margin:4px 0 0; font-size:.94rem;}
+.stat-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px;}
+@media (max-width:640px){.stat-grid{ grid-template-columns:1fr 1fr;}}
+.stat{
+background:#fff; border:2px solid #e3edf2;
+border-radius:18px 22px 16px 24px/22px 16px 24px 18px; padding:13px 15px;
+}
+.stat.sky{ background:var(--sky-pale); border-color:#c4e2f0;}
+.stat.pink{ background:var(--pink-pale); border-color:#f2d7e1;}
+.stat.k{ font-size:.82rem; color:var(--ink-soft); font-family:"Zen Maru Gothic",sans-serif; font-weight:700; margin:0;}
+.stat.v{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.35rem; line-height:1.4; margin:0; overflow-wrap:anywhere;}
+.stat.s{ font-size:.82rem; color:var(--ink-soft); margin:0;}
+.card{
+background:var(--paper); border:2px solid var(--line);
+border-radius:20px 24px 18px 26px/24px 18px 26px 20px;
+padding:17px 18px 15px; margin-bottom:16px; box-shadow:0 2px 0 #efe2c8;
+}
+.card h3{ font-family:"Zen Maru Gothic",sans-serif; font-size:1.1rem; margin:0 0 8px;}
+.card p{ margin:0 0 8px;}
+.card p:last-child{ margin-bottom:0;}
+.compare{ display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media (max-width:560px){.compare{ grid-template-columns:1fr;}}
+.compare.col{ border-radius:16px; padding:13px 15px;}
+.compare.with-rest{ background:var(--sky-pale); border:2px solid #c4e2f0;}
+.compare.no-rest{ background:var(--pink-pale); border:2px solid #f2d7e1;}
+.compare.k{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; margin:0;}
+.compare.v{ font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.4rem; margin:0;}
+.compare.s{ font-size:.86rem; color:var(--ink-soft); margin:0;}
+.warn-box{
+background:var(--warn-bg); border:2px dashed #e0a878; color:#7a3d1e;
+border-radius:18px 22px 16px 24px/22px 16px 24px 18px; padding:14px 17px; margin-bottom:16px;
+}
+.warn-box p{ margin:0 0 6px;}
+.warn-box p:last-child{ margin-bottom:0;}
+table.week{ width:100%; border-collapse:collapse; font-size:.88rem;}
+table.week th, table.week td{ padding:7px 6px; text-align:right; border-bottom:1.5px dashed #e8dcc8; white-space:nowrap;}
+table.week th{ font-family:"Zen Maru Gothic",sans-serif; color:#4a7d94;}
+table.week th:first-child, table.week td:first-child{ text-align:left;}
+.table-note{ font-size:.84rem; color:var(--ink-soft); margin-top:8px;}
+.empty{
+text-align:center; padding:44px 22px; color:var(--ink-soft);
+background:var(--paper); border:2px dashed #dcc9a4; border-radius:26px;
+}
+.empty.big{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1.15rem; color:var(--ink); margin:8px 0 4px;}
+.empty p{ margin:0 auto; max-width:30em;}
+.copy-row{ display:flex; gap:9px; flex-wrap:wrap; margin-top:4px;}
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.9rem;}
+footer.hand{ font-family:"Yomogi",cursive; font-size:1.05rem; color:#4a7d94; margin:0 0 4px;}
+footer p{ margin:4px 0;}
+footer a{ color:#2f637c; font-weight:700;}
+.toast{
+position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+transform:translate(-50%,16px); opacity:0; pointer-events:none;
+background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+padding:10px 22px; border-radius:999px; transition:opacity.2s ease, transform.2s ease; z-index:20;
+max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0);}
+@media (prefers-reduced-motion: reduce){
+*{ transition:none!important;} html{ scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<svg class="doodles" viewBox="0 0 170 125" aria-hidden="true">
+<!-- カレンダー -->
+<rect x="14" y="26" width="82" height="76" rx="12" fill="#fffdf7" stroke="#5aa9c9" stroke-width="3"/>
+<path d="M14 48 h82" stroke="#5aa9c9" stroke-width="3"/>
+<path d="M14 38 a12 12 0 0 1 12-12 h58 a12 12 0 0 1 12 12 v10 H14Z" fill="#dff2fa"/>
+<path d="M32 16 v16 M78 16 v16" stroke="#e07a9b" stroke-width="5" stroke-linecap="round"/>
+<circle cx="32" cy="63" r="4" fill="#bfe3f2"/><circle cx="55" cy="63" r="4" fill="#f2b8cc"/><circle cx="78" cy="63" r="4" fill="#bfe3f2"/>
+<circle cx="32" cy="84" r="4" fill="#f2b8cc"/><circle cx="55" cy="84" r="4" fill="#bfe3f2"/>
+<path d="M71 78 l5 5 9-10" fill="none" stroke="#e07a9b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- 時計 -->
+<circle cx="128" cy="82" r="30" fill="#fff1f5" stroke="#e07a9b" stroke-width="3"/>
+<path d="M128 64 v18 l13 8" fill="none" stroke="#3d4a57" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="128" cy="82" r="3.5" fill="#e07a9b"/>
+<path d="M128 56 v5 M154 82 h-5 M128 108 v-5 M102 82 h5" stroke="#e07a9b" stroke-width="3" stroke-linecap="round"/>
+<path d="M126 18 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5-7 -7-2.5 7-2.5Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2" stroke-linejoin="round"/>
+</svg>
+<div class="brandline">
+<span class="brand">しおり｜本棚の奥の事件簿</span>
+</div>
+<h1><span class="hl-sky">締切</span>から逆算して、<br>1日の<span class="hl-pink">目安</span>を出す。</h1>
+<p class="lead">締切日と目標を入れると、休む日や推敲の予備日を差し引いて「1日にどれくらい進めればよいか」を計算します。無理のない計画を立てるための、ざっくりした目安です。</p>
+</header>
+
+<div class="layout">
+<!-- ===== form ===== -->
+<section class="panel form-panel" aria-labelledby="form-title">
+<h2 id="form-title"><span class="num">1</span>締切と目標を入れる</h2>
+<p class="sub">開いた直後はサンプルの数字が入っています。自分の締切に書き換えてください。</p>
+
+<div class="sample-row">
+<button type="button" class="btn sky small" id="sample-reset">サンプルに戻す</button>
+</div>
+
+<form id="calc-form" novalidate>
+<div class="row2">
+<label class="field">
+<span class="lab">開始日 <span class="req">必須</span></span>
+<input type="date" id="in-start" required>
+</label>
+<label class="field">
+<span class="lab">締切日 <span class="req">必須</span></span>
+<input type="date" id="in-deadline" required>
+</label>
+</div>
+
+<span class="lab" style="display:flex;font-family:'Zen Maru Gothic',sans-serif;font-weight:700;margin-bottom:5px;">目標の単位</span>
+<div class="unit-toggle" role="group" aria-label="目標の単位を選ぶ">
+<button type="button" id="unit-chars" aria-pressed="true">文字数で考える</button>
+<button type="button" id="unit-pages" aria-pressed="false">ページ数で考える</button>
+</div>
+
+<label class="field">
+<span class="lab"><span id="goal-label">目標の文字数</span> <span class="req">必須</span></span>
+<input type="number" id="in-goal" min="1" step="any" inputmode="decimal" value="30000">
+</label>
+
+<label class="field">
+<span class="lab"><span id="current-label">すでに進んでいる文字数</span> <span class="opt">任意</span></span>
+<span class="hint">まだ何も書いていなければ 0 のままで大丈夫です</span>
+<input type="number" id="in-current" min="0" step="any" inputmode="decimal" value="5000">
+</label>
+
+<div class="row2">
+<label class="field">
+<span class="lab">1日に使える時間（分） <span class="req">必須</span></span>
+<input type="number" id="in-minutes" min="1" max="1440" step="any" inputmode="decimal" value="60">
+</label>
+<label class="field">
+<span class="lab">週の休み日数 <span class="req">必須</span></span>
+<span class="hint">0〜6日。休む日を先に決めるのがおすすめです</span>
+<select id="in-rest">
+<option value="0">0日（毎日）</option>
+<option value="1" selected>1日</option>
+<option value="2">2日</option>
+<option value="3">3日</option>
+<option value="4">4日</option>
+<option value="5">5日</option>
+<option value="6">6日</option>
+</select>
+</label>
+</div>
+
+<label class="field">
+<span class="lab">推敲・予備日数 <span class="opt">任意</span></span>
+<span class="hint">締切の直前に、書き進めない日として確保します</span>
+<input type="number" id="in-reserve" min="0" step="1" inputmode="numeric" value="3">
+</label>
+
+<label class="field">
+<span class="lab"><span id="fixed-label">1日の量を固定するなら（文字）</span> <span class="opt">任意</span></span>
+<span class="hint">入れると「遅くともいつ始めればよいか」も出します</span>
+<input type="number" id="in-fixed" min="0" step="any" inputmode="decimal" value="1500">
+</label>
+
+<button type="submit" class="btn primary">逆算する</button>
+<p class="form-msg" id="form-msg" role="alert"></p>
+<p class="promise">入力した内容は外部に送信されません。計算はこの画面の中だけで行われ、保存もされません。</p>
+</form>
+</section>
+
+<!-- ===== results ===== -->
+<div>
+<section aria-labelledby="result-title">
+<div class="toolbar">
+<h2 id="result-title">逆算の結果</h2>
+<span class="spacer"></span>
+<button type="button" class="btn sky small" id="copy-summary" hidden>結果をコピー</button>
+</div>
+<div id="results" aria-live="polite"></div>
+</section>
+</div>
+</div>
+
+<footer>
+<p class="hand">休む日も、計画のうち。</p>
+<p>創作の道具はほかにもあります。</p>
+<p><a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+<p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* LOGIC START */
+/* 日付はすべて UTC の真夜中で扱い、タイムゾーンによるずれを避ける */
+var DAY_MS = 86400000;
+var WEEKDAY_JP = ["日","月","火","水","木","金","土"];
+
+function parseISODate(s){
+if (typeof s!== "string") return null;
+var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+if (!m) return null;
+var y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+var ms = Date.UTC(y, mo - 1, d);
+var dt = new Date(ms);
+/* 2026-02-30 のような存在しない日付をはじく */
+if (dt.getUTCFullYear()!== y || dt.getUTCMonth()!== mo - 1 || dt.getUTCDate()!== d) return null;
+return ms;
+}
+function diffDays(fromMs, toMs){
+return Math.round((toMs - fromMs) / DAY_MS);
+}
+function addDays(ms, n){
+return ms + n * DAY_MS;
+}
+function toISODate(ms){
+var dt = new Date(ms);
+function p(n){ return (n < 10? "0": "") + n;}
+return dt.getUTCFullYear() + "-" + p(dt.getUTCMonth() + 1) + "-" + p(dt.getUTCDate());
+}
+function formatJP(ms){
+var dt = new Date(ms);
+return dt.getUTCFullYear() + "年" + (dt.getUTCMonth() + 1) + "月" + dt.getUTCDate() + "日（" + WEEKDAY_JP[dt.getUTCDay()] + "）";
+}
+function formatShort(ms){
+var dt = new Date(ms);
+return (dt.getUTCMonth() + 1) + "/" + dt.getUTCDate() + "（" + WEEKDAY_JP[dt.getUTCDay()] + "）";
+}
+/* 休みは期間全体に均等に散らして数える目安（週の休み日数から比例配分） */
+function countRestDays(totalDays, restPerWeek){
+if (totalDays <= 0 || restPerWeek <= 0) return 0;
+return Math.floor(totalDays * restPerWeek / 7);
+}
+function countWorkDays(totalDays, restPerWeek){
+if (totalDays <= 0) return 0;
+return totalDays - countRestDays(totalDays, restPerWeek);
+}
+function isRestDayIndex(index, restPerWeek){
+if (restPerWeek <= 0) return false;
+return Math.floor((index + 1) * restPerWeek / 7) > Math.floor(index * restPerWeek / 7);
+}
+/* 固定の1日量で進める場合に、締切へ間に合う一番遅い開始日 */
+function latestStartMs(deadlineMs, reserveDays, restPerWeek, workDaysNeeded){
+if (workDaysNeeded <= 0) return addDays(deadlineMs, -reserveDays);
+var productionEnd = addDays(deadlineMs, -reserveDays);
+var span = 1;
+while (countWorkDays(span, restPerWeek) < workDaysNeeded && span < 36500) span++;
+return addDays(productionEnd, -(span - 1));
+}
+
+function computePlan(input){
+var startMs = parseISODate(input.startISO);
+var deadlineMs = parseISODate(input.deadlineISO);
+if (startMs === null) return { error: "開始日を入れてください。"};
+if (deadlineMs === null) return { error: "締切日を入れてください。"};
+var goal = Number(input.goal);
+var current = input.current === "" || input.current == null? 0: Number(input.current);
+var minutes = Number(input.minutes);
+var rest = Number(input.restPerWeek);
+var reserve = input.reserveDays === "" || input.reserveDays == null? 0: Number(input.reserveDays);
+var fixed = input.fixedDaily === "" || input.fixedDaily == null? 0: Number(input.fixedDaily);
+var unit = input.unit === "pages"? "pages": "chars";
+
+if (!isFinite(goal) || goal <= 0) return { error: "目標は 0 より大きい数字を入れてください。"};
+if (!isFinite(current) || current < 0) return { error: "すでに進んでいる量は 0 以上の数字を入れてください。"};
+if (!isFinite(minutes) || minutes <= 0) return { error: "1日に使える時間は 0 より大きい数字を入れてください。"};
+if (minutes > 1440) return { error: "1日に使える時間は 1440分（24時間）以内で入れてください。"};
+if (!isFinite(rest) || rest < 0 || rest > 6 || Math.floor(rest)!== rest) return { error: "週の休み日数は 0〜6 の整数で選んでください。"};
+if (!isFinite(reserve) || reserve < 0 || Math.floor(reserve)!== reserve) return { error: "推敲・予備日数は 0 以上の整数を入れてください。"};
+if (!isFinite(fixed) || fixed < 0) return { error: "1日の固定量は 0 以上の数字を入れてください（空欄でも大丈夫です）。"};
+
+var daysUntil = diffDays(startMs, deadlineMs);
+if (daysUntil < 0){
+return { error: "締切日が開始日より前になっています。日付を見直してみてください。過ぎてしまった締切なら、目標を小さく分けて新しい締切を置くのも手です。"};
+}
+var totalDays = daysUntil + 1; /* 開始日と締切日の両方を含む */
+var productionDays = totalDays - reserve;
+if (productionDays <= 0){
+return { error: "推敲・予備日数が期間いっぱいになっています。予備日を減らすか、締切を延ばしてみてください。"};
+}
+var productionEndMs = addDays(deadlineMs, -reserve);
+var restDaysCount = countRestDays(productionDays, rest);
+var workDays = productionDays - restDaysCount;
+if (workDays <= 0){
+return { error: "作業できる日が残っていません。休み日数や予備日を少し減らしてみてください。"};
+}
+
+var remaining = Math.max(0, goal - current);
+var daily = remaining / workDays;
+var dailyNoRest = remaining / productionDays;
+var hourly = daily / (minutes / 60);
+var warnings = [];
+
+if (remaining === 0){
+warnings.push("目標にすでに届いています。あとは推敲や見直しの時間として使えます。おつかれさまでした。");
+}
+if (unit === "chars"){
+if (daily > 8000) warnings.push("1日あたりの文字数がかなり多めです。締切を延ばす、目標を分ける、休みを減らす、のどれかを検討してみてください。無理をして体調を崩す前に、計画の方をゆるめるのがおすすめです。");
+else if (daily > 4000) warnings.push("1日あたりの文字数が多めです。書けない日が出ても大丈夫なように、予備日を少し増やすと安心です。");
+if (hourly > 3000) warnings.push("1時間あたりの目安も高めです。時間を少し増やすか、目標を小さく分けると続けやすくなります。");
+} else {
+if (daily > 15) warnings.push("1日あたりのページ数がかなり多めです。締切を延ばす、目標を分ける、休みを減らす、のどれかを検討してみてください。無理をして体調を崩す前に、計画の方をゆるめるのがおすすめです。");
+else if (daily > 8) warnings.push("1日あたりのページ数が多めです。進まない日が出ても大丈夫なように、予備日を少し増やすと安心です。");
+}
+if (minutes >= 300) warnings.push("1日の作業時間が長めです。休憩をはさみながら、無理のない範囲で進めてください。");
+if (workDays <= 3 && remaining > 0) warnings.push("作業できる日が少ない計画です。できるところまで進めて、残りは次の締切に回す形でも大丈夫です。");
+if (daysUntil === 0 && remaining > 0) warnings.push("締切は開始日当日です。今日できる分だけに絞って、優先順位の高いところから進めてみてください。");
+
+/* 週ごとの目安（開始日から7日ずつ） */
+var weeks = [];
+var doneWork = 0;
+for (var wStart = 0; wStart < productionDays; wStart += 7){
+var wDays = Math.min(7, productionDays - wStart);
+var wWork = 0;
+for (var i = 0; i < wDays; i++){
+if (!isRestDayIndex(wStart + i, rest)) wWork++;
+}
+doneWork += wWork;
+weeks.push({
+index: weeks.length + 1,
+startMs: addDays(startMs, wStart),
+endMs: addDays(startMs, wStart + wDays - 1),
+calendarDays: wDays,
+workDays: wWork,
+amount: daily * wWork,
+cumulative: Math.min(goal, current + daily * doneWork)
+});
+}
+
+var fixedPlan = null;
+if (fixed > 0 && remaining > 0){
+var neededWork = Math.ceil(remaining / fixed);
+var latest = latestStartMs(deadlineMs, reserve, rest, neededWork);
+fixedPlan = {
+fixedDaily: fixed,
+workDaysNeeded: neededWork,
+latestStartMs: latest,
+startsInTime: latest >= startMs
+};
+if (!fixedPlan.startsInTime){
+warnings.push("1日の量を固定した計画では、開始が少し遅い計算です。1日の量を増やすか、目標や締切を見直してみてください。");
+}
+}
+
+return {
+error: null,
+unit: unit,
+startMs: startMs,
+deadlineMs: deadlineMs,
+productionEndMs: productionEndMs,
+daysUntil: daysUntil,
+totalDays: totalDays,
+productionDays: productionDays,
+restDaysCount: restDaysCount,
+workDays: workDays,
+goal: goal,
+current: current,
+remaining: remaining,
+minutes: minutes,
+restPerWeek: rest,
+reserveDays: reserve,
+daily: daily,
+dailyNoRest: dailyNoRest,
+hourly: hourly,
+totalHours: workDays * minutes / 60,
+weeks: weeks,
+fixedPlan: fixedPlan,
+warnings: warnings
+};
+}
+/* LOGIC END */
+
+var $ = function(id){ return document.getElementById(id);};
+var unit = "chars";
+var lastPlan = null;
+var lastSummary = "";
+
+function todayLocalISO(){
+var now = new Date();
+function p(n){ return (n < 10? "0": "") + n;}
+return now.getFullYear() + "-" + p(now.getMonth() + 1) + "-" + p(now.getDate());
+}
+function addDaysISO(iso, n){
+var ms = parseISODate(iso);
+return ms === null? iso: toISODate(addDays(ms, n));
+}
+function unitWord(){ return unit === "pages"? "ページ": "文字";}
+function fmtNum(n){
+return Math.round(n).toLocaleString("ja-JP");
+}
+/* 必要な量は切り上げて表示する（文字は整数、ページは小数第1位） */
+function fmtAmount(n){
+if (n <= 0) return "0";
+if (unit === "pages"){
+var v = Math.ceil(n * 10) / 10;
+return (v % 1 === 0? String(v): v.toFixed(1));
+}
+return fmtNum(Math.ceil(n));
+}
+function fmtPlain(n){
+if (unit === "pages"){
+var v = Math.round(n * 10) / 10;
+return (v % 1 === 0? String(v): v.toFixed(1));
+}
+return fmtNum(n);
+}
+function esc(s){
+return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+var toastTimer = null;
+function toast(msg){
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2200);
+}
+function copyText(text, doneMsg){
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); toast(doneMsg);}
+catch(e){ toast("コピーできませんでした。長押しで選んでください");}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ toast(doneMsg);}, fallback);
+} else { fallback();}
+}
+
+function readInput(){
+return {
+startISO: $("in-start").value,
+deadlineISO: $("in-deadline").value,
+unit: unit,
+goal: $("in-goal").value,
+current: $("in-current").value,
+minutes: $("in-minutes").value,
+restPerWeek: $("in-rest").value,
+reserveDays: $("in-reserve").value,
+fixedDaily: $("in-fixed").value
+};
+}
+
+function buildSummary(p){
+var u = unitWord();
+var lines = [];
+lines.push("");
+lines.push("開始日：" + formatJP(p.startMs) + "／締切日：" + formatJP(p.deadlineMs) + "（あと" + p.daysUntil + "日、期間は" + p.totalDays + "日間）");
+lines.push("目標：" + fmtPlain(p.goal) + u + "（済み " + fmtPlain(p.current) + u + "／残り " + fmtPlain(p.remaining) + u + "）");
+lines.push("作業できる日：" + p.workDays + "日（休み週" + p.restPerWeek + "日・推敲予備" + p.reserveDays + "日を除く）");
+lines.push("1日あたり：" + fmtAmount(p.daily) + u + "（1日" + fmtPlain(p.minutes) + "分なら、1時間あたり約" + fmtAmount(p.hourly) + u + "）");
+lines.push("休みなしなら1日あたり：" + fmtAmount(p.dailyNoRest) + u);
+if (p.fixedPlan){
+lines.push("1日" + fmtPlain(p.fixedPlan.fixedDaily) + u + "固定なら、遅くとも" + formatJP(p.fixedPlan.latestStartMs) + "までに開始（作業" + p.fixedPlan.workDaysNeeded + "日分）");
+}
+return lines.join("\n");
+}
+
+function render(){
+var plan = computePlan(readInput());
+var box = $("results");
+var msg = $("form-msg");
+if (plan.error){
+lastPlan = null; lastSummary = "";
+msg.textContent = plan.error;
+msg.classList.add("show");
+$("copy-summary").hidden = true;
+box.innerHTML =
+'<div class="empty">' +
+'<svg width="72" height="56" viewBox="0 0 72 56" aria-hidden="true"><rect x="8" y="12" width="42" height="38" rx="7" fill="#fffdf7" stroke="#5aa9c9" stroke-width="3"/><path d="M8 24 h42" stroke="#5aa9c9" stroke-width="3"/><path d="M18 6 v10 M40 6 v10" stroke="#e07a9b" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="40" r="12" fill="#fff1f5" stroke="#e07a9b" stroke-width="3"/><path d="M58 32 v8 l6 4" fill="none" stroke="#3d4a57" stroke-width="2.5" stroke-linecap="round"/></svg>' +
+'<p class="big">まだ計算できません</p>' +
+'<p>' + esc(plan.error) + '</p></div>';
+return;
+}
+msg.classList.remove("show");
+lastPlan = plan;
+lastSummary = buildSummary(plan);
+$("copy-summary").hidden = false;
+
+var u = unitWord();
+var html = "";
+
+html += '<div class="big-answer">' +
+'<p class="cap">作業日に進める目安は</p>' +
+'<span class="num">1日 ' + fmtAmount(plan.daily) + u + '</span>' +
+'<p class="note">' + formatJP(plan.startMs) + 'から始めて、締切' + formatJP(plan.deadlineMs) + 'まで。' +
+(plan.reserveDays > 0? '書き進めるのは' + formatJP(plan.productionEndMs) + 'までで、最後の' + plan.reserveDays + '日は推敲・予備に残します。': '締切日当日も作業日に含めています。') +
+'</p></div>';
+
+html += '<div class="stat-grid">' +
+'<div class="stat sky"><p class="k">締切まで</p><p class="v">あと' + plan.daysUntil + '日</p><p class="s">期間は' + plan.totalDays + '日間（両端を含む）</p></div>' +
+'<div class="stat pink"><p class="k">作業できる日</p><p class="v">' + plan.workDays + '日</p><p class="s">休み約' + plan.restDaysCount + '日・予備' + plan.reserveDays + '日を除く</p></div>' +
+'<div class="stat"><p class="k">残りの量</p><p class="v">' + fmtPlain(plan.remaining) + u + '</p><p class="s">目標' + fmtPlain(plan.goal) + u + '／済み' + fmtPlain(plan.current) + u + '</p></div>' +
+'<div class="stat"><p class="k">1時間あたり</p><p class="v">約' + fmtAmount(plan.hourly) + u + '</p><p class="s">1日' + fmtPlain(plan.minutes) + '分で進める場合</p></div>' +
+'<div class="stat sky"><p class="k">作業時間の合計</p><p class="v">約' + (Math.round(plan.totalHours * 10) / 10) + '時間</p><p class="s">作業日' + plan.workDays + '日ぶん</p></div>' +
+'<div class="stat pink"><p class="k">開始日の目安</p><p class="v" style="font-size:1.05rem">' +
+(plan.fixedPlan? formatJP(plan.fixedPlan.latestStartMs) + 'まで': formatJP(plan.startMs) + 'から') +
+'</p><p class="s">' +
+(plan.fixedPlan? '1日' + fmtPlain(plan.fixedPlan.fixedDaily) + u + '固定の場合': '今日から始める場合の1日量が上の数字です') +
+'</p></div>' +
+'</div>';
+
+if (plan.warnings.length){
+html += '<div class="warn-box">' + plan.warnings.map(function(w){
+return '<p>' + esc(w) + '</p>';
+}).join("") + '</div>';
+}
+
+var diff = plan.daily - plan.dailyNoRest;
+html += '<div class="card"><h3>休みを入れた場合と、入れない場合</h3>' +
+'<div class="compare">' +
+'<div class="col with-rest"><p class="k">週' + plan.restPerWeek + '日休む</p><p class="v">1日 ' + fmtAmount(plan.daily) + u + '</p><p class="s">作業日' + plan.workDays + '日で割った目安</p></div>' +
+'<div class="col no-rest"><p class="k">休みなし（毎日）</p><p class="v">1日 ' + fmtAmount(plan.dailyNoRest) + u + '</p><p class="s">予備日だけ除いた' + plan.productionDays + '日で割った目安</p></div>' +
+'</div>' +
+'<p style="margin-top:10px">' +
+(plan.restPerWeek === 0
+? '今は休みなしの計算です。週に1日でも休みを入れると、続けやすさが変わります。'
+: '休む分、1日の目安は約' + fmtAmount(diff) + u + '増えます。その代わり、休む日を先に決めておける安心感があります。') +
+'</p></div>';
+
+if (plan.fixedPlan){
+html += '<div class="card"><h3>1日の量を固定するなら</h3>' +
+'<p>1日 <b>' + fmtPlain(plan.fixedPlan.fixedDaily) + u + '</b> で進めると、作業日は <b>' + plan.fixedPlan.workDaysNeeded + '日分</b> 必要です。' +
+'休みと予備日を考えると、遅くとも <b>' + formatJP(plan.fixedPlan.latestStartMs) + '</b> までに始めると締切に間に合う計算です。</p>' +
+'<p>' + (plan.fixedPlan.startsInTime
+? '開始日（' + formatJP(plan.startMs) + '）はその目安より前なので、このペースで大丈夫そうです。'
+: '開始日（' + formatJP(plan.startMs) + '）はその目安を過ぎています。1日の量を少し増やすか、目標を分けてみてください。') +
+'</p></div>';
+} else if (plan.remaining > 0){
+html += '<div class="card"><h3>開始日の目安</h3>' +
+'<p>' + formatJP(plan.startMs) + 'から始めるなら、1日 <b>' + fmtAmount(plan.daily) + u + '</b> が目安です。' +
+'「1日これくらいなら続けられる」という量が決まっている場合は、左の「1日の量を固定するなら」に入れると、遅くともいつ始めればよいかも出します。</p></div>';
+}
+
+/* 週ごとの目安 */
+var showWeeks = plan.weeks.slice(0, 26);
+html += '<div class="card"><h3>週ごとの目安</h3>' +
+'<table class="week"><thead><tr><th>週</th><th>期間</th><th>作業日</th><th>その週</th><th>累計の目安</th></tr></thead><tbody>' +
+showWeeks.map(function(w){
+return '<tr><td>第' + w.index + '週</td><td>' + formatShort(w.startMs) + '〜' + formatShort(w.endMs) + '</td>' +
+'<td>' + w.workDays + '日</td><td>' + fmtAmount(w.amount) + u + '</td>' +
+'<td>' + fmtPlain(w.cumulative) + u + '</td></tr>';
+}).join("") +
+'</tbody></table>' +
+'<p class="table-note">休みは期間全体に均等に散らして数えた目安です。実際に休む曜日は、自分の生活に合わせて決めてください。' +
+(plan.weeks.length > showWeeks.length? '期間が長いため、表は最初の26週までを表示しています（全' + plan.weeks.length + '週）。': '') +
+'</p></div>';
+
+html += '<div class="copy-row"><button type="button" class="btn pink small" id="copy-summary-2">結果をコピー</button></div>';
+
+box.innerHTML = html;
+var btn2 = $("copy-summary-2");
+if (btn2) btn2.addEventListener("click", function(){ copyText(lastSummary, "結果をコピーしました");});
+}
+
+function setUnit(next){
+if (next === unit) { render(); return;}
+/* サンプルの数字のままなら、単位に合う数字へ置き換える */
+var goal = $("in-goal"), current = $("in-current"), fixed = $("in-fixed");
+if (next === "pages"){
+if (goal.value === "30000") goal.value = "60";
+if (current.value === "5000") current.value = "10";
+if (fixed.value === "1500") fixed.value = "3";
+} else {
+if (goal.value === "60") goal.value = "30000";
+if (current.value === "10") current.value = "5000";
+if (fixed.value === "3") fixed.value = "1500";
+}
+unit = next;
+$("unit-chars").setAttribute("aria-pressed", String(unit === "chars"));
+$("unit-pages").setAttribute("aria-pressed", String(unit === "pages"));
+$("goal-label").textContent = unit === "pages"? "目標のページ数": "目標の文字数";
+$("current-label").textContent = unit === "pages"? "すでに進んでいるページ数": "すでに進んでいる文字数";
+$("fixed-label").textContent = unit === "pages"? "1日の量を固定するなら（ページ）": "1日の量を固定するなら（文字）";
+render();
+}
+
+function resetSample(){
+var today = todayLocalISO();
+$("in-start").value = today;
+$("in-deadline").value = addDaysISO(today, 30);
+$("in-minutes").value = "60";
+$("in-rest").value = "1";
+$("in-reserve").value = "3";
+if (unit === "pages"){
+$("in-goal").value = "60"; $("in-current").value = "10"; $("in-fixed").value = "3";
+} else {
+$("in-goal").value = "30000"; $("in-current").value = "5000"; $("in-fixed").value = "1500";
+}
+render();
+}
+
+$("unit-chars").addEventListener("click", function(){ setUnit("chars");});
+$("unit-pages").addEventListener("click", function(){ setUnit("pages");});
+$("sample-reset").addEventListener("click", function(){ resetSample(); toast("サンプルに戻しました");});
+$("calc-form").addEventListener("submit", function(e){
+e.preventDefault();
+render();
+if (lastPlan) toast("逆算しました");
+});
+$("copy-summary").addEventListener("click", function(){
+if (lastSummary) copyText(lastSummary, "結果をコピーしました");
+});
+["in-start","in-deadline","in-goal","in-current","in-minutes","in-rest","in-reserve","in-fixed"].forEach(function(id){
+$(id).addEventListener("input", render);
+$(id).addEventListener("change", render);
+});
+
+/* 開いた直後にサンプル値で結果が見える状態にする */
+resetSample();
+})();
+</script>
+</body>
+</html>
