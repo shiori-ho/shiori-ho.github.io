@@ -1,0 +1,764 @@
+<!-- 更新：2026/12/14 21:52 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<link rel="icon" href="data:," />
+<title>投稿フック作成ツール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box;}
+:root{
+--cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+--sky:#5aa9c9; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+--pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+--line:#e8dcc8; --warn:#b4552d; --warn-bg:#fdf0e4;
+--radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+--radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth;}
+body{
+margin:0; color:var(--ink);
+font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+background:
+radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+var(--cream);
+padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button{ font:inherit; cursor:pointer; min-height:42px;}
+button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible{
+outline:3px solid var(--sky); outline-offset:2px;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:20px 18px 64px;}
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px;}
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.brand{
+font-family:"Yomogi",cursive; font-size:1.02rem; color:#4a7d94;
+background:var(--sky-soft); padding:2px 14px 4px;
+border:2px solid #a8d4e8; border-radius:var(--radius-wobble);
+}
+.brand.pink{ background:var(--pink-soft); border-color:#f2b8cc; color:#a04a68;}
+h1{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+font-size:clamp(1.9rem,5.2vw,3rem); line-height:1.3; margin:16px 0 8px; letter-spacing:.01em;
+}
+h1.hl-sky{ background:linear-gradient(transparent 62%, var(--sky-soft) 62%); padding:0.08em;}
+h1.hl-pink{ background:linear-gradient(transparent 62%, var(--pink-soft) 62%); padding:0.08em;}
+.lead{ max-width:42em; margin:0; color:var(--ink-soft);}
+.doodles{ position:absolute; right:2px; top:18px; width:150px; pointer-events:none;}
+@media (max-width:760px){.doodles{ width:92px; top:8px; opacity:.9;} header{ padding-right:0;}.lead{ padding-right:64px;}}
+
+/* ---------- layout ---------- */
+.layout{ display:grid; grid-template-columns:400px 1fr; gap:26px; align-items:start; margin-top:26px;}
+@media (max-width:920px){.layout{ grid-template-columns:1fr;}}
+
+.panel{
+background:var(--paper); border:2px solid var(--line);
+border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+padding:22px 22px 24px;
+}
+.form-panel{ position:sticky; top:16px;}
+@media (max-width:920px){.form-panel{ position:static;}}
+.panel h2{
+font-family:"Zen Maru Gothic",sans-serif; font-size:1.25rem; margin:0 0 4px;
+display:flex; align-items:center; gap:9px;
+}
+.panel h2.num{
+display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+background:var(--pink); color:#fff; font-size:.95rem; border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+}
+.panel.sub{ margin:0 0 16px; color:var(--ink-soft); font-size:.92rem;}
+
+label.field{ display:block; margin-bottom:16px;}
+label.field.lab{
+display:flex; align-items:baseline; gap:8px;
+font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1rem; margin-bottom:5px;
+}
+.req{ font-size:.72rem; font-weight:700; color:#fff; background:var(--pink); border-radius:999px; padding:1px 9px; line-height:1.7;}
+.opt{ font-size:.72rem; font-weight:700; color:#4a7d94; background:var(--sky-soft); border-radius:999px; padding:1px 9px; line-height:1.7;}
+.hint{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400; font-family:"Noto Sans JP",sans-serif;}
+input[type="text"], textarea{
+width:100%; font:inherit; color:var(--ink); background:#fff;
+border:2px solid #d9e6ec; border-radius:14px 16px 13px 17px/16px 13px 17px 14px;
+padding:10px 13px; min-height:46px; resize:vertical;
+}
+input[type="text"]:focus, textarea:focus{ border-color:var(--sky); outline:none; box-shadow:0 0 0 3px var(--sky-soft);}
+::placeholder{ color:#a9b6c0;}
+.field.missing input,.field.missing textarea{ border-color:var(--pink); background:var(--pink-pale);}
+
+.sample-row{ display:flex; gap:9px; flex-wrap:wrap; margin:2px 0 16px;}
+.btn{
+border:2px solid var(--ink); border-radius:var(--radius-wobble);
+padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+background:#fff; color:var(--ink); transition:transform.12s ease, background.12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg);}
+.btn:active{ transform:translateY(1px);}
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:#2f637c;}
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c;}
+.btn.primary{
+width:100%; font-size:1.12rem; padding:13px 18px; color:#fff;
+background:linear-gradient(135deg,#6db6d6,#e58bab); border-color:#4a7d94;
+box-shadow:0 4px 0 #4a7d94;
+}
+.btn.primary:active{ box-shadow:0 1px 0 #4a7d94;}
+.btn.small{ min-height:38px; padding:4px 14px; font-size:.9rem;}
+.promise{
+margin:14px 0 0; font-size:.86rem; color:var(--ink-soft);
+background:var(--sky-pale); border:1.5px dashed #a8d4e8; border-radius:14px; padding:10px 13px;
+}
+.form-msg{ display:none; margin:12px 0 0; color:var(--warn); background:var(--warn-bg); border-radius:12px; padding:9px 13px; font-size:.9rem;}
+.form-msg.show{ display:block;}
+
+/* ---------- results ---------- */
+.toolbar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:6px;}
+.toolbar h2{ font-family:"Zen Maru Gothic",sans-serif; font-size:1.35rem; margin:0;}
+.count-note{ color:var(--ink-soft); font-size:.9rem;}
+.toolbar.spacer{ flex:1;}
+.chips{ display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 18px;}
+.chip{
+min-height:38px; padding:4px 15px; border-radius:999px; background:#fff;
+border:2px solid #d9e6ec; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:.9rem; color:var(--ink-soft);
+}
+.chip[aria-pressed="true"]{ background:var(--sky); border-color:var(--sky); color:#fff;}
+
+.type-group{ margin-bottom:30px;}
+.type-head{ display:flex; align-items:center; gap:11px; margin:0 2px 12px;}
+.type-badge{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:900; font-size:1.02rem;
+padding:3px 16px 5px; border:2px solid; white-space:nowrap; flex:none; border-radius:var(--radius-wobble2); background:#fff;
+}
+.type-head.why-short{ color:var(--ink-soft); font-size:.88rem;}
+.cards{ display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+@media (max-width:640px){.cards{ grid-template-columns:1fr;}}
+
+.card{
+background:var(--paper); border:2px solid var(--line);
+border-radius:20px 24px 18px 26px/24px 18px 26px 20px;
+padding:17px 18px 14px; display:flex; flex-direction:column; gap:10px;
+box-shadow:0 2px 0 #efe2c8;
+}
+.card.saved{ border-color:#eda9c0; background:var(--pink-pale);}
+.hook{
+font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1.13rem; line-height:1.65; margin:0;
+overflow-wrap:anywhere;
+}
+.hook.fill{ background:var(--pink-soft); border-radius:6px; padding:0 4px; color:#8f3d5c;}
+.meta{ font-size:.87rem; color:var(--ink-soft); margin:0;}
+.meta b{ color:var(--ink); font-family:"Zen Maru Gothic",sans-serif;}
+.meta.caution b{ color:#a04a68;}
+.warn-tag{
+display:inline-block; font-size:.8rem; font-weight:700; color:var(--warn);
+background:var(--warn-bg); border-radius:999px; padding:1px 11px;
+}
+.card-actions{ display:flex; align-items:center; gap:9px; margin-top:auto; padding-top:4px; flex-wrap:wrap;}
+.chars{ margin-left:auto; font-size:.8rem; color:#9fb0bc;}
+.btn.copy{ background:var(--sky-pale); border-color:#a8d4e8; color:#2f637c;}
+.btn.keep{ background:#fff; border-color:#eda9c0; color:#a04a68;}
+.btn.keep[aria-pressed="true"]{ background:var(--pink); border-color:var(--pink); color:#fff;}
+
+.empty{
+text-align:center; padding:48px 24px; color:var(--ink-soft);
+background:var(--paper); border:2px dashed #dcc9a4; border-radius:26px;
+}
+.empty.big{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1.15rem; color:var(--ink); margin:10px 0 4px;}
+.empty p{ margin:0 auto; max-width:30em;}
+
+/* ---------- favorites ---------- */
+.fav-panel{ margin-top:8px;}
+.fav-panel h2.num{ background:var(--sky);}
+.fav-list{ list-style:none; margin:6px 0 0; padding:0; display:grid; gap:10px;}
+.fav-item{
+display:flex; gap:12px; align-items:flex-start; background:#fff;
+border:2px solid #f2d7e1; border-radius:16px 19px 15px 20px/19px 15px 20px 16px; padding:12px 15px;
+}
+.fav-item.txt{ flex:1; min-width:0;}
+.fav-item.txt p{ margin:0; font-family:"Zen Maru Gothic",sans-serif; font-weight:700; overflow-wrap:anywhere;}
+.fav-item.txt span{ font-size:.8rem; color:var(--ink-soft);}
+.fav-item.acts{ display:flex; gap:7px; flex:none;}
+.fav-empty{ color:var(--ink-soft); margin:4px 0 0; font-size:.94rem;}
+.fav-actions{ display:flex; gap:9px; flex-wrap:wrap; margin-top:16px;}
+.fav-actions[hidden]{ display:none;}
+
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.88rem;}
+footer.hand{ font-family:"Yomogi",cursive; font-size:1rem; color:#4a7d94;}
+.toast{
+position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+transform:translate(-50%,16px); opacity:0; pointer-events:none;
+background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+padding:10px 22px; border-radius:999px; transition:opacity.2s ease, transform.2s ease; z-index:20;
+max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0);}
+@media (prefers-reduced-motion: reduce){
+*{ transition:none!important;} html{ scroll-behavior:auto;}
+}
+
+[hidden]{display:none!important}
+/* 結果シェアボタン（診断版と同じ型） */
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;max-width:100%;box-sizing:border-box;text-align:center}
+.share-actions .btn{flex:1 1 42%;min-height:48px;padding:10px 12px;font-size:.95rem;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.share-actions .btn.pink{background:#fff1f5;border-color:#eda9c0;color:#8f3d5c}
+.share-fallback{margin-top:12px;max-width:100%;box-sizing:border-box;text-align:left}
+.share-fallback p{font-size:.9rem;margin:0 0 6px}
+.share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+@media (max-width:360px){.share-actions .btn{flex-basis:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<path d="M28 96 q-6-34 4-58 q26 6 44 0 q10 24 4 58 q-24-8-52 0Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3" stroke-linejoin="round"/>
+<path d="M54 38 q-2 30 0 52" fill="none" stroke="#5aa9c9" stroke-width="3" stroke-linecap="round"/>
+<path d="M64 38 l6 18 6-18" fill="#f7c8d8" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M108 30 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="132" cy="74" r="5" fill="#bfe3f2"/>
+<circle cx="104" cy="88" r="3.5" fill="#f2b8cc"/>
+<path d="M118 100 q10-8 20 0" fill="none" stroke="#5aa9c9" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="brandline">
+<span class="brand">しおり</span>
+<span class="brand pink">しおり｜本棚の奥の事件簿</span>
+</div>
+<h1>投稿の<span class="hl-sky">冒頭</span>を、<br><span class="hl-pink">型</span>から作る。</h1>
+<p class="lead">題材を入れるだけで、保存される投稿の冒頭案を10の型で出します。煽らず、入力にない数字や実績は足しません。気に入った案はその場で残して、まとめてコピーできます。</p>
+</header>
+
+<div class="layout">
+<!-- ===== form ===== -->
+<section class="panel form-panel" aria-labelledby="form-title">
+<h2 id="form-title"><span class="num">1</span>素材を入れる</h2>
+<p class="sub">短い言葉で大丈夫です。あとから何度でも作り直せます。</p>
+
+<div class="sample-row">
+<button type="button" class="btn sky small" id="sample-book">サンプル：読書メモ</button>
+<button type="button" class="btn pink small" id="sample-lab">サンプル：AI実験ログ</button>
+</div>
+
+<form id="hook-form" novalidate>
+<label class="field" id="field-topic">
+<span class="lab">題材 <span class="req">必須</span></span>
+<input type="text" id="in-topic" placeholder="例：読書メモをあとで使える形に整える方法" autocomplete="off">
+</label>
+
+<label class="field">
+<span class="lab">読者</span>
+<span class="hint">「〜な人」の形が使いやすいです</span>
+<input type="text" id="in-reader" placeholder="例：本を読んでも内容を忘れてしまう人" autocomplete="off">
+</label>
+
+<label class="field">
+<span class="lab">読者が得ること</span>
+<span class="hint">「〜できる」「〜が分かる」の形で</span>
+<input type="text" id="in-benefit" placeholder="例：読んだ本の要点を1枚に残せる" autocomplete="off">
+</label>
+
+<label class="field">
+<span class="lab">具体的な数字・期間・実例 <span class="opt">あると強い</span></span>
+<span class="hint">実際にやったことだけ。空欄でも作れます</span>
+<textarea id="in-detail" rows="2" placeholder="例：読後5分で、引用・感想・問いを3つに分ける"></textarea>
+</label>
+
+<label class="field">
+<span class="lab">避けたい表現 <span class="opt">任意</span></span>
+<span class="hint">読点やスペースで区切ってください。含む案には印を付けます</span>
+<input type="text" id="in-avoid" placeholder="例：絶対、劇的に、誰でも簡単" autocomplete="off">
+</label>
+
+<button type="submit" class="btn primary">冒頭案を作る</button>
+<p class="form-msg" id="form-msg" role="alert"></p>
+<p class="promise">入力にない数字・期間・実績は足しません。［　］の部分は、自分の実体験に置き換えて使ってください。</p>
+</form>
+</section>
+
+<!-- ===== results ===== -->
+<div>
+<section aria-labelledby="result-title">
+<div class="toolbar">
+<h2 id="result-title">冒頭案</h2>
+<span class="count-note" id="result-count"></span>
+<span class="spacer"></span>
+<button type="button" class="btn sky small" id="reshuffle" hidden>言い回しを変える</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="型で絞り込む"></div>
+<div id="results" aria-live="polite"></div>
+</section>
+
+<!-- ===== favorites ===== -->
+<section class="panel fav-panel" aria-labelledby="fav-title">
+<h2 id="fav-title"><span class="num">2</span>気に入った案 <span class="count-note" id="fav-count"></span></h2>
+<p class="sub">この画面を開いている間だけ残ります。大事な案はコピーかダウンロードで持ち帰ってください。</p>
+<ul class="fav-list" id="fav-list"></ul>
+<p class="fav-empty" id="fav-empty">まだありません。各案の「残す」を押すと、ここに集まります。</p>
+<div class="fav-actions" id="fav-actions" hidden>
+<button type="button" class="btn sky small" id="fav-copy-all">全部コピー</button>
+<button type="button" class="btn pink small" id="fav-download">テキストで保存</button>
+<button type="button" class="btn small" id="fav-clear">全部消す</button>
+</div>
+</section>
+</div>
+</div>
+
+<footer>
+<p class="hand">よい冒頭は、約束を守る冒頭。</p>
+<p>本文で答えられない約束はしないこと。それが保存される投稿の近道です。</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+var $ = function(id){ return document.getElementById(id);};
+var inputs = {
+topic: $("in-topic"), reader: $("in-reader"), benefit: $("in-benefit"),
+detail: $("in-detail"), avoid: $("in-avoid")
+};
+
+var SAMPLES = {
+book: {
+topic: "読書メモをあとで使える形に整える方法",
+reader: "本を読んでも内容を忘れてしまう人",
+benefit: "読んだ本の要点と、次に読みたい本を1枚に残せる",
+detail: "読後5分で、引用・感想・問いを3つに分ける",
+avoid: "絶対、劇的に、誰でも簡単"
+},
+lab: {
+topic: "AIに長文記事を貼って、今週の実験に変える方法",
+reader: "AIの回答を読んで満足して終わってしまう人",
+benefit: "原則を、自分の条件に合わせた小さな実験に落とせる",
+detail: "記事を貼って「今週試すこと」と「失敗の判定」を1つずつ出させる",
+avoid: "爆速、神ツール、人生が変わる"
+}
+};
+
+/* ---------- 型の定義 ---------- */
+/* t=題材 r=読者 b=得ること d=具体（空なら代替文） */
+var TYPES = [
+{
+name:"具体性", color:"#2f637c", bg:"#dff2fa", border:"#7dbcd8",
+whyShort:"数字と手順が見えると、試す姿が浮かびます",
+why:"抽象的な約束より、実際の手順や数字がある方が「自分にもできそう」と感じてもらえます。",
+caution:"数字は実際にやった範囲だけ。本文にない数字を冒頭に置かないこと。",
+make:[
+function(v){ return v.d? v.d+"。"+v.t+"は、まずここから始めると迷いません。": v.t+"、最初にやることを1つだけ決めるところから。";},
+function(v){ return v.t+"で大事なのは、感覚ではなく手順でした。"+(v.d? v.d+"。": "順番を決めて、小さく始めることです。");},
+function(v){ return (v.d? v.d+"。": "")+"この小さな手順で、"+v.b+"。";},
+function(v){ return v.d? v.t+"を、"+v.d+"という形にしてみました。": v.t+"を、誰でも再現できる手順に分解しました。";}
+]
+},
+{
+name:"自分ごと化", color:"#8f3d5c", bg:"#fde3ec", border:"#eda9c0",
+whyShort:"「自分のことだ」と思えた瞬間に読まれます",
+why:"読者の日常のつまずきを言葉にすると、他人事の情報が自分の話に変わります。",
+caution:"読者を責める言い方にしないこと。共感は、決めつけと紙一重です。",
+make:[
+function(v){ return "「"+v.t+"、気になるけど続かない」——そんな日は、やり方を小さくするのが先でした。";},
+function(v){ return v.r+"へ。"+v.t+"は、頑張る量より、置き場所と順番で変わります。";},
+function(v){ return v.r+"なら、"+v.t+"でつまずきやすい場所があります。そこだけ先に直す話です。";},
+function(v){ return "忙しい日ほど、"+v.t+"は後回しになりますよね。だからこそ、"+(v.d || "始める前のひと手間を決めておくこと")+"。";}
+]
+},
+{
+name:"損失回避", color:"#2f637c", bg:"#dff2fa", border:"#7dbcd8",
+whyShort:"失うものが見えると、後回しにしにくくなります",
+why:"得る喜びより、失う痛みの方が行動につながりやすい性質を使います。やさしく使うのがコツです。",
+caution:"不安を煽らないこと。「今すぐ」「手遅れ」のような脅しは信頼を失います。",
+make:[
+function(v){ return v.t+"を後回しにすると、あとで探す時間が増えます。"+(v.d? v.d+"だけ先に。": "最初のひと手間だけ先に。");},
+function(v){ return "せっかくやったのに残っていない、を減らすために。"+v.t+"は、"+(v.d? v.d+"こと": "残す形を先に決めること")+"。";},
+function(v){ return "あとで思い出せないのは、努力不足ではなく記録の形のせいかもしれません。"+v.t+"の話です。";},
+function(v){ return v.b+"機会を逃さないために、"+v.t+"の置き場所を決めておく。";}
+]
+},
+{
+name:"情報ギャップ", color:"#8f3d5c", bg:"#fde3ec", border:"#eda9c0",
+whyShort:"答えの手前で止めると、続きが気になります",
+why:"知っていることと知らないことの差が、続きを読む理由になります。",
+caution:"本文で必ず答えること。答えのない引き延ばしは、次から読まれなくなります。",
+make:[
+function(v){ return v.t+"で意外と見落とすのは、始める前の一手でした。";},
+function(v){ return (v.d? v.d+"。": "")+"この順番にした理由を、本文で書きます。";},
+function(v){ return v.t+"、うまくいく人と止まる人の違いは［違い］にありました。";},
+function(v){ return "結論の前に、ひとつだけ。"+v.t+"で先に決めるべきことは何でしょう。";}
+]
+},
+{
+name:"常識への挑戦", color:"#2f637c", bg:"#dff2fa", border:"#7dbcd8",
+whyShort:"思い込みをそっと外すと、保存したくなります",
+why:"「そう思っていたけど違った」という発見は、後で見返したくなる体験です。",
+caution:"常識を否定するだけにしないこと。代わりの見方を本文で必ず示してください。",
+make:[
+function(v){ return v.t+"は、たくさんやるほどよいとは限りません。";},
+function(v){ return "「ちゃんとやらなきゃ」が、"+v.t+"を止めているのかもしれません。";},
+function(v){ return v.t+"の正解は1つではありません。"+v.r+"に合う形から考えます。";},
+function(v){ return "増やす前に、減らす。"+v.t+"を見直して気づいたことです。";}
+]
+},
+{
+name:"対象者の名指し", color:"#8f3d5c", bg:"#fde3ec", border:"#eda9c0",
+whyShort:"誰向けか分かると、届く人に深く届きます",
+why:"全員向けの言葉は誰にも刺さりません。相手を名指しすると、該当する人が立ち止まります。",
+caution:"対象を狭める分、届く人数は減ります。狭く深くでよい場面で使ってください。",
+make:[
+function(v){ return v.r+"へ。"+v.t+"を、無理のない形で続けられるように整理しました。";},
+function(v){ return v.r+"のための、"+v.t+"の小さな手順です。"+(v.d? v.d+"。": "");},
+function(v){ return "もしあなたが"+v.r+"なら、まず"+(v.d || "小さな一歩")+"から試してみてください。";},
+function(v){ return v.r+"に届けたい、"+v.t+"の話です。"+v.b+"。";}
+]
+},
+{
+name:"失敗談", color:"#2f637c", bg:"#dff2fa", border:"#7dbcd8",
+whyShort:"失敗の記録は、成功談より保存されます",
+why:"うまくいかなかった過程には、読者が避けたい落とし穴の地図が入っています。",
+caution:"［　］は自分の実体験に置き換えてください。していない失敗は書かないこと。",
+make:[
+function(v){ return "最初、"+v.t+"で［つまずいたこと］をして、うまくいきませんでした。";},
+function(v){ return v.t+"を頑張るほど続かなかった私が、変えたのは［変えたこと］でした。";},
+function(v){ return "失敗して分かったのは、"+v.t+"は気合いより仕組みだということでした。";},
+function(v){ return "［期間・回数］試して止まった理由と、そこから直したところを書きます。"+v.t+"の記録です。";}
+]
+},
+{
+name:"比較", color:"#8f3d5c", bg:"#fde3ec", border:"#eda9c0",
+whyShort:"並べて見せると、選びやすくなります",
+why:"人は単体では判断しにくく、比べる相手がいると違いが見えてきます。",
+caution:"比べた条件をそろえること。片方を悪く見せる比較は、読者に見抜かれます。",
+make:[
+function(v){ return v.t+"、［方法A］と［方法B］を比べてみました。違いは［観点］でした。";},
+function(v){ return "やる前とやった後で、"+v.t+"の何が変わったかを並べます。";},
+function(v){ return (v.d || "手順を決めて進める場合")+"と、なんとなく進める場合。"+v.t+"では、ここに差が出ました。";},
+function(v){ return "向いている人・向いていない人で分けて考える、"+v.t+"の選び方です。";}
+]
+},
+{
+name:"保存用チェックリスト", color:"#2f637c", bg:"#dff2fa", border:"#7dbcd8",
+whyShort:"後で使う形だと、保存の理由ができます",
+why:"読んだ瞬間だけでなく「後で使う」場面を想像できると、保存されやすくなります。",
+caution:"項目は本文と一致させること。冒頭だけ立派なリストは逆効果です。",
+make:[
+function(v){ return "保存用に、"+v.t+"の確認リストを作りました。"+(v.d? "まず"+v.d+"。そこから順にどうぞ。": "上から順にどうぞ。");},
+function(v){ return v.t+"で迷ったら、この順番で確認してください。①［項目1］②［項目2］③［項目3］";},
+function(v){ return "あとで見返せるように、"+v.t+"の要点を1枚にまとめました。";},
+function(v){ return v.r+"のための保存版。"+v.t+(v.d? "、"+v.d+"。": "の要点です。");}
+]
+},
+{
+name:"結論先出し", color:"#8f3d5c", bg:"#fde3ec", border:"#eda9c0",
+whyShort:"先に答えがあると、安心して読めます",
+why:"結論が見えていると、読者は理由を確かめるために読み進めてくれます。",
+caution:"結論が弱いとそこで終わります。一番言いたいことを最初に置いてください。",
+make:[
+function(v){ return "結論から言うと、"+v.t+"は、"+(v.d? v.d+"のが近道でした。": "小さく始めるのが近道でした。");},
+function(v){ return "先に結論です。"+v.b+"には、"+v.t+"の順番が大事でした。";},
+function(v){ return v.t+"で一番大事なのは、［一番大事なこと］です。理由を書きます。";},
+function(v){ return "まとめると、"+v.t+"は小さく始めて、残す形を決めること。"+(v.d? v.d+"。": "");}
+]
+}
+];
+
+/* ---------- state ---------- */
+var seed = 0; /* 言い回しの回転 */
+var currentFilter = "すべて";
+var favorites = []; /* {id, type, text} この画面の間だけ */
+var generated = []; /* 現在表示中の案 */
+
+function clean(s){
+return (s || "").trim().replace(/[。．\s]+$/,"");
+}
+function readValues(){
+return {
+t: clean(inputs.topic.value),
+r: clean(inputs.reader.value) || "気になっている人",
+b: clean(inputs.benefit.value) || "要点を持ち帰れる",
+d: clean(inputs.detail.value)
+};
+}
+function avoidWords(){
+return inputs.avoid.value.split(/[、,・\s\n]+/).map(function(w){ return w.trim();}).filter(Boolean);
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg){
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2200);
+}
+
+function copyText(text, doneMsg){
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); toast(doneMsg);}
+catch(e){ toast("コピーできませんでした。長押しで選んでください");}
+document.body.removeChild(ta);
+}
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ toast(doneMsg);}, fallback);
+} else { fallback();}
+}
+
+/* 結果シェア（X／Bluesky／その他アプリ／コピー）。診断版の実装を流用し、カードごとに使えるよう範囲指定にした */
+function shareHtml(){
+return '<div class="share-actions"><a class="btn pink share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky share-other">その他のアプリでシェア</button><button type="button" class="btn pink share-copy">結果をコピーする</button></div><div class="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div>';
+}
+function showShareFallback(scope,text){var box=scope?scope.querySelector(".share-fallback"):null;if(!box)return;var ta=box.querySelector("textarea");box.hidden=false;if(ta){ta.value=text;ta.focus();ta.select();}}
+function copyShareText(text,scope,onCopied){
+function done(){if(onCopied)onCopied();else toast("シェア文をコピーしました");}
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}document.body.removeChild(ta);if(ok)done();else showShareFallback(scope,text);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+}
+function wireShare(scope,getText,onCopied){
+if(!scope)return;
+var x=scope.querySelector(".share-x"),b=scope.querySelector(".share-bsky"),o=scope.querySelector(".share-other"),c=scope.querySelector(".share-copy");
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyShareText(text,scope,onCopied);});}else{copyShareText(text,scope,onCopied);}});
+if(c)c.addEventListener("click",function(){copyShareText(getText(),scope,onCopied);});
+}
+
+/* ---------- render ---------- */
+function esc(s){
+return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function hookHtml(text){
+return esc(text).replace(/［[^］]*］/g, function(m){ return '<span class="fill">'+m+'</span>';});
+}
+function isSaved(id){
+return favorites.some(function(f){ return f.id === id;});
+}
+
+function renderChips(){
+var box = $("chips");
+box.innerHTML = "";
+["すべて"].concat(TYPES.map(function(t){ return t.name;})).forEach(function(name){
+var b = document.createElement("button");
+b.type = "button"; b.className = "chip"; b.textContent = name;
+b.setAttribute("aria-pressed", String(currentFilter === name));
+b.addEventListener("click", function(){
+currentFilter = name;
+renderChips(); renderResults();
+});
+box.appendChild(b);
+});
+}
+
+function renderResults(){
+var box = $("results");
+box.innerHTML = "";
+if (!generated.length){
+box.innerHTML =
+'<div class="empty">' +
+'<svg width="72" height="56" viewBox="0 0 72 56" aria-hidden="true"><path d="M8 48 q-4-24 3-40 q16 4 25 0 q7 16 3 40 q-15-5-31 0Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3" stroke-linejoin="round"/><path d="M24 8 q-1 20 0 36" fill="none" stroke="#5aa9c9" stroke-width="3" stroke-linecap="round"/><path d="M52 12 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2" stroke-linejoin="round"/></svg>' +
+'<p class="big">まだ案がありません</p>' +
+'<p>左の素材を入れて「冒頭案を作る」を押すと、10の型で2案ずつ出ます。まずはサンプルからどうぞ。</p></div>';
+$("result-count").textContent = "";
+$("reshuffle").hidden = true;
+return;
+}
+$("reshuffle").hidden = false;
+var shown = 0;
+TYPES.forEach(function(type){
+if (currentFilter!== "すべて" && currentFilter!== type.name) return;
+var items = generated.filter(function(g){ return g.type === type.name;});
+if (!items.length) return;
+shown += items.length;
+
+var group = document.createElement("div");
+group.className = "type-group";
+group.innerHTML =
+'<div class="type-head">' +
+'<span class="type-badge" style="color:'+type.color+';background:'+type.bg+';border-color:'+type.border+'">'+esc(type.name)+'</span>' +
+'<span class="why-short">'+esc(type.whyShort)+'</span>' +
+'</div>';
+var cards = document.createElement("div");
+cards.className = "cards";
+
+items.forEach(function(item){
+var card = document.createElement("article");
+card.className = "card" + (isSaved(item.id)? " saved": "");
+var warn = item.avoidHits.length
+? '<span class="warn-tag">避けたい表現「'+esc(item.avoidHits.join("」「"))+'」を含みます</span>'
+: "";
+card.innerHTML =
+'<p class="hook">'+hookHtml(item.text)+'</p>' + warn +
+'<p class="meta"><b>なぜ効くか</b>　'+esc(type.why)+'</p>' +
+'<p class="meta caution"><b>注意点</b>　'+esc(type.caution)+'</p>' +
+'<div class="card-actions">' +
+'<button type="button" class="btn small copy">コピー</button>' +
+'<button type="button" class="btn small keep" aria-pressed="'+String(isSaved(item.id))+'">'+(isSaved(item.id)? "♥ 残した": "♡ 残す")+'</button>' +
+'<span class="chars">'+item.text.length+'字</span>' +
+'</div>' + shareHtml();
+card.querySelector(".copy").addEventListener("click", function(){
+copyText(item.text, "冒頭案をコピーしました");
+});
+card.querySelector(".keep").addEventListener("click", function(){
+toggleFavorite(item);
+});
+wireShare(card, function(){
+return item.text.replace(/#/g, "＃") + "\nhttps://shiori-ho.github.io/post-hook-maker/\n#ほんおく事件簿 #投稿フック";
+}, function(){ toast("シェア文をコピーしました");});
+cards.appendChild(card);
+});
+
+group.appendChild(cards);
+box.appendChild(group);
+});
+$("result-count").textContent = currentFilter === "すべて"
+? "10の型 × 2案 ＝ " + shown + "案"
+: currentFilter + "の " + shown + "案";
+}
+
+function generate(){
+var v = readValues();
+var msg = $("form-msg");
+if (!v.t){
+$("field-topic").classList.add("missing");
+msg.textContent = "題材を入れると作れます。サンプルボタンから始めても大丈夫です。";
+msg.classList.add("show");
+inputs.topic.focus();
+return false;
+}
+$("field-topic").classList.remove("missing");
+msg.classList.remove("show");
+
+var avoids = avoidWords();
+generated = [];
+TYPES.forEach(function(type){
+for (var i = 0; i < 2; i++){
+var idx = (seed * 2 + i) % type.make.length;
+var text = type.make[idx](v).replace(/\s+/g, " ").trim();
+generated.push({
+id: type.name + "-" + idx + "-" + text,
+type: type.name,
+text: text,
+avoidHits: avoids.filter(function(w){ return text.indexOf(w)!== -1;})
+});
+}
+});
+renderResults();
+return true;
+}
+
+/* ---------- favorites ---------- */
+function toggleFavorite(item){
+if (isSaved(item.id)){
+favorites = favorites.filter(function(f){ return f.id!== item.id;});
+toast("残した案から外しました");
+} else {
+favorites.push({ id:item.id, type:item.type, text:item.text});
+toast("気に入った案に残しました");
+}
+renderFavorites();
+renderResults();
+}
+
+function renderFavorites(){
+var list = $("fav-list");
+list.innerHTML = "";
+$("fav-count").textContent = favorites.length? "（" + favorites.length + "案）": "";
+$("fav-empty").hidden = favorites.length > 0;
+$("fav-actions").hidden = favorites.length === 0;
+favorites.forEach(function(f){
+var li = document.createElement("li");
+li.className = "fav-item";
+li.innerHTML =
+'<div class="txt"><p>'+hookHtml(f.text)+'</p><span>'+esc(f.type)+'の型</span></div>' +
+'<div class="acts">' +
+'<button type="button" class="btn small copy">コピー</button>' +
+'<button type="button" class="btn small" aria-label="この案を消す">消す</button>' +
+'</div>';
+var btns = li.querySelectorAll("button");
+btns[0].addEventListener("click", function(){ copyText(f.text, "冒頭案をコピーしました");});
+btns[1].addEventListener("click", function(){
+favorites = favorites.filter(function(x){ return x.id!== f.id;});
+renderFavorites(); renderResults();
+});
+list.appendChild(li);
+});
+}
+
+/* ---------- events ---------- */
+$("hook-form").addEventListener("submit", function(e){
+e.preventDefault();
+seed = 0;
+if (generate()) toast("冒頭案を作りました");
+});
+
+$("reshuffle").addEventListener("click", function(){
+seed = (seed + 1) % 2;
+if (generate()) toast("言い回しを変えました");
+});
+
+function fillSample(key, silent){
+var s = SAMPLES[key];
+inputs.topic.value = s.topic;
+inputs.reader.value = s.reader;
+inputs.benefit.value = s.benefit;
+inputs.detail.value = s.detail;
+inputs.avoid.value = s.avoid;
+seed = 0;
+generate();
+if (!silent) toast("サンプルを入れました。言葉を書き換えて使えます");
+}
+$("sample-book").addEventListener("click", function(){ fillSample("book");});
+$("sample-lab").addEventListener("click", function(){ fillSample("lab");});
+
+$("fav-copy-all").addEventListener("click", function(){
+var text = favorites.map(function(f){ return "" + f.text;}).join("\n\n");
+copyText(text, favorites.length + "案をまとめてコピーしました");
+});
+$("fav-download").addEventListener("click", function(){
+var topic = clean(inputs.topic.value) || "投稿フック";
+var text = "投稿フック案：" + topic + "\n\n" +
+favorites.map(function(f){ return "\n" + f.text;}).join("\n\n") + "\n";
+var blob = new Blob([text], { type:"text/plain;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "投稿フック案.txt";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function(){ URL.revokeObjectURL(a.href);}, 1000);
+toast("テキストファイルを保存しました");
+});
+$("fav-clear").addEventListener("click", function(){
+favorites = [];
+renderFavorites(); renderResults();
+toast("残した案を全部消しました");
+});
+
+Object.keys(inputs).forEach(function(k){
+inputs[k].addEventListener("input", function(){
+if (k === "topic") $("field-topic").classList.remove("missing");
+});
+});
+
+/* ---------- init: サンプルで即デモ ---------- */
+renderChips();
+renderFavorites();
+fillSample("book", true);
+})();
+</script>
+<footer style="max-width:1180px;margin:0 auto;padding:0 18px 48px;font-size:.95rem">
+<p>創作の道具はほかにもあります。</p>
+<p><a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+</footer>
+</body>
+</html>
