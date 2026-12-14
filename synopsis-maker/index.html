@@ -1,0 +1,250 @@
+<!-- 更新：2026/12/14 20:17 -->
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="主人公・願い・障害を入れると、型の違うあらすじ案を3つ出す無料ツール。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>あらすじ3行メーカー｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--warn:#b4552d;--warn-bg:#fdf0e4;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,5.2vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--sky-soft) 62%);padding:.05em .1em}
+.lead{max-width:42em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:150px;pointer-events:none}
+@media(max-width:760px){.doodles{width:92px;top:6px}.lead{padding-right:64px}}
+.layout{display:grid;grid-template-columns:400px 1fr;gap:26px;align-items:start;margin-top:26px}
+@media(max-width:920px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px}
+.form-panel{position:sticky;top:16px}
+@media(max-width:920px){.form-panel{position:static}}
+.panel h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.22rem;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;background:var(--sky);color:#fff;font-size:.95rem;border-radius:50% 46% 54% 48%/48% 54% 46% 52%}
+.sub{margin:0 0 16px;color:var(--soft);font-size:.92rem}
+label.field{display:block;margin-bottom:15px}
+.lab{display:flex;align-items:baseline;gap:8px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin-bottom:5px}
+.req{font-size:.72rem;font-weight:700;color:#fff;background:var(--pink);border-radius:999px;padding:1px 9px;line-height:1.7}
+.opt{font-size:.72rem;font-weight:700;color:#4a7d94;background:var(--sky-soft);border-radius:999px;padding:1px 9px;line-height:1.7}
+.hint{display:block;font-size:.82rem;color:var(--soft);font-weight:400;font-family:"Noto Sans JP",sans-serif}
+input[type="text"],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9e6ec;border-radius:14px 16px 13px 17px/16px 13px 17px 14px;padding:10px 13px;min-height:46px;resize:vertical}
+input[type="text"]:focus,textarea:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px var(--sky-soft)}
+::placeholder{color:#a9b6c0}
+.field.missing input{border-color:var(--pink);background:var(--pink-pale)}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);transition:transform .12s ease}
+.btn:hover{transform:translateY(-1px) rotate(-.3deg)}
+.btn.primary{width:100%;font-size:1.12rem;padding:13px 18px;color:#fff;background:linear-gradient(135deg,#6db6d6,#e58bab);border-color:#4a7d94;box-shadow:0 4px 0 #4a7d94}
+.btn.primary:active{box-shadow:0 1px 0 #4a7d94;transform:translateY(2px)}
+.btn.small{min-height:40px;padding:5px 15px;font-size:.92rem}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.sample-row{display:flex;gap:9px;flex-wrap:wrap;margin:2px 0 16px}
+.promise{margin:14px 0 0;font-size:.86rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.form-msg{display:none;margin:12px 0 0;color:var(--warn);background:var(--warn-bg);border-radius:12px;padding:9px 13px;font-size:.9rem}
+.form-msg.show{display:block}
+.results-head{font-family:"Zen Maru Gothic",sans-serif;font-size:1.32rem;margin:4px 0 14px}
+.cards{display:grid;gap:16px}
+.card{position:relative;background:var(--paper);border:2px solid var(--line);border-left:12px solid var(--sky);border-radius:18px 24px 16px 26px/24px 16px 26px 18px;padding:18px 20px 15px;box-shadow:0 2px 0 #efe2c8}
+.card:nth-child(2){border-left-color:var(--pink)}
+.card:nth-child(3){border-left-color:#a8d4e8}
+.card h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1.05rem;margin:0 0 7px;color:#2f637c}
+.card:nth-child(2) h3{color:#8f3d5c}
+.synopsis{font-size:1.05rem;line-height:1.85;margin:0;overflow-wrap:anywhere}
+.card-note{color:var(--soft);font-size:.88rem;margin:9px 0 0}
+.card-actions{display:flex;gap:9px;align-items:center;margin-top:13px;flex-wrap:wrap}
+.chars{margin-left:auto;font-size:.8rem;color:#9fb0bc}
+.empty{text-align:center;padding:44px 24px;color:var(--soft);background:var(--paper);border:2px dashed #dcc9a4;border-radius:26px}
+.empty .big{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.15rem;color:var(--ink);margin:8px 0 4px}
+.empty p{margin:0 auto;max-width:30em}
+footer{margin-top:42px;text-align:center;color:var(--soft);font-size:.9rem}
+footer .hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<rect x="22" y="18" width="18" height="84" rx="4" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3"/>
+<rect x="44" y="10" width="18" height="92" rx="4" fill="#fde3ec" stroke="#e07a9b" stroke-width="3"/>
+<rect x="66" y="24" width="18" height="78" rx="4" fill="#fff3d9" stroke="#d9b26a" stroke-width="3" transform="rotate(7 75 63)"/>
+<path d="M28 36 h6 M50 30 h6 M72 42 h6" stroke="#3d4a57" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 28 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="132" cy="80" r="5" fill="#bfe3f2"/>
+</svg>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1>あらすじ<span class="hl">3行</span>メーカー</h1>
+<p class="lead">主人公・願い・困りごとを入れると、型の違うあらすじ案を3つ出します。空欄の項目は自然に省くので、思いついた所からで大丈夫です。</p>
+</header>
+
+<div class="layout">
+<section class="panel form-panel" aria-labelledby="form-title">
+<h2 id="form-title"><span class="num">1</span>材料を入れる</h2>
+<p class="sub">短い言葉で大丈夫です。あとから何度でも作り直せます。</p>
+<div class="sample-row">
+<button type="button" class="btn sky small" id="sample-1">サンプル：文房具店</button>
+<button type="button" class="btn pink small" id="sample-2">サンプル：星空の郵便屋</button>
+</div>
+<form id="syn-form" novalidate>
+<label class="field" id="field-hero">
+<span class="lab">主人公（誰が） <span class="req">必須</span></span>
+<span class="hint">「〜な○○」の形が使いやすいです</span>
+<input type="text" id="in-hero" placeholder="例：閉店が決まった文房具店の店主" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">願い・目的</span>
+<span class="hint">「〜したい」「〜を取り戻したい」の形で</span>
+<input type="text" id="in-wish" placeholder="例：忘れ物棚の品を、持ち主へ返したい" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">障害・困りごと</span>
+<span class="hint">願いを邪魔するものや、迫る期限など</span>
+<input type="text" id="in-trouble" placeholder="例：閉店まであと3日しかない" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">結末の方向 <span class="opt">任意</span></span>
+<span class="hint">「〜という結末」の形で。空欄なら余韻を残す形にします</span>
+<input type="text" id="in-ending" placeholder="例：棚だけが新しい店へ引き継がれる" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">ジャンル <span class="opt">任意</span></span>
+<input type="text" id="in-genre" placeholder="例：日常ミステリー" autocomplete="off">
+</label>
+<button type="submit" class="btn primary">あらすじ案を作る</button>
+<p class="form-msg" id="form-msg" role="alert"></p>
+<p class="promise">入力内容はこの画面の中だけで処理します。外部に送信されません。</p>
+</form>
+</section>
+
+<section aria-labelledby="result-title">
+<h2 class="results-head" id="result-title">あらすじ案</h2>
+<div id="results" aria-live="polite"></div>
+</section>
+</div>
+
+<footer>
+<p class="hand">あらすじは、物語の背表紙。</p>
+<p>創作の道具はほかにもあります。よかったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>や<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a>もどうぞ。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var inputs={hero:$("in-hero"),wish:$("in-wish"),trouble:$("in-trouble"),ending:$("in-ending"),genre:$("in-genre")};
+var SAMPLES={
+s1:{hero:"閉店が決まった文房具店の店主",wish:"忘れ物棚の品を、持ち主へ返したい",trouble:"閉店まであと3日しかない",ending:"棚だけが新しい店へ引き継がれる",genre:"日常ミステリー"},
+s2:{hero:"星空を配る郵便屋の少女",wish:"宛先の消えた手紙を届けたい",trouble:"手紙の星が、少しずつ欠けていく",ending:"",genre:"ファンタジー"}
+};
+var toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function clean(s){return (s||"").trim().replace(/[。．\s]+$/,"");}
+function copyText(text){
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("あらすじ案をコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("あらすじ案をコピーしました");},fallback);}else{fallback();}
+}
+function joinSentences(parts){return parts.filter(Boolean).join("");}
+function build(v){
+var genreTail=v.genre?("。"+v.genre+"の物語。"):"。";
+var endingLine=v.ending?("やがて、"+v.ending+"。"):"その先に待つ結末は、まだ誰にも分からない。";
+var wishPart=v.wish?("願いは、"+v.wish+"こと。"):"";
+var troublePart=v.trouble?("けれど、"+v.trouble+"。"):"";
+var cards=[];
+cards.push({
+title:"王道型",
+note:"主人公・願い・障害の順に伝える、紹介文の基本の形です。",
+text:joinSentences([
+"主人公は、"+v.hero+"。",
+wishPart,
+troublePart,
+endingLine.replace(/。$/,"")+genreTail
+])
+});
+cards.push({
+title:"問いかけ型",
+note:"結末を伏せて、続きが気になる形です。投稿や告知文にも向きます。",
+text:joinSentences([
+v.hero+"は、"+(v.wish?(v.wish+"と願っていた。"):"静かに日々を送っていた。"),
+v.trouble?("ところが、"+v.trouble+"。"):"ところが、ある日を境に日常が少しずつ変わっていく。",
+v.ending?"果たして、その願いはどんな形で届くのか。":"果たして、その先に待つのはどんな結末なのか。"
+])
+});
+cards.push({
+title:"場面から入る型",
+note:"冒頭の場面を想像させてから本題へ入る、読み物らしい形です。",
+text:joinSentences([
+"物語は、"+v.hero+"の何気ない一日から始まる。",
+v.wish?("心の奥にあるのは、"+v.wish+"という願い。"):"",
+v.trouble?("けれど、"+v.trouble+"ことが、その日常を揺らしていく。"):"小さな出来事が、その日常を少しずつ揺らしていく。",
+v.ending?("そして、"+v.ending+"。"):""
+])
+});
+return cards;
+}
+function renderEmpty(){
+$("results").innerHTML='<div class="empty"><svg width="72" height="56" viewBox="0 0 72 56" aria-hidden="true"><rect x="8" y="10" width="12" height="40" rx="3" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3"/><rect x="24" y="5" width="12" height="45" rx="3" fill="#fde3ec" stroke="#e07a9b" stroke-width="3"/><rect x="40" y="13" width="12" height="37" rx="3" fill="#fff3d9" stroke="#d9b26a" stroke-width="3" transform="rotate(7 46 31)"/></svg><p class="big">まだ案がありません</p><p>左の材料を入れて「あらすじ案を作る」を押すと、3つの型で出ます。まずはサンプルからどうぞ。</p></div>';
+}
+function generate(){
+var v={hero:clean(inputs.hero.value),wish:clean(inputs.wish.value),trouble:clean(inputs.trouble.value),ending:clean(inputs.ending.value),genre:clean(inputs.genre.value)};
+var msg=$("form-msg");
+if(!v.hero){
+$("field-hero").classList.add("missing");
+msg.textContent="主人公を入れると作れます。サンプルボタンから始めても大丈夫です。";
+msg.classList.add("show");
+inputs.hero.focus();
+return false;
+}
+$("field-hero").classList.remove("missing");
+msg.classList.remove("show");
+var cards=build(v);
+var box=$("results");
+box.innerHTML="";
+var wrap=document.createElement("div");wrap.className="cards";
+cards.forEach(function(card){
+var el=document.createElement("article");el.className="card";
+el.innerHTML="<h3>"+esc(card.title)+"</h3>"+
+'<p class="synopsis">'+esc(card.text)+"</p>"+
+'<p class="card-note">'+esc(card.note)+"</p>"+
+'<div class="card-actions"><button type="button" class="btn small sky">コピーする</button><span class="chars">'+card.text.length+"字</span></div>";
+el.querySelector("button").addEventListener("click",function(){copyText(card.text);});
+wrap.appendChild(el);
+});
+box.appendChild(wrap);
+return true;
+}
+function fillSample(key,silent){
+var s=SAMPLES[key];
+inputs.hero.value=s.hero;inputs.wish.value=s.wish;inputs.trouble.value=s.trouble;inputs.ending.value=s.ending;inputs.genre.value=s.genre;
+generate();
+if(!silent)toast("サンプルを入れました。言葉を書き換えて使えます");
+}
+$("syn-form").addEventListener("submit",function(e){e.preventDefault();if(generate())toast("あらすじ案を作りました");});
+$("sample-1").addEventListener("click",function(){fillSample("s1");});
+$("sample-2").addEventListener("click",function(){fillSample("s2");});
+inputs.hero.addEventListener("input",function(){$("field-hero").classList.remove("missing");});
+renderEmpty();
+fillSample("s1",true);
+})();
+</script>
+</body>
+</html>
