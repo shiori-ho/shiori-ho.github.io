@@ -1,0 +1,1166 @@
+<!-- 更新：2026/12/14 20:57 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<meta name="description" content="作中の出来事を年表順に並べ、基準年ごとに登場人物の年齢を自動計算できる無料ツールです。入力内容は外部に送信されません。" />
+<link rel="icon" href="data:," />
+<title>作中年表・年齢自動計算｜しおり｜本棚の奥の事件簿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+:root{
+  --cream:#fff8ec; --paper:#fffdf7; --ink:#3d4a57; --ink-soft:#6b7a88;
+  --sky:#5aa9c9; --sky-soft:#dff2fa; --sky-pale:#eef8fc;
+  --pink:#e07a9b; --pink-soft:#fde3ec; --pink-pale:#fff1f5;
+  --line:#e8dcc8; --warn:#b4552d; --warn-bg:#fdf0e4;
+  --radius-wobble: 255px 18px 225px 18px/18px 225px 18px 255px;
+  --radius-wobble2: 18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{ scroll-behavior:smooth; }
+body{
+  margin:0; color:var(--ink);
+  font-family:"Noto Sans JP",sans-serif; font-size:16px; line-height:1.75;
+  background:
+    radial-gradient(circle, #f3e3c2 1.4px, transparent 1.5px) 0 0/26px 26px,
+    var(--cream);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+button{ font:inherit; cursor:pointer; min-height:42px; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible{
+  outline:3px solid var(--sky); outline-offset:2px;
+}
+.wrap{ max-width:1180px; margin:0 auto; padding:20px 18px 56px; }
+
+/* ---------- header ---------- */
+header{ position:relative; padding:26px 6px 8px; }
+.brandline{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.brand{
+  font-family:"Yomogi",cursive; font-size:1.02rem; color:#a04a68;
+  background:var(--pink-soft); padding:2px 14px 4px;
+  border:2px solid #f2b8cc; border-radius:var(--radius-wobble);
+}
+h1{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+  font-size:clamp(1.85rem,5.2vw,3rem); line-height:1.3; margin:16px 0 8px; letter-spacing:.01em;
+}
+h1 .hl-pink{ background:linear-gradient(transparent 62%, var(--pink-soft) 62%); padding:0 .08em; }
+h1 .hl-pink2{ background:linear-gradient(transparent 62%, #f9c9d9 62%); padding:0 .08em; }
+.lead{ max-width:44em; margin:0; color:var(--ink-soft); }
+.doodles{ position:absolute; right:2px; top:18px; width:190px; pointer-events:none; }
+@media (max-width:760px){ .doodles{ width:112px; top:8px; opacity:.92; } .lead{ padding-right:52px; } }
+
+/* ---------- layout / panel ---------- */
+.layout{ display:grid; grid-template-columns:410px 1fr; gap:26px; align-items:start; margin-top:26px; }
+@media (max-width:920px){ .layout{ grid-template-columns:1fr; } }
+.panel{
+  background:var(--paper); border:2px solid var(--line);
+  border-radius:26px 30px 24px 32px/30px 24px 32px 26px;
+  box-shadow:0 3px 0 #efe2c8, 0 14px 30px rgba(122,96,52,.08);
+  padding:22px 22px 24px;
+}
+.panel + .panel{ margin-top:26px; }
+.panel h2, .section-title{
+  font-family:"Zen Maru Gothic",sans-serif; font-size:1.28rem; margin:0 0 4px;
+  display:flex; align-items:center; gap:9px;
+}
+.num{
+  display:inline-grid; place-items:center; width:30px; height:30px; flex:none;
+  background:var(--pink); color:#fff; font-size:.95rem; border-radius:50% 46% 54% 48%/48% 54% 46% 52%;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+}
+.num.sky{ background:var(--sky); }
+.sub{ margin:0 0 16px; color:var(--ink-soft); font-size:.92rem; }
+.count-note{ margin-left:auto; font-size:.85rem; color:#9fb0bc; font-family:"Noto Sans JP",sans-serif; font-weight:400; }
+
+/* ---------- form ---------- */
+label.field{ display:block; margin-bottom:15px; }
+.lab{
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700; font-size:1rem; margin-bottom:5px;
+}
+.req{ font-size:.72rem; font-weight:700; color:#fff; background:var(--pink); border-radius:999px; padding:1px 9px; line-height:1.7; }
+.opt{ font-size:.72rem; font-weight:700; color:#4a7d94; background:var(--sky-soft); border-radius:999px; padding:1px 9px; line-height:1.7; }
+.hint{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400; font-family:"Noto Sans JP",sans-serif; }
+input[type="text"], input[type="number"]{
+  width:100%; font:inherit; color:var(--ink); background:#fff;
+  border:2px solid #d9e6ec; border-radius:14px 16px 13px 17px/16px 13px 17px 14px;
+  padding:10px 13px; min-height:46px;
+}
+input:focus{ border-color:var(--sky); outline:none; box-shadow:0 0 0 3px var(--sky-soft); }
+::placeholder{ color:#a9b6c0; }
+.grid3{ display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:0 12px; }
+.grid2{ display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+@media (max-width:480px){ .grid2{ grid-template-columns:1fr; } }
+
+.btn{
+  border:2px solid var(--ink); border-radius:var(--radius-wobble);
+  padding:8px 18px; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  background:#fff; color:var(--ink); transition:transform .12s ease, background .12s ease;
+}
+.btn:hover{ transform:translateY(-1px) rotate(-.3deg); }
+.btn:active{ transform:translateY(1px); }
+.btn.sky{ background:var(--sky-soft); border-color:#7dbcd8; color:#2f637c; }
+.btn.pink{ background:var(--pink-soft); border-color:#eda9c0; color:#8f3d5c; }
+.btn.small{ min-height:38px; padding:4px 14px; font-size:.9rem; }
+.btn.mini{ min-height:34px; padding:2px 12px; font-size:.84rem; }
+.btn-row{ display:flex; gap:9px; flex-wrap:wrap; margin:2px 0 4px; }
+.promise{
+  margin:16px 0 0; font-size:.86rem; color:var(--ink-soft);
+  background:var(--pink-pale); border:1.5px dashed #eda9c0; border-radius:14px; padding:10px 13px;
+}
+.note-box{
+  margin:14px 0 0; font-size:.88rem; color:var(--ink-soft);
+  background:var(--sky-pale); border:1.5px dashed #a8d4e8; border-radius:14px; padding:11px 14px;
+}
+.note-box b{ color:#2f637c; font-family:"Zen Maru Gothic",sans-serif; }
+.note-box p{ margin:0; }
+.note-box p + p{ margin-top:6px; }
+.form-error{
+  display:none; margin:0 0 14px; font-size:.9rem; color:#7a3d1e;
+  background:var(--warn-bg); border:1.5px dashed #e0a878; border-radius:14px; padding:9px 13px;
+}
+.form-error.show{ display:block; }
+.editing-note{
+  display:none; margin:0 0 14px; font-size:.88rem; color:#8f3d5c;
+  background:var(--pink-pale); border:1.5px dashed #eda9c0; border-radius:14px; padding:8px 13px;
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+}
+.editing-note.show{ display:block; }
+
+/* ---------- 年表（糸と旗） ---------- */
+.timeline{ position:relative; list-style:none; margin:8px 0 0; padding:6px 0 2px; }
+.timeline::before{
+  content:""; position:absolute; left:17px; top:0; bottom:0;
+  border-left:3px dashed #a8d4e8;
+}
+.tl-item{ position:relative; display:flex; gap:14px; padding:0 0 16px 0; align-items:flex-start; }
+.tl-flag{
+  flex:none; width:36px; height:30px; margin-top:12px; position:relative; z-index:1;
+  background:var(--pink);
+  clip-path:polygon(0 0, 100% 18%, 82% 50%, 100% 82%, 0 100%);
+}
+.tl-item:nth-child(even) .tl-flag{ background:var(--sky); }
+.tl-card{
+  flex:1; min-width:0; background:#fff; border:2px solid var(--line);
+  border-radius:16px 20px 15px 21px/20px 15px 21px 16px;
+  box-shadow:0 2px 0 #efe2c8; padding:12px 16px 13px;
+}
+.tl-date{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:#8f3d5c; font-size:1.02rem;
+}
+.tl-item:nth-child(even) .tl-date{ color:#2f637c; }
+.tl-text{ margin:2px 0 0; overflow-wrap:anywhere; }
+.tl-people{ margin:6px 0 0; font-size:.88rem; color:var(--ink-soft); overflow-wrap:anywhere; }
+.age-chips{ display:flex; gap:7px; flex-wrap:wrap; margin-top:8px; }
+.age-chip{
+  font-size:.8rem; font-weight:700; color:#8f3d5c; background:var(--pink-soft);
+  border:1.5px solid #f2b8cc; border-radius:999px; padding:1px 11px; line-height:1.8;
+}
+.age-chip.sky{ color:#2f637c; background:var(--sky-soft); border-color:#a8d4e8; }
+.row-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.empty-box{
+  border:2px dashed #d9e6ec; border-radius:18px; padding:22px 18px; text-align:center;
+  color:var(--ink-soft); font-family:"Zen Maru Gothic",sans-serif; font-weight:700; background:#fff;
+}
+.empty-box p{ margin:0; }
+
+/* ---------- 人物・基準年の一覧 ---------- */
+.mini-list{ list-style:none; margin:14px 0 0; padding:0; display:grid; gap:9px; }
+.mini-item{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#fff;
+  border:2px solid var(--line); border-radius:14px 17px 13px 18px/17px 13px 18px 14px;
+  padding:8px 14px;
+}
+.mini-item .grow{ flex:1; min-width:130px; overflow-wrap:anywhere; }
+.mini-item .who{ font-family:"Zen Maru Gothic",sans-serif; font-weight:700; }
+.mini-item .meta{ font-size:.86rem; color:var(--ink-soft); }
+.ref-chip-year{
+  font-family:"Zen Maru Gothic",sans-serif; font-weight:900; color:#2f637c;
+  background:var(--sky-soft); border:1.5px solid #a8d4e8; border-radius:999px; padding:1px 12px;
+}
+
+/* ---------- 年齢表 ---------- */
+.table-wrap{ overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:6px; }
+table.age-table{ border-collapse:separate; border-spacing:0; width:100%; min-width:420px; background:#fff;
+  border:2px solid var(--line); border-radius:16px; overflow:hidden; }
+.age-table caption{ text-align:left; font-size:.86rem; color:var(--ink-soft); padding:0 2px 8px; }
+.age-table th, .age-table td{ padding:10px 14px; text-align:left; border-bottom:1.5px solid #f1e7d2; vertical-align:top; }
+.age-table thead th{
+  font-family:"Zen Maru Gothic",sans-serif; background:var(--pink-pale); color:#8f3d5c; line-height:1.5;
+}
+.age-table thead th .ref-year{ display:block; font-size:.85rem; color:var(--ink-soft); font-weight:700; }
+.age-table tbody th{ font-family:"Zen Maru Gothic",sans-serif; background:var(--sky-pale); }
+.age-table tbody th .birth{ display:block; font-size:.82rem; color:var(--ink-soft); font-weight:400;
+  font-family:"Noto Sans JP",sans-serif; }
+.age-table td{ font-weight:700; white-space:nowrap; }
+.age-table td.pre-birth{ color:#9fb0bc; font-weight:400; }
+.age-table tbody tr:last-child th, .age-table tbody tr:last-child td{ border-bottom:0; }
+
+/* ---------- データ操作 / footer / toast ---------- */
+.data-panel{ margin-top:30px; }
+.data-msg{ margin:12px 0 0; font-size:.9rem; color:var(--ink-soft); }
+.data-msg.error{ color:#7a3d1e; }
+.visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+footer{ margin-top:44px; text-align:center; color:var(--ink-soft); font-size:.92rem; }
+footer .hand{ font-family:"Yomogi",cursive; font-size:1.05rem; color:#a04a68; margin:0 0 6px; }
+footer p{ margin:4px 0; }
+footer a{ color:#2f637c; font-weight:700; }
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  transform:translate(-50%,16px); opacity:0; pointer-events:none;
+  background:var(--ink); color:#fff; font-family:"Zen Maru Gothic",sans-serif; font-weight:700;
+  padding:10px 22px; border-radius:999px; transition:opacity .2s ease, transform .2s ease; z-index:20;
+  max-width:calc(100vw - 32px); text-align:center;
+}
+.toast.show{ opacity:1; transform:translate(-50%,0); }
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; } html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg class="doodles" viewBox="0 0 200 120" aria-hidden="true">
+    <!-- 年表の糸 -->
+    <path d="M6 78 q30-26 58-12 q30 15 58 2 q32-15 72-8" fill="none" stroke="#5aa9c9" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"/>
+    <path d="M6 78 q30-26 58-12 q30 15 58 2 q32-15 72-8" fill="none" stroke="#a8d4e8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+    <!-- 旗 -->
+    <g>
+      <path d="M34 66 v-34" stroke="#3d4a57" stroke-width="3" stroke-linecap="round"/>
+      <path d="M34 32 l30 7 -7 8 7 8 -30 5Z" fill="#e07a9b" stroke="#c95d81" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <path d="M100 70 v-38" stroke="#3d4a57" stroke-width="3" stroke-linecap="round"/>
+      <path d="M100 32 l32 7 -7 8 7 8 -32 5Z" fill="#5aa9c9" stroke="#3f8cae" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <path d="M164 62 v-32" stroke="#3d4a57" stroke-width="3" stroke-linecap="round"/>
+      <path d="M164 30 l28 7 -6 7 6 7 -28 5Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+    <circle cx="34" cy="68" r="4.5" fill="#fffdf7" stroke="#e07a9b" stroke-width="3"/>
+    <circle cx="100" cy="72" r="4.5" fill="#fffdf7" stroke="#5aa9c9" stroke-width="3"/>
+    <circle cx="164" cy="64" r="4.5" fill="#fffdf7" stroke="#e07a9b" stroke-width="3"/>
+    <path d="M182 96 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="18" cy="104" r="3.5" fill="#bfe3f2"/>
+    <circle cx="76" cy="102" r="3" fill="#f2b8cc"/>
+  </svg>
+  <div class="brandline">
+    <span class="brand">しおり｜本棚の奥の事件簿</span>
+  </div>
+  <h1><span class="hl-pink">作中の出来事</span>を並べて、<br><span class="hl-pink2">年齢</span>を自動で数える。</h1>
+  <p class="lead">物語の出来事を登録すると、年表の順に自動で並びます。登場人物の生年と「物語のはじまり」などの基準年を入れると、その年の全員の年齢が表で分かります。回想の年も、10年後の年も、基準年を増やすだけで比べられます。</p>
+</header>
+
+<div class="layout">
+  <!-- ===== 入力 ===== -->
+  <div>
+    <section class="panel" aria-labelledby="event-form-title">
+      <h2 id="event-form-title"><span class="num">1</span>出来事を登録する</h2>
+      <p class="sub">登録した順番は気にしなくて大丈夫です。右の年表に、古い順で自動で並びます。</p>
+
+      <p class="editing-note" id="ev-editing-note">出来事を編集中です。直したら「変更を保存する」を押してください。</p>
+      <p class="form-error" id="ev-error" role="alert"></p>
+
+      <form id="event-form" novalidate>
+        <div class="grid3">
+          <label class="field">
+            <span class="lab">年 <span class="req">必須</span></span>
+            <input type="text" id="ev-year" inputmode="numeric" placeholder="例：1020" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lab">月 <span class="opt">任意</span></span>
+            <input type="text" id="ev-month" inputmode="numeric" placeholder="例：4" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lab">日 <span class="opt">任意</span></span>
+            <input type="text" id="ev-day" inputmode="numeric" placeholder="例：12" autocomplete="off">
+          </label>
+        </div>
+        <label class="field">
+          <span class="lab">出来事の内容 <span class="req">必須</span></span>
+          <input type="text" id="ev-text" placeholder="例：港町に着き、灯台の鍵を預かる" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="lab">関係する人物 <span class="opt">任意</span></span>
+          <span class="hint">登録済みの人物名を書くと、その出来事の年の年齢も一緒に表示されます。複数いるときは「、」で区切ってください</span>
+          <input type="text" id="ev-people" placeholder="例：アオイ、ミナト" list="people-list" autocomplete="off">
+          <datalist id="people-list"></datalist>
+        </label>
+        <div class="btn-row">
+          <button type="submit" class="btn pink small" id="ev-submit">年表に加える</button>
+          <button type="button" class="btn small" id="ev-cancel" hidden>編集をやめる</button>
+        </div>
+      </form>
+
+      <div class="note-box">
+        <p><b>年の書き方</b></p>
+        <p>年は作中暦の整数で入れてください。負数も使えます（例：-120）。小数は使えません。月は1〜12、日は1〜31です。月日を空欄にした出来事は、その年の最初に並びます。作中の暦が現実と違う場合も、そのままの数値で並べ替えます。</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="person-form-title">
+      <h2 id="person-form-title"><span class="num sky">2</span>人物と基準年を登録する</h2>
+      <p class="sub">人物は名前と生年だけです。基準年は「物語のはじまり」「10年後」のように、複数置けます。</p>
+
+      <p class="editing-note" id="pe-editing-note">人物を編集中です。直したら「変更を保存する」を押してください。</p>
+      <p class="form-error" id="pe-error" role="alert"></p>
+
+      <form id="person-form" novalidate>
+        <div class="grid2">
+          <label class="field">
+            <span class="lab">人物の名前 <span class="req">必須</span></span>
+            <input type="text" id="pe-name" placeholder="例：アオイ" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lab">生年 <span class="req">必須</span></span>
+            <input type="text" id="pe-birth" inputmode="numeric" placeholder="例：1002" autocomplete="off">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn sky small" id="pe-submit">人物を加える</button>
+          <button type="button" class="btn small" id="pe-cancel" hidden>編集をやめる</button>
+        </div>
+      </form>
+
+      <ul class="mini-list" id="person-list" aria-label="登録済みの人物"></ul>
+
+      <hr style="border:0;border-top:2px dashed #e8dcc8;margin:22px 0 18px">
+
+      <p class="editing-note" id="ref-editing-note">基準年を編集中です。直したら「変更を保存する」を押してください。</p>
+      <p class="form-error" id="ref-error" role="alert"></p>
+
+      <form id="ref-form" novalidate>
+        <div class="grid2">
+          <label class="field">
+            <span class="lab">基準年 <span class="req">必須</span></span>
+            <input type="text" id="ref-year" inputmode="numeric" placeholder="例：1020" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="lab">基準年の名前 <span class="opt">任意</span></span>
+            <input type="text" id="ref-label" placeholder="例：物語のはじまり" autocomplete="off">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn pink small" id="ref-submit">基準年を加える</button>
+          <button type="button" class="btn small" id="ref-cancel" hidden>編集をやめる</button>
+        </div>
+      </form>
+
+      <ul class="mini-list" id="ref-list" aria-label="登録済みの基準年"></ul>
+
+      <div class="note-box">
+        <p><b>年齢の数え方</b></p>
+        <p>年齢は「基準年 − 生年」の年の差で計算します。誕生日の前後は区別しません。生まれた年は0歳、基準年が生年より前なら「生まれる前（あと○年）」と表示します。</p>
+      </div>
+
+      <p class="promise">入力内容は外部に送信されません。このブラウザの中（localStorage）に自動保存されるので、次に開いたときも続きから使えます。別の端末へ移すときは、下のJSON書き出しを使ってください。</p>
+    </section>
+  </div>
+
+  <!-- ===== 年表と年齢表 ===== -->
+  <div>
+    <section aria-labelledby="timeline-title">
+      <h2 class="section-title" id="timeline-title"><span class="num">3</span>作中年表<span class="count-note" id="event-count"></span></h2>
+      <p class="sub">糸に旗を留めるように、古い出来事から順に並んでいます。</p>
+      <div id="timeline-box"></div>
+    </section>
+
+    <section class="panel" style="margin-top:30px" aria-labelledby="age-title">
+      <h2 id="age-title"><span class="num sky">4</span>基準年ごとの年齢</h2>
+      <p class="sub">基準年を増やすと、表の列も増えます。人物や生年を直すと、その場で数え直します。</p>
+      <div id="age-box"></div>
+    </section>
+  </div>
+</div>
+
+<!-- ===== データ操作 ===== -->
+<section class="panel data-panel" aria-labelledby="data-title">
+  <h2 id="data-title"><span class="num">5</span>保存と持ち出し</h2>
+  <p class="sub">入力は自動保存されています。JSONに書き出しておくと、控えを残したり、別のブラウザで読み込んだりできます。</p>
+  <div class="btn-row">
+    <button type="button" class="btn sky small" id="export-btn">JSONを書き出す</button>
+    <button type="button" class="btn small" id="import-btn">JSONを読み込む</button>
+    <input type="file" id="import-file" class="visually-hidden" accept=".json,application/json" aria-label="読み込むJSONファイル">
+    <button type="button" class="btn small" id="sample-btn">サンプルに戻す</button>
+    <button type="button" class="btn pink small" id="blank-btn">白紙から作る</button>
+  </div>
+  <p class="data-msg" id="data-msg" role="status"></p>
+</section>
+
+<footer>
+  <p class="hand">年の糸をたどれば、物語が見えてきます。</p>
+  <p>創作の道具はほかにもあります。</p>
+  <p><a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+  <p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* PURE-LOGIC-START */
+var YEAR_MIN = -99999;
+var YEAR_MAX = 99999;
+var LIMITS = { events: 2000, persons: 500, refs: 100,
+               eventText: 500, people: 200, name: 100, label: 100 };
+
+function isIntInRange(n, min, max){
+  return typeof n === "number" && isFinite(n) && Math.floor(n) === n && n >= min && n <= max;
+}
+/* 年の入力を整数として読む。負数は可、小数は不可。読めなければ null。 */
+function parseYearInput(value){
+  if (typeof value === "number"){
+    return isIntInRange(value, YEAR_MIN, YEAR_MAX) ? (value === 0 ? 0 : value) : null;
+  }
+  if (typeof value !== "string") return null;
+  var s = value.trim();
+  if (!/^-?\d+$/.test(s)) return null;
+  var n = Number(s);
+  if (!isIntInRange(n, YEAR_MIN, YEAR_MAX)) return null;
+  return n === 0 ? 0 : n;
+}
+/* 月・日の任意入力。空欄は null（未入力）、不正な値は undefined を返す。 */
+function parseOptionalMonthDay(value, min, max){
+  if (value === null || value === undefined) return null;
+  if (typeof value === "number"){
+    return isIntInRange(value, min, max) ? value : undefined;
+  }
+  if (typeof value !== "string") return undefined;
+  var s = value.trim();
+  if (s === "") return null;
+  if (!/^\d+$/.test(s)) return undefined;
+  var n = Number(s);
+  return isIntInRange(n, min, max) ? n : undefined;
+}
+function validateMonthDay(month, day){
+  if (month === undefined) return "月は1〜12の整数で入れてください。";
+  if (day === undefined) return "日は1〜31の整数で入れてください。";
+  if (day !== null && month === null) return "日を入れる場合は、月も入れてください。";
+  return "";
+}
+function sortEvents(events){
+  return events.slice().sort(function(a, b){
+    if (a.year !== b.year) return a.year - b.year;
+    var am = a.month || 0, bm = b.month || 0;
+    if (am !== bm) return am - bm;
+    var ad = a.day || 0, bd = b.day || 0;
+    if (ad !== bd) return ad - bd;
+    return (a.seq || 0) - (b.seq || 0);
+  });
+}
+function sortRefs(refs){
+  return refs.slice().sort(function(a, b){
+    if (a.year !== b.year) return a.year - b.year;
+    return (a.seq || 0) - (b.seq || 0);
+  });
+}
+function sortBySeq(items){
+  return items.slice().sort(function(a, b){ return (a.seq || 0) - (b.seq || 0); });
+}
+function ageAt(birthYear, year){ return year - birthYear; }
+function formatAge(birthYear, year){
+  var d = ageAt(birthYear, year);
+  if (d < 0) return "生まれる前（あと" + (-d) + "年）";
+  if (d === 0) return "0歳（生まれた年）";
+  return d + "歳";
+}
+function formatAgeShort(birthYear, year){
+  var d = ageAt(birthYear, year);
+  if (d < 0) return "生まれる前";
+  return d + "歳";
+}
+function formatYear(year){ return year + "年"; }
+function formatEventDate(ev){
+  var s = formatYear(ev.year);
+  if (ev.month) s += ev.month + "月";
+  if (ev.day) s += ev.day + "日";
+  return s;
+}
+function splitPeople(str){
+  if (!str) return [];
+  return String(str).split(/[、,，・\/／]/)
+    .map(function(s){ return s.trim(); })
+    .filter(function(s){ return s !== ""; });
+}
+
+function sampleData(){
+  return {
+    version: 1,
+    nextSeq: 13,
+    events: [
+      { id: "sample-ev-3", seq: 3, year: 1020, month: 4, day: 12,
+        text: "アオイが港町に着き、灯台の鍵を預かる。物語のはじまり。", people: "アオイ、ミナト" },
+      { id: "sample-ev-1", seq: 1, year: 998, month: null, day: null,
+        text: "港に新しい灯台が建つ。町の古い言い伝えが、少しだけ形を変える。", people: "" },
+      { id: "sample-ev-5", seq: 5, year: 1030, month: 9, day: null,
+        text: "10年ぶりに港町へ戻る。灯台は、思っていたより小さく見えた。", people: "アオイ、ソラ" },
+      { id: "sample-ev-2", seq: 2, year: 1012, month: 7, day: 3,
+        text: "夏祭りの夜、ミナトが初めて船に乗る。", people: "ミナト" },
+      { id: "sample-ev-4", seq: 4, year: 1020, month: 11, day: null,
+        text: "ソラが生まれる。港では、その年いちばんの星空だったという。", people: "ソラ" }
+    ],
+    persons: [
+      { id: "sample-pe-1", seq: 6, name: "アオイ", birthYear: 1002 },
+      { id: "sample-pe-2", seq: 7, name: "ミナト", birthYear: 1005 },
+      { id: "sample-pe-3", seq: 8, name: "ソラ", birthYear: 1020 }
+    ],
+    refs: [
+      { id: "sample-ref-2", seq: 10, year: 1020, label: "物語のはじまり" },
+      { id: "sample-ref-1", seq: 9, year: 1012, label: "夏祭りの回想" },
+      { id: "sample-ref-3", seq: 11, year: 1030, label: "10年後" }
+    ]
+  };
+}
+function blankData(){
+  return { version: 1, nextSeq: 1, events: [], persons: [], refs: [] };
+}
+
+/* 読み込みデータの検証と正規化。不正なら errors に理由を集める。 */
+function validateData(raw){
+  var errors = [];
+  var obj = raw;
+  if (obj && typeof obj === "object" && !Array.isArray(obj) &&
+      obj.data && typeof obj.data === "object"){
+    obj = obj.data;
+  }
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)){
+    return { ok: false, errors: ["データの形が正しくありません。"], data: null };
+  }
+  ["events", "persons", "refs"].forEach(function(key){
+    if (!Array.isArray(obj[key])) errors.push(key + " が一覧の形になっていません。");
+  });
+  if (errors.length) return { ok: false, errors: errors, data: null };
+  if (obj.events.length > LIMITS.events) errors.push("出来事が多すぎます（上限" + LIMITS.events + "件）。");
+  if (obj.persons.length > LIMITS.persons) errors.push("人物が多すぎます（上限" + LIMITS.persons + "人）。");
+  if (obj.refs.length > LIMITS.refs) errors.push("基準年が多すぎます（上限" + LIMITS.refs + "件）。");
+  if (errors.length) return { ok: false, errors: errors, data: null };
+
+  var usedIds = {};
+  function cleanId(id, prefix, index){
+    var s = (typeof id === "string" && id.trim() !== "") ? id.trim() : prefix + "-" + index;
+    if (usedIds[s]) s = s + "-" + index + "-" + Object.keys(usedIds).length;
+    usedIds[s] = true;
+    return s;
+  }
+  function cleanSeq(seq, index){
+    return isIntInRange(seq, 0, 1000000000) ? seq : index + 1;
+  }
+  function cleanText(value, max, label, required){
+    if (value === null || value === undefined) value = "";
+    if (typeof value !== "string"){
+      errors.push(label + "は文字で入れてください。");
+      return "";
+    }
+    var s = value.trim();
+    if (required && s === "") errors.push(label + "が空欄です。");
+    if (s.length > max) errors.push(label + "が長すぎます（上限" + max + "字）。");
+    return s;
+  }
+
+  var events = obj.events.map(function(ev, i){
+    var label = "出来事" + (i + 1) + "件目";
+    if (!ev || typeof ev !== "object"){
+      errors.push(label + "の形が正しくありません。");
+      return null;
+    }
+    var year = parseYearInput(ev.year);
+    if (year === null) errors.push(label + "の年が整数ではありません。");
+    var month = parseOptionalMonthDay(
+      ev.month === undefined ? null : ev.month, 1, 12);
+    var day = parseOptionalMonthDay(
+      ev.day === undefined ? null : ev.day, 1, 31);
+    var mdError = validateMonthDay(month, day);
+    if (mdError) errors.push(label + "：" + mdError);
+    return {
+      id: cleanId(ev.id, "ev", i), seq: cleanSeq(ev.seq, i),
+      year: year === null ? 0 : year,
+      month: month === undefined ? null : month,
+      day: day === undefined ? null : day,
+      text: cleanText(ev.text, LIMITS.eventText, label + "の内容", true),
+      people: cleanText(ev.people, LIMITS.people, label + "の関係人物", false)
+    };
+  });
+  var persons = obj.persons.map(function(pe, i){
+    var label = "人物" + (i + 1) + "人目";
+    if (!pe || typeof pe !== "object"){
+      errors.push(label + "の形が正しくありません。");
+      return null;
+    }
+    var birthYear = parseYearInput(pe.birthYear);
+    if (birthYear === null) errors.push(label + "の生年が整数ではありません。");
+    return {
+      id: cleanId(pe.id, "pe", i), seq: cleanSeq(pe.seq, i),
+      name: cleanText(pe.name, LIMITS.name, label + "の名前", true),
+      birthYear: birthYear === null ? 0 : birthYear
+    };
+  });
+  var refs = obj.refs.map(function(ref, i){
+    var label = "基準年" + (i + 1) + "件目";
+    if (!ref || typeof ref !== "object"){
+      errors.push(label + "の形が正しくありません。");
+      return null;
+    }
+    var year = parseYearInput(ref.year);
+    if (year === null) errors.push(label + "の年が整数ではありません。");
+    return {
+      id: cleanId(ref.id, "ref", i), seq: cleanSeq(ref.seq, i),
+      year: year === null ? 0 : year,
+      label: cleanText(ref.label, LIMITS.label, label + "の名前", false)
+    };
+  });
+
+  if (errors.length) return { ok: false, errors: errors, data: null };
+  var maxSeq = 0;
+  events.concat(persons, refs).forEach(function(item){
+    if (item.seq > maxSeq) maxSeq = item.seq;
+  });
+  var nextSeq = isIntInRange(obj.nextSeq, 1, 1000000000) && obj.nextSeq > maxSeq
+    ? obj.nextSeq : maxSeq + 1;
+  return {
+    ok: true, errors: [],
+    data: { version: 1, nextSeq: nextSeq, events: events, persons: persons, refs: refs }
+  };
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = {
+    YEAR_MIN: YEAR_MIN, YEAR_MAX: YEAR_MAX, LIMITS: LIMITS,
+    parseYearInput: parseYearInput,
+    parseOptionalMonthDay: parseOptionalMonthDay,
+    validateMonthDay: validateMonthDay,
+    sortEvents: sortEvents, sortRefs: sortRefs, sortBySeq: sortBySeq,
+    ageAt: ageAt, formatAge: formatAge, formatAgeShort: formatAgeShort,
+    formatYear: formatYear, formatEventDate: formatEventDate,
+    splitPeople: splitPeople,
+    sampleData: sampleData, blankData: blankData, validateData: validateData
+  };
+}
+/* PURE-LOGIC-END */
+
+/* ---------- ここから画面の処理 ---------- */
+if (typeof document === "undefined") return;
+
+var STORAGE_KEY = "shiori-timeline-age-v1";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+var state = loadState();
+var editing = { eventId: null, personId: null, refId: null };
+var uidCounter = 0;
+
+function loadState(){
+  try {
+    var raw = window.localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return sampleData();
+    var parsed = JSON.parse(raw);
+    var checked = validateData(parsed);
+    if (checked.ok) return checked.data;
+  } catch (e) { /* 保存データが読めない場合はサンプルから始める */ }
+  return sampleData();
+}
+var saveWarned = false;
+function saveState(){
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    if (!saveWarned){
+      saveWarned = true;
+      toast("自動保存できませんでした。JSON書き出しで控えを残してください");
+    }
+  }
+}
+function newId(prefix){
+  uidCounter += 1;
+  return prefix + "-" + Date.now().toString(36) + "-" + uidCounter + "-" +
+    Math.floor(Math.random() * 1000000).toString(36);
+}
+function nextSeq(){
+  var seq = state.nextSeq;
+  state.nextSeq += 1;
+  return seq;
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 2600);
+}
+function showError(id, msg){
+  var el = $(id);
+  el.textContent = msg || "";
+  el.classList.toggle("show", !!msg);
+}
+function dataMsg(msg, isError){
+  var el = $("data-msg");
+  el.textContent = msg || "";
+  el.classList.toggle("error", !!isError);
+}
+
+/* ---------- 描画 ---------- */
+function personByUniqueName(){
+  var map = {};
+  var dup = {};
+  state.persons.forEach(function(pe){
+    if (map[pe.name]) dup[pe.name] = true;
+    else map[pe.name] = pe;
+  });
+  Object.keys(dup).forEach(function(name){ delete map[name]; });
+  return map;
+}
+
+function renderTimeline(){
+  var box = $("timeline-box");
+  var events = sortEvents(state.events);
+  $("event-count").textContent = events.length ? events.length + "件" : "";
+  if (!events.length){
+    box.innerHTML = '<div class="empty-box"><p>まだ出来事がありません。</p>' +
+      '<p style="font-size:.9rem">左の欄から、最初の出来事を登録してみてください。</p></div>';
+    return;
+  }
+  var byName = personByUniqueName();
+  var html = '<ol class="timeline">';
+  events.forEach(function(ev, index){
+    html += '<li class="tl-item"><span class="tl-flag" aria-hidden="true"></span>' +
+      '<div class="tl-card">' +
+      '<span class="tl-date">' + esc(formatEventDate(ev)) + '</span>' +
+      '<p class="tl-text">' + esc(ev.text) + '</p>';
+    if (ev.people){
+      html += '<p class="tl-people">関係する人物：' + esc(ev.people) + '</p>';
+      var chips = splitPeople(ev.people)
+        .filter(function(name){ return !!byName[name]; })
+        .map(function(name, i){
+          var pe = byName[name];
+          return '<span class="age-chip' + (i % 2 ? " sky" : "") + '">' +
+            esc(name) + " " + esc(formatAgeShort(pe.birthYear, ev.year)) + "</span>";
+        });
+      if (chips.length) html += '<div class="age-chips">' + chips.join("") + "</div>";
+    }
+    html += '<div class="row-actions">' +
+      '<button type="button" class="btn mini" data-edit-event="' + esc(ev.id) + '">編集</button>' +
+      '<button type="button" class="btn mini" data-delete-event="' + esc(ev.id) + '">削除</button>' +
+      "</div></div></li>";
+    void index;
+  });
+  html += "</ol>";
+  box.innerHTML = html;
+}
+
+function renderPersons(){
+  var list = $("person-list");
+  var persons = sortBySeq(state.persons);
+  if (!persons.length){
+    list.innerHTML = '<li class="mini-item"><span class="grow meta">まだ人物が登録されていません。</span></li>';
+  } else {
+    list.innerHTML = persons.map(function(pe){
+      return '<li class="mini-item"><span class="grow">' +
+        '<span class="who">' + esc(pe.name) + '</span> ' +
+        '<span class="meta">（' + esc(formatYear(pe.birthYear)) + '生まれ）</span></span>' +
+        '<button type="button" class="btn mini" data-edit-person="' + esc(pe.id) + '">編集</button>' +
+        '<button type="button" class="btn mini" data-delete-person="' + esc(pe.id) + '">削除</button></li>';
+    }).join("");
+  }
+  $("people-list").innerHTML = persons.map(function(pe){
+    return '<option value="' + esc(pe.name) + '"></option>';
+  }).join("");
+}
+
+function renderRefs(){
+  var list = $("ref-list");
+  var refs = sortRefs(state.refs);
+  if (!refs.length){
+    list.innerHTML = '<li class="mini-item"><span class="grow meta">まだ基準年が登録されていません。</span></li>';
+    return;
+  }
+  list.innerHTML = refs.map(function(ref){
+    return '<li class="mini-item"><span class="ref-chip-year">' + esc(formatYear(ref.year)) + "</span>" +
+      '<span class="grow">' + (ref.label
+        ? '<span class="who">' + esc(ref.label) + "</span>"
+        : '<span class="meta">名前なし</span>') + "</span>" +
+      '<button type="button" class="btn mini" data-edit-ref="' + esc(ref.id) + '">編集</button>' +
+      '<button type="button" class="btn mini" data-delete-ref="' + esc(ref.id) + '">削除</button></li>';
+  }).join("");
+}
+
+function renderAgeTable(){
+  var box = $("age-box");
+  var persons = sortBySeq(state.persons);
+  var refs = sortRefs(state.refs);
+  if (!persons.length && !refs.length){
+    box.innerHTML = '<div class="empty-box"><p>人物と基準年を登録すると、ここに年齢の表ができます。</p></div>';
+    return;
+  }
+  if (!persons.length){
+    box.innerHTML = '<div class="empty-box"><p>人物を登録すると、基準年ごとの年齢がここに並びます。</p></div>';
+    return;
+  }
+  if (!refs.length){
+    box.innerHTML = '<div class="empty-box"><p>基準年を登録すると、全員の年齢がここに並びます。</p></div>';
+    return;
+  }
+  var html = '<div class="table-wrap"><table class="age-table">' +
+    "<caption>年齢は「基準年 − 生年」の年の差です。誕生日の前後は区別しません。</caption><thead><tr>" +
+    '<th scope="col">人物</th>';
+  refs.forEach(function(ref){
+    html += '<th scope="col">' + esc(ref.label || "基準年") +
+      '<span class="ref-year">' + esc(formatYear(ref.year)) + "</span></th>";
+  });
+  html += "</tr></thead><tbody>";
+  persons.forEach(function(pe){
+    html += '<tr><th scope="row">' + esc(pe.name) +
+      '<span class="birth">' + esc(formatYear(pe.birthYear)) + "生まれ</span></th>";
+    refs.forEach(function(ref){
+      var age = ageAt(pe.birthYear, ref.year);
+      html += '<td' + (age < 0 ? ' class="pre-birth"' : "") + ">" +
+        esc(formatAge(pe.birthYear, ref.year)) + "</td>";
+    });
+    html += "</tr>";
+  });
+  html += "</tbody></table></div>";
+  box.innerHTML = html;
+}
+
+function renderAll(){
+  renderTimeline();
+  renderPersons();
+  renderRefs();
+  renderAgeTable();
+}
+function commit(msg){
+  saveState();
+  renderAll();
+  if (msg) toast(msg);
+}
+
+/* ---------- 出来事フォーム ---------- */
+function resetEventForm(){
+  editing.eventId = null;
+  $("ev-year").value = ""; $("ev-month").value = ""; $("ev-day").value = "";
+  $("ev-text").value = ""; $("ev-people").value = "";
+  $("ev-submit").textContent = "年表に加える";
+  $("ev-cancel").hidden = true;
+  $("ev-editing-note").classList.remove("show");
+  showError("ev-error", "");
+}
+$("event-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var year = parseYearInput($("ev-year").value);
+  if (year === null){
+    showError("ev-error", "年は整数で入れてください。負数は使えますが、小数は使えません。");
+    $("ev-year").focus();
+    return;
+  }
+  var month = parseOptionalMonthDay($("ev-month").value, 1, 12);
+  var day = parseOptionalMonthDay($("ev-day").value, 1, 31);
+  var mdError = validateMonthDay(month, day);
+  if (mdError){
+    showError("ev-error", mdError);
+    return;
+  }
+  var text = $("ev-text").value.trim();
+  if (!text){
+    showError("ev-error", "出来事の内容を入れてください。");
+    $("ev-text").focus();
+    return;
+  }
+  if (text.length > LIMITS.eventText){
+    showError("ev-error", "出来事の内容は" + LIMITS.eventText + "字までです。");
+    return;
+  }
+  var people = $("ev-people").value.trim();
+  if (people.length > LIMITS.people){
+    showError("ev-error", "関係する人物は" + LIMITS.people + "字までです。");
+    return;
+  }
+  if (editing.eventId){
+    var target = state.events.filter(function(ev){ return ev.id === editing.eventId; })[0];
+    if (target){
+      target.year = year; target.month = month; target.day = day;
+      target.text = text; target.people = people;
+    }
+    resetEventForm();
+    commit("出来事を変更しました");
+  } else {
+    if (state.events.length >= LIMITS.events){
+      showError("ev-error", "出来事は" + LIMITS.events + "件まで登録できます。");
+      return;
+    }
+    state.events.push({
+      id: newId("ev"), seq: nextSeq(), year: year, month: month, day: day,
+      text: text, people: people
+    });
+    resetEventForm();
+    commit("年表に加えました");
+    $("ev-year").focus();
+  }
+});
+$("ev-cancel").addEventListener("click", resetEventForm);
+
+/* ---------- 人物フォーム ---------- */
+function resetPersonForm(){
+  editing.personId = null;
+  $("pe-name").value = ""; $("pe-birth").value = "";
+  $("pe-submit").textContent = "人物を加える";
+  $("pe-cancel").hidden = true;
+  $("pe-editing-note").classList.remove("show");
+  showError("pe-error", "");
+}
+$("person-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("pe-name").value.trim();
+  if (!name){
+    showError("pe-error", "人物の名前を入れてください。");
+    $("pe-name").focus();
+    return;
+  }
+  if (name.length > LIMITS.name){
+    showError("pe-error", "人物の名前は" + LIMITS.name + "字までです。");
+    return;
+  }
+  var birthYear = parseYearInput($("pe-birth").value);
+  if (birthYear === null){
+    showError("pe-error", "生年は整数で入れてください。負数は使えますが、小数は使えません。");
+    $("pe-birth").focus();
+    return;
+  }
+  if (editing.personId){
+    var target = state.persons.filter(function(pe){ return pe.id === editing.personId; })[0];
+    if (target){ target.name = name; target.birthYear = birthYear; }
+    resetPersonForm();
+    commit("人物を変更しました");
+  } else {
+    if (state.persons.length >= LIMITS.persons){
+      showError("pe-error", "人物は" + LIMITS.persons + "人まで登録できます。");
+      return;
+    }
+    state.persons.push({ id: newId("pe"), seq: nextSeq(), name: name, birthYear: birthYear });
+    resetPersonForm();
+    commit(name + "を加えました");
+    $("pe-name").focus();
+  }
+});
+$("pe-cancel").addEventListener("click", resetPersonForm);
+
+/* ---------- 基準年フォーム ---------- */
+function resetRefForm(){
+  editing.refId = null;
+  $("ref-year").value = ""; $("ref-label").value = "";
+  $("ref-submit").textContent = "基準年を加える";
+  $("ref-cancel").hidden = true;
+  $("ref-editing-note").classList.remove("show");
+  showError("ref-error", "");
+}
+$("ref-form").addEventListener("submit", function(e){
+  e.preventDefault();
+  var year = parseYearInput($("ref-year").value);
+  if (year === null){
+    showError("ref-error", "基準年は整数で入れてください。負数は使えますが、小数は使えません。");
+    $("ref-year").focus();
+    return;
+  }
+  var label = $("ref-label").value.trim();
+  if (label.length > LIMITS.label){
+    showError("ref-error", "基準年の名前は" + LIMITS.label + "字までです。");
+    return;
+  }
+  if (editing.refId){
+    var target = state.refs.filter(function(ref){ return ref.id === editing.refId; })[0];
+    if (target){ target.year = year; target.label = label; }
+    resetRefForm();
+    commit("基準年を変更しました");
+  } else {
+    if (state.refs.length >= LIMITS.refs){
+      showError("ref-error", "基準年は" + LIMITS.refs + "件まで登録できます。");
+      return;
+    }
+    state.refs.push({ id: newId("ref"), seq: nextSeq(), year: year, label: label });
+    resetRefForm();
+    commit("基準年を加えました");
+    $("ref-year").focus();
+  }
+});
+$("ref-cancel").addEventListener("click", resetRefForm);
+
+/* ---------- 編集・削除（委譲） ---------- */
+document.addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest("button") : null;
+  if (!btn) return;
+
+  var editEventId = btn.getAttribute("data-edit-event");
+  var deleteEventId = btn.getAttribute("data-delete-event");
+  var editPersonId = btn.getAttribute("data-edit-person");
+  var deletePersonId = btn.getAttribute("data-delete-person");
+  var editRefId = btn.getAttribute("data-edit-ref");
+  var deleteRefId = btn.getAttribute("data-delete-ref");
+
+  if (editEventId){
+    var ev = state.events.filter(function(x){ return x.id === editEventId; })[0];
+    if (!ev) return;
+    editing.eventId = ev.id;
+    $("ev-year").value = ev.year;
+    $("ev-month").value = ev.month === null ? "" : ev.month;
+    $("ev-day").value = ev.day === null ? "" : ev.day;
+    $("ev-text").value = ev.text;
+    $("ev-people").value = ev.people;
+    $("ev-submit").textContent = "変更を保存する";
+    $("ev-cancel").hidden = false;
+    $("ev-editing-note").classList.add("show");
+    showError("ev-error", "");
+    $("event-form-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("ev-year").focus();
+  } else if (deleteEventId){
+    var dev = state.events.filter(function(x){ return x.id === deleteEventId; })[0];
+    if (!dev) return;
+    if (!window.confirm("「" + formatEventDate(dev) + " " + dev.text + "」を年表から削除しますか？")) return;
+    state.events = state.events.filter(function(x){ return x.id !== deleteEventId; });
+    if (editing.eventId === deleteEventId) resetEventForm();
+    commit("出来事を削除しました");
+  } else if (editPersonId){
+    var pe = state.persons.filter(function(x){ return x.id === editPersonId; })[0];
+    if (!pe) return;
+    editing.personId = pe.id;
+    $("pe-name").value = pe.name;
+    $("pe-birth").value = pe.birthYear;
+    $("pe-submit").textContent = "変更を保存する";
+    $("pe-cancel").hidden = false;
+    $("pe-editing-note").classList.add("show");
+    showError("pe-error", "");
+    $("person-form-title").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("pe-name").focus();
+  } else if (deletePersonId){
+    var dpe = state.persons.filter(function(x){ return x.id === deletePersonId; })[0];
+    if (!dpe) return;
+    if (!window.confirm(dpe.name + "（" + formatYear(dpe.birthYear) + "生まれ）を削除しますか？")) return;
+    state.persons = state.persons.filter(function(x){ return x.id !== deletePersonId; });
+    if (editing.personId === deletePersonId) resetPersonForm();
+    commit("人物を削除しました");
+  } else if (editRefId){
+    var ref = state.refs.filter(function(x){ return x.id === editRefId; })[0];
+    if (!ref) return;
+    editing.refId = ref.id;
+    $("ref-year").value = ref.year;
+    $("ref-label").value = ref.label;
+    $("ref-submit").textContent = "変更を保存する";
+    $("ref-cancel").hidden = false;
+    $("ref-editing-note").classList.add("show");
+    showError("ref-error", "");
+    $("ref-year").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("ref-year").focus();
+  } else if (deleteRefId){
+    var dref = state.refs.filter(function(x){ return x.id === deleteRefId; })[0];
+    if (!dref) return;
+    if (!window.confirm("基準年「" + (dref.label || formatYear(dref.year)) + "」を削除しますか？")) return;
+    state.refs = state.refs.filter(function(x){ return x.id !== deleteRefId; });
+    if (editing.refId === deleteRefId) resetRefForm();
+    commit("基準年を削除しました");
+  }
+});
+
+/* ---------- JSON書き出し／読み込み ---------- */
+$("export-btn").addEventListener("click", function(){
+  var payload = {
+    app: "shiori-timeline-age",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+  var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "timeline-age.json";
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  dataMsg("JSONを書き出しました。出来事" + state.events.length + "件、人物" +
+    state.persons.length + "人、基準年" + state.refs.length + "件が入っています。", false);
+  toast("JSONを書き出しました");
+});
+
+$("import-btn").addEventListener("click", function(){
+  $("import-file").click();
+});
+$("import-file").addEventListener("change", function(){
+  var file = $("import-file").files && $("import-file").files[0];
+  $("import-file").value = "";
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024){
+    dataMsg("ファイルが大きすぎます（上限2MB）。読み込みを中止しました。", true);
+    return;
+  }
+  var reader = new FileReader();
+  reader.onerror = function(){
+    dataMsg("ファイルを読み込めませんでした。", true);
+  };
+  reader.onload = function(){
+    var parsed;
+    try {
+      parsed = JSON.parse(String(reader.result));
+    } catch (err) {
+      dataMsg("JSONとして読み込めませんでした。書き出したファイルかどうか確認してください。", true);
+      return;
+    }
+    var checked = validateData(parsed);
+    if (!checked.ok){
+      dataMsg("読み込めませんでした。" + checked.errors.slice(0, 3).join(" "), true);
+      return;
+    }
+    var next = checked.data;
+    var ok = window.confirm(
+      "読み込んだ内容（出来事" + next.events.length + "件、人物" + next.persons.length +
+      "人、基準年" + next.refs.length + "件）で、今の年表を置き換えますか？\n" +
+      "今の内容は消えます。控えが必要な場合は、先にJSONを書き出してください。");
+    if (!ok){
+      dataMsg("読み込みを中止しました。今の年表はそのままです。", false);
+      return;
+    }
+    state = next;
+    resetEventForm(); resetPersonForm(); resetRefForm();
+    commit("JSONを読み込みました");
+    dataMsg("JSONを読み込みました。出来事" + state.events.length + "件、人物" +
+      state.persons.length + "人、基準年" + state.refs.length + "件です。", false);
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- サンプル／白紙 ---------- */
+$("sample-btn").addEventListener("click", function(){
+  if (!window.confirm("サンプルの年表に戻しますか？\n今の内容は消えます。控えが必要な場合は、先にJSONを書き出してください。")) return;
+  state = sampleData();
+  resetEventForm(); resetPersonForm(); resetRefForm();
+  commit("サンプルに戻しました");
+  dataMsg("サンプルに戻しました。内容を書き換えて使えます。", false);
+});
+$("blank-btn").addEventListener("click", function(){
+  if (!window.confirm("白紙から作り直しますか？\n出来事・人物・基準年がすべて消えます。控えが必要な場合は、先にJSONを書き出してください。")) return;
+  state = blankData();
+  resetEventForm(); resetPersonForm(); resetRefForm();
+  commit("白紙にしました");
+  dataMsg("白紙にしました。最初の出来事や人物から登録してみてください。", false);
+});
+
+/* ---------- 初期表示 ---------- */
+renderAll();
+saveState();
+})();
+</script>
+</body>
+</html>
