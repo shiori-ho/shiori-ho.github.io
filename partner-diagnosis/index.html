@@ -1,0 +1,381 @@
+<!-- 更新：2026/12/14 21:16 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="6つの質問で、一緒に創作するときのあなたの役割と、相性のいい組み方が分かる無料診断。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>創作相性・組み方診断｜一緒に作るとき、あなたはどの役？｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{max-width:40em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:132px;pointer-events:none}
+@media(max-width:640px){.doodles{width:84px;top:6px}.lead{padding-right:58px}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px;margin-top:24px}
+.notice{margin:0;font-size:.9rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.progress-row{display:flex;justify-content:space-between;align-items:baseline;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c}
+.bar{height:14px;background:#fff;border:2px solid #d9e6ec;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--pink));border-radius:999px;transition:width .3s ease}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.55;margin:0 0 18px}
+.opts{display:grid;gap:11px}
+.opt{text-align:left;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);transition:transform .12s ease,border-color .12s ease}
+.opt:hover{border-color:var(--pink);transform:translateY(-1px) rotate(-.2deg)}
+.opt b{color:var(--pink);font-family:"Zen Maru Gothic",sans-serif;margin-right:8px}
+.navrow{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.hint{font-size:.86rem;color:var(--soft)}
+.result-card{position:relative;background:linear-gradient(160deg,var(--pink-pale),var(--sky-pale));border:2px solid #eda9c0;border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:30px 24px 24px;text-align:center;overflow:hidden}
+.result-card::before{content:"";position:absolute;top:0;right:30px;width:32px;height:56px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:.85}
+.result-card::after{content:"✦ ✦ ✦";position:absolute;left:18px;top:14px;color:var(--sky);letter-spacing:6px;font-size:.9rem}
+.result-meta{font-family:"Yomogi",cursive;color:#a04a68;font-size:1.05rem;margin:0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.35;margin:6px 0}
+.catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c;margin:0}
+.result-desc{text-align:left;max-width:36em;margin:16px auto 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:15px 17px}
+.mini h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 6px;color:#a04a68}
+.mini p,.mini ul{margin:0}
+.mini ul{padding-left:1.2em}
+.today{margin-top:14px;background:#fff;border:2px dashed #a8d4e8;border-radius:18px;padding:15px 17px;text-align:left}
+.today h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 4px;color:#2f637c}
+.today p{margin:0}
+.stats{margin-top:18px;background:#fff;border:2px solid #eda9c0;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:16px 18px;text-align:center}
+.stats .pct{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(2rem,7vw,2.8rem);line-height:1.15;color:#a04a68}
+.stats .pct small{font-size:.45em}
+.rarity{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.85rem;color:#2f637c;background:var(--sky-soft);border:1.5px solid #a8d4e8;border-radius:999px;padding:1px 14px;margin-top:6px}
+.stats p{margin:8px 0 0}
+.stats .note{font-size:.82rem;color:var(--soft);text-align:left}
+.radar-wrap{margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:16px 14px 10px;text-align:center}
+.radar-wrap h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0;color:#2f637c}
+.radar-wrap svg{max-width:340px;width:100%;height:auto}
+.radar-note{font-size:.82rem;color:var(--soft);text-align:left;margin:4px 6px 8px}
+.reco{margin-top:22px;text-align:left}
+.reco h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1.12rem;margin:0 0 10px}
+.reco-list{display:grid;gap:11px}
+.reco-item{display:block;background:#fff;border:2px solid #d9e6ec;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink);text-decoration:none}
+.reco-item:hover{border-color:var(--pink)}
+.reco-item.primary{border:3px solid var(--sky);background:var(--sky-pale);padding:17px 19px}
+.reco-item.primary .name{font-size:1.12rem}
+.reco-item .tag{display:inline-block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.78rem;color:#fff;background:var(--sky);border-radius:999px;padding:1px 10px;margin-right:8px}
+.reco-item .tag.paid{background:var(--pink)}
+.reco-item .name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.reco-item .why{display:block;color:var(--soft);font-size:.92rem;margin-top:2px}
+.price{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;color:#a04a68}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer .hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#a04a68}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<path d="M52 8 h44 v96 l-22-18 -22 18Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M64 30 h20 M64 46 h20" stroke="#e07a9b" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 24 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="88" r="5" fill="#bfe3f2"/><circle cx="132" cy="84" r="4" fill="#f2b8cc"/>
+</svg>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1>創作相性・組み方診断<br><span class="hl">一緒に作るとき、あなたはどの役？</span></h1>
+<p class="lead">6つの質問に答えると、一緒に創作するときに自然と引き受けやすい役割と、相性のいい組み方が分かります。相棒がいてもいなくても、一人で結果まで完結します。直感で選んで大丈夫です。</p>
+</header>
+
+<section class="panel" id="quiz-panel" aria-labelledby="quiz-title">
+<h2 id="quiz-title" hidden>診断の質問</h2>
+<p class="notice">この診断は、医療・心理検査の本物ではなく、楽しむための娯楽診断です。結果は「今の傾向の目安」として、気楽に受け取ってください。回答はこの画面の中だけで使い、外部に送信されません。</p>
+<div style="height:18px"></div>
+<div class="progress-row"><span id="progress-label">質問 1 / 6</span><span aria-hidden="true">✦</span></div>
+<div class="bar" role="progressbar" aria-label="診断の進み具合" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bar"><i id="bar-fill"></i></div>
+<div id="question-area" aria-live="polite"></div>
+<div class="navrow">
+<button type="button" class="btn sky" id="back" disabled>← ひとつ戻る</button>
+<span class="hint">選ぶと自動で次へ進みます</span>
+</div>
+</section>
+
+<section class="panel" id="result-panel" hidden aria-labelledby="result-title">
+<h2 id="result-title" hidden>診断結果</h2>
+<div id="result-area" aria-live="polite"></div>
+</section>
+
+<footer>
+<p class="hand">組み方は、合う形を少しずつ。</p>
+<p>道具の選び方に迷ったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>もどうぞ。まずは<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」（¥0）</a>から試せます。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* タイプ定義 */
+var TYPES={
+lead:{name:"物語を引っ張る役",catch:"「次はこうしよう」が自然に出てくる人",
+desc:"一緒に作るとき、物語の方向や次の展開を提案して、全体を前へ進めるのが得意なタイプです。決める速さがあるので、迷って止まりがちな場面で頼りにされやすいのが持ち味です。",
+strengths:["物語の方向を決めて前に進められる","詰まったときに展開案を出せる","打ち合わせを前に進めるのが得意"],
+solo:"一人で作るときは、引っ張る力を自分の原稿にも使えます。次に書く場面を先に決めておくと、勢いを保ったまま進みやすくなります。",
+good:{type:"deadline",why:"「引っ張る」軸が高いあなたと、「進める」軸が高い締切を守る役は、役割の違いがそのまま補い合いになります。決める速さは似ているので、方向と予定を分けて任せると噛み合いそうです。"},
+tricky:{type:"polish",why:"前に進める速さと、細部を磨く丁寧さは、終わらせ方の感覚が違いやすい組み合わせです。どちらも作品を良くしたい気持ちは同じなので、「ここまでは進める時間、ここからは磨く時間」と区切ると、違いが強みに変わります。"},
+free:[{name:"あらすじ3行メーカー",url:"https://shiori-ho.github.io/synopsis-maker/",why:"引っ張りたい物語の方向を3行で共有すると、相手にも伝わりやすくなります。"},{name:"タイトル候補メーカー",url:"https://shiori-ho.github.io/title-maker/",why:"作品の顔を決める場面で、候補を並べて選ぶきっかけに。"}],
+booth:{name:"プロット構成ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390480",why:"物語の流れを並べて見せられるので、方向の提案が相手に伝わりやすくなるかも。"}},
+world:{name:"世界を整える役",catch:"設定と関係の地図を描く人",
+desc:"舞台の仕組みや人物同士の関係を整理して、作品の土台を整えるのが得意なタイプです。全体像が見えている分、矛盾や抜けに早く気づけるのが強みです。",
+strengths:["設定や人物関係を整理できる","矛盾や抜けに早く気づける","作品の土台を安定させられる"],
+solo:"一人で作るときは、整えた地図がそのまま執筆の道しるべになります。設定を掘ったら「本文のどこで見せるか」まで決めると、作品に還ってきやすくなります。",
+good:{type:"reader",why:"「整える」軸が高いあなたと、「読み手の目」軸が高い読み手の目役は、どちらも作品全体を見ている点が一致しています。土台を整える役と、伝わり方を確かめる役で分担すると、抜けの少ない仕上がりになりそうです。"},
+tricky:{type:"lead",why:"世界を固めてから進みたいあなたと、先に物語を動かしたい物語を引っ張る役は、進めるテンポが違いやすい組み合わせです。「まず仮で進めて、あとで整える」場面と「先に決めておく」場面を分けておくと、すれ違いが減ります。"},
+free:[{name:"作中年表・年齢自動計算",url:"https://shiori-ho.github.io/timeline-age/",why:"年表や年齢の計算を任せて、関係の整理に集中できます。"},{name:"セリフ口調チェック",url:"https://shiori-ho.github.io/dialogue-check/",why:"人物ごとの口調の違いを確かめて、関係性の描き分けに役立つかも。"}],
+booth:{name:"人物相関図メーカー",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390344",why:"人物同士の関係を図にして共有できるので、整えた地図を相手にも渡しやすくなるかも。"}},
+deadline:{name:"締切を守る役",catch:"終わりまでの道筋を見える形にする人",
+desc:"締切から逆算して作業を並べ、終わりまでの道筋を見える形にするのが得意なタイプです。残り作業と優先順位がはっきりするので、一緒に作る相手が安心して作業できます。",
+strengths:["締切から逆算して予定を立てられる","残り作業と優先順位を見える形にできる","最後まで持っていく推進力がある"],
+solo:"一人で作るときは、自分の締切にも同じ逆算が使えます。今日やることを1つに絞ると、予定表がそのまま着手のきっかけになります。",
+good:{type:"lead",why:"「進める」軸が高いあなたと、「引っ張る」軸が高い物語を引っ張る役は、役割の違いが補い合いになります。方向を決める人と、終わりまでの道筋を作る人がそろうと、作品が止まりにくくなりそうです。"},
+tricky:{type:"reader",why:"予定どおり終わらせたいあなたと、読み手目線で確かめ直したい読み手の目役は、確認の回数で感覚が違いやすい組み合わせです。通読チェックの時期を先に予定へ入れておくと、確認が「遅れ」ではなく工程になります。"},
+free:[{name:"締切逆算ミニ",url:"https://shiori-ho.github.io/deadline-calc/",why:"締切から逆算して、今日の分量を見える形にするのに合うかも。"},{name:"今日の創作クエスト",url:"https://shiori-ho.github.io/today-quest/",why:"使える時間に合わせた小さなタスクで、相手と一緒に着手するきっかけを作れます。"}],
+booth:{name:"創作プロジェクト管理ボード",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390594",why:"作品ごとの進み具合や予定を一覧で見渡せるので、道筋の共有が楽になるかも。"}},
+warm:{name:"場を温める役",catch:"一緒に作る空気をほぐす人",
+desc:"相手の作りたいものを聞き、焦りや遠慮のある場をほぐすのが得意なタイプです。一緒に作る空気が柔らかくなるので、相手が本音や新しい案を出しやすくなるのが持ち味です。",
+strengths:["相手の作りたいものを引き出せる","焦りのある場をほぐせる","一緒に作る楽しさを保てる"],
+solo:"一人で作るときは、その温かさを自分にも向けられます。詰まった日は「今日はここまで」と区切って声をかけるようにすると、続けやすくなります。",
+good:{type:"polish",why:"「温める」軸が高いあなたと、「磨く」軸が高い細部を磨く役は、役割の違いが補い合いになります。指摘が厳しくなりがちな推敲の場面でも、あなたの声かけがあると相手が受け取りやすくなりそうです。"},
+tricky:{type:"world",why:"場の空気を大事にしたいあなたと、設定の正確さを大事にしたい世界を整える役は、優先するものが違いやすい組み合わせです。「気持ちの話」と「設定の話」を分けて話す時間を作ると、どちらも置いていかれずに済みます。"},
+free:[{name:"感想整理・読み手への質問メーカー",url:"https://shiori-ho.github.io/feedback-questions/",why:"相手や読み手の言葉を受け止めて整理する場面で、質問の型が助けになるかも。"},{name:"媒体別 告知文変換メーカー",url:"https://shiori-ho.github.io/announce-convert/",why:"作品を届ける文章を媒体ごとに整えて、相手の負担を軽くできます。"}],
+booth:{name:"お品書き・値札メーカー",price:"¥300",url:"https://shiorihondana.booth.pm/items/9390765",why:"イベントや通販の案内を見やすく整えて、来てくれた人を迎える形にできるかも。"}},
+polish:{name:"細部を磨く役",catch:"小さな違和感を見逃さない人",
+desc:"表記や言い回し、細部の違和感に気づいて、作品を丁寧に仕上げるのが得意なタイプです。読み返したときに引っかかりの少ない仕上がりになるので、最後の確認で頼りにされます。",
+strengths:["細部の違和感に気づける","表記や言い回しを統一できる","作品を丁寧に仕上げられる"],
+solo:"一人で作るときは、磨く力を区切って使うのがコツです。直す回数を先に決めると、丁寧さと完成の両方を守りやすくなります。",
+good:{type:"warm",why:"「磨く」軸が高いあなたと、「温める」軸が高い場を温める役は、役割の違いが補い合いになります。細部の指摘も、場が温まっていると相手に届きやすく、あなたの丁寧さがそのまま作品の質になりそうです。"},
+tricky:{type:"lead",why:"納得いくまで磨きたいあなたと、前に進めたい物語を引っ張る役は、終わらせ方の感覚が違いやすい組み合わせです。「ここまでは進める時間、ここからは磨く時間」と区切ると、違いが強みに変わります。"},
+free:[{name:"表記ゆれ・固有名詞チェッカー",url:"https://shiori-ho.github.io/notation-check/",why:"表記のゆれを機械的に洗い出して、確認の見落としを減らせるかも。"},{name:"文字数・読了時間カウンター",url:"https://shiori-ho.github.io/text-counter/",why:"分量と読了時間の目安を見ながら、削る判断がしやすくなります。"}],
+booth:{name:"伏線・約束 回収台帳",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390653",why:"置いた伏線と回収の対応を台帳で管理し、最後の確認を楽にできるかも。"}},
+reader:{name:"読み手の目役",catch:"初めて読む人の気持ちで確かめる人",
+desc:"初めて読む人の気持ちで作品を確かめ、伝わりにくい所や置いていかれる所に気づけるタイプです。作り手同士では見えにくい「読み手の体験」を守れるのが強みです。",
+strengths:["初めて読む人の目線で確かめられる","伝わりにくい所に気づける","感想を次の作品に活かせる"],
+solo:"一人で作るときは、時間を置いて読み返すことで読み手の目を使えます。感想を整理しておくと、次作の設計にもそのまま活かせます。",
+good:{type:"world",why:"「読み手の目」軸が高いあなたと、「整える」軸が高い世界を整える役は、どちらも作品全体を見ている点が一致しています。伝わり方を確かめる役と、土台を整える役で分担すると、抜けの少ない仕上がりになりそうです。"},
+tricky:{type:"deadline",why:"読み手目線で確かめ直したいあなたと、予定どおり終わらせたい締切を守る役は、確認の回数で感覚が違いやすい組み合わせです。通読チェックの時期を先に予定へ入れてもらうと、あなたの確認が工程として組み込まれます。"},
+free:[{name:"感想整理・読み手への質問メーカー",url:"https://shiori-ho.github.io/feedback-questions/",why:"読み手の言葉を整理して、次に活かす形にまとめるのに合うかも。"},{name:"創作タイプ診断",url:"https://shiori-ho.github.io/creator-diagnosis/",why:"自分の創作の進め方も確かめて、組み方の参考にできます。"}],
+booth:{name:"人物相関図メーカー",price:"¥700",url:"https://shiorihondana.booth.pm/items/9390344",why:"人物同士の関係を図で確かめられるので、読み手が迷いやすい所を見つけやすくなるかも。"}}
+};
+var TYPE_ORDER=["lead","world","deadline","warm","polish","reader"];
+/* 出現割合: 全回答パターン 4^6=4096 通りを現行ロジックで数えた分布（実在の調査人数ではない）。
+   lead 652 / world 715 / deadline 669 / warm 707 / polish 695 / reader 658 */
+var STATS={
+lead:{count:652,pct:15.9,per100:16,rarity:"6タイプでいちばん少ない・少し珍しい"},
+world:{count:715,pct:17.5,per100:17,rarity:"6タイプでいちばん多い・仲間が見つけやすい"},
+deadline:{count:669,pct:16.3,per100:16,rarity:"真ん中くらい（4番目に多い）"},
+warm:{count:707,pct:17.3,per100:17,rarity:"2番目に多い・仲間が見つけやすい"},
+polish:{count:695,pct:17.0,per100:17,rarity:"真ん中くらい（3番目に多い）"},
+reader:{count:658,pct:16.1,per100:16,rarity:"2番目に少ない・少し珍しい"}
+};
+/* レーダー6軸: 各軸は対応タイプの回答スコア。100%は「6問すべてでその軸に最も点が入る選択肢を選んだ場合」の理論上の最大点
+   （引っ張る14点・整える13点・進める14点・温める14点・磨く14点・読み手の目13点）で割って正規化する。軸順は固定。 */
+var AXES=[
+{key:"lead",label:"引っ張る",max:14},
+{key:"world",label:"整える",max:13},
+{key:"deadline",label:"進める",max:14},
+{key:"warm",label:"温める",max:14},
+{key:"polish",label:"磨く",max:14},
+{key:"reader",label:"読み手の目",max:13}
+];
+function axisValues(scores){
+return AXES.map(function(a){
+var v=Math.round((scores[a.key]||0)/a.max*100);
+if(v<0)v=0;if(v>100)v=100;
+return{key:a.key,label:a.label,score:scores[a.key]||0,max:a.max,value:v};
+});
+}
+function secondType(type,scores,answers){
+var last=QUESTIONS[QUESTIONS.length-1].opts[answers[answers.length-1]].s;
+var rest=TYPE_ORDER.filter(function(k){return k!==type;});
+rest.sort(function(a,b){
+if(scores[b]!==scores[a])return scores[b]-scores[a];
+var la=last[a]||0,lb=last[b]||0;
+if(lb!==la)return lb-la;
+return TYPE_ORDER.indexOf(a)-TYPE_ORDER.indexOf(b);
+});
+return rest[0];
+}
+
+/* 質問: 各選択肢 s はタイプ別スコア（主3点・副1点） */
+var QUESTIONS=[
+{q:"一緒に作品を作ることになったら、最初にやりたくなるのは？",opts:[
+{t:"「まず物語の方向を決めよう」と全体の流れを提案する",s:{lead:3,world:1}},
+{t:"設定や人物関係をメモに整理して共有する",s:{world:3,polish:1}},
+{t:"締切から逆算して、作業の予定表を作る",s:{deadline:3,lead:1}},
+{t:"まず相手の作りたいものを聞いて、場をほぐす",s:{warm:3,reader:1}}]},
+{q:"打ち合わせで、自然に引き受けているのは？",opts:[
+{t:"文章や資料の細かい違和感をチェックする",s:{polish:3,world:1}},
+{t:"「初めて読む人にはどう伝わる？」と確かめる",s:{reader:3,warm:1}},
+{t:"議題を進めて、決めることを決める",s:{lead:3,deadline:1}},
+{t:"設定の矛盾や人物関係の整理を引き受ける",s:{world:3,reader:1}}]},
+{q:"締切が近づいてきたら？",opts:[
+{t:"残り作業を並べて、優先順位を付ける",s:{deadline:3,warm:1}},
+{t:"焦っている相手に声をかけて、空気をゆるめる",s:{warm:3,lead:1}},
+{t:"最後の確認で、表記や細部を整える",s:{polish:3,reader:1}},
+{t:"読み手目線で通読して、伝わりにくい所を伝える",s:{reader:3,polish:1}}]},
+{q:"相手が「詰まった」と言ったら？",opts:[
+{t:"次の展開案をいくつか出して、道を開く",s:{lead:3,warm:1}},
+{t:"作業を小さく分けて、今日できる分を決める",s:{deadline:3,polish:1}},
+{t:"設定や関係を見直して、詰まりの原因を探す",s:{world:3,deadline:1}},
+{t:"書けている部分を丁寧に読み、直せる所から整える",s:{polish:3,lead:1}}]},
+{q:"完成前のチェックで、いちばん気になるのは？",opts:[
+{t:"初めて読む人が置いていかれないか",s:{reader:3,world:1}},
+{t:"一緒に作った相手が納得して出せるか",s:{warm:3,polish:1}},
+{t:"物語の勢いと、結末までの流れ",s:{lead:3,reader:1}},
+{t:"設定や年表の確認まで、締切に間に合う見通しか",s:{deadline:3,world:1}}]},
+{q:"作品を出したあと、感想をもらったら？",opts:[
+{t:"感想から、世界や人物の伝わり方を振り返る",s:{world:3,warm:1}},
+{t:"次に直したい細部をメモして、磨く材料にする",s:{polish:3,deadline:1}},
+{t:"読み手の言葉を整理して、次作に活かす",s:{reader:3,lead:1}},
+{t:"相手と「おつかれさま」を言い合って、場を閉じる",s:{warm:3,deadline:1}}]}
+];
+/* 判定: 最高スコア。同点時は、最後の質問で点が入ったタイプを優先し、それでも同点なら TYPE_ORDER の順 */
+function diagnose(answers){
+var scores={};TYPE_ORDER.forEach(function(k){scores[k]=0;});
+answers.forEach(function(a,i){var s=QUESTIONS[i].opts[a].s;Object.keys(s).forEach(function(k){scores[k]+=s[k];});});
+var max=-1;TYPE_ORDER.forEach(function(k){if(scores[k]>max)max=scores[k];});
+var tied=TYPE_ORDER.filter(function(k){return scores[k]===max;});
+if(tied.length===1)return{type:tied[0],scores:scores};
+var last=QUESTIONS[QUESTIONS.length-1].opts[answers[answers.length-1]].s;
+var lastTied=tied.filter(function(k){return last[k];});
+if(lastTied.length){lastTied.sort(function(a,b){return last[b]-last[a];});return{type:lastTied[0],scores:scores};}
+return{type:tied[0],scores:scores};
+}
+if(typeof module!=="undefined"&&module.exports){module.exports={TYPES:TYPES,QUESTIONS:QUESTIONS,TYPE_ORDER:TYPE_ORDER,diagnose:diagnose,STATS:STATS,AXES:AXES,axisValues:axisValues,secondType:secondType};}
+
+if(typeof document!=="undefined"){
+var $=function(id){return document.getElementById(id);};
+var answers=[],current=0,toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2400);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function copyText(text){
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("結果をコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("結果をコピーしました");},fallback);}else{fallback();}
+}
+function renderQuestion(){
+var q=QUESTIONS[current];
+$("progress-label").textContent="質問 "+(current+1)+" / "+QUESTIONS.length;
+$("bar").setAttribute("aria-valuenow",String(current));
+$("bar-fill").style.width=(current/QUESTIONS.length*100)+"%";
+$("back").disabled=(current===0);
+var marks=["A","B","C","D"];
+$("question-area").innerHTML='<p class="qtext">'+esc(q.q)+'</p><div class="opts">'+
+q.opts.map(function(o,i){return '<button type="button" class="opt" data-i="'+i+'"><b>'+marks[i]+'</b>'+esc(o.t)+'</button>';}).join("")+"</div>";
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
+b.addEventListener("click",function(){
+answers[current]=Number(b.getAttribute("data-i"));
+if(current<QUESTIONS.length-1){current++;renderQuestion();}
+else{showResult();}
+});
+});
+}
+
+function radarSvg(scores){
+var vals=axisValues(scores),cx=150,cy=138,R=88,n=vals.length;
+function pt(i,r){var ang=-Math.PI/2+i*2*Math.PI/n;return (cx+r*Math.cos(ang)).toFixed(1)+","+(cy+r*Math.sin(ang)).toFixed(1);}
+var grid=[0.25,0.5,0.75,1].map(function(f){
+return '<polygon points="'+vals.map(function(_,i){return pt(i,R*f);}).join(" ")+'" fill="none" stroke="#d9e6ec" stroke-width="1.5"/>';
+}).join("");
+var spokes=vals.map(function(_,i){
+var ang=-Math.PI/2+i*2*Math.PI/n;
+return '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(ang)).toFixed(1)+'" y2="'+(cy+R*Math.sin(ang)).toFixed(1)+'" stroke="#d9e6ec" stroke-width="1.5"/>';
+}).join("");
+var shape='<polygon points="'+vals.map(function(v,i){return pt(i,R*v.value/100);}).join(" ")+'" fill="rgba(224,122,155,.32)" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>';
+var dots=vals.map(function(v,i){
+var ang=-Math.PI/2+i*2*Math.PI/n,r=R*v.value/100;
+return '<circle cx="'+(cx+r*Math.cos(ang)).toFixed(1)+'" cy="'+(cy+r*Math.sin(ang)).toFixed(1)+'" r="4" fill="#5aa9c9" stroke="#fff" stroke-width="1.5"/>';
+}).join("");
+var labels=vals.map(function(v,i){
+var ang=-Math.PI/2+i*2*Math.PI/n,r=R+26;
+var x=cx+r*Math.cos(ang),y=cy+r*Math.sin(ang);
+var anchor2=Math.abs(Math.cos(ang))<0.3?"middle":(Math.cos(ang)>0?"start":"end");
+return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+anchor2+'" dominant-baseline="middle" font-size="14" font-weight="700" fill="#3d4a57" font-family="Zen Maru Gothic,sans-serif">'+v.label+" "+v.value+"</text>";
+}).join("");
+var aria=vals.map(function(v){return v.label+" "+v.value;}).join("、");
+return '<svg viewBox="-52 -4 404 284" role="img" aria-label="6軸レーダーチャート。'+aria+'（各軸100が最大）">'+grid+spokes+shape+dots+labels+"</svg>";
+}
+function showResult(){
+var r=diagnose(answers),t=TYPES[r.type],st=STATS[r.type],second=secondType(r.type,r.scores,answers);
+$("quiz-panel").hidden=true;
+$("result-panel").hidden=false;
+var freeHtml=t.free.map(function(f,i){
+return '<a class="reco-item'+(i===0?" primary":"")+'" href="'+f.url+'"><span class="tag">'+(i===0?"まず試すなら・無料ツール":"無料ツール")+'</span><span class="name">'+esc(f.name)+'</span><span class="why">'+esc(f.why)+'</span></a>';
+}).join("");
+var boothHtml='<a class="reco-item" href="'+t.booth.url+'"><span class="tag paid">BOOTH・合うかも</span><span class="name">'+esc(t.booth.name)+'</span> <span class="price">'+esc(t.booth.price)+'</span><span class="why">'+esc(t.booth.why)+'（しおりのおすすめです）</span></a>';
+var sampleHtml='<a class="reco-item" href="https://shiorihondana.booth.pm/items/9306055"><span class="tag">無料</span><span class="name">無料お試し版サンプル集</span> <span class="price">¥0</span><span class="why">まずは無料サンプルで、道具の雰囲気を試してみてください。</span></a>';
+$("result-area").innerHTML=
+'<div class="result-card">'+
+'<p class="result-meta">✦ 一緒に作るときのあなたの役は ✦</p>'+
+'<p class="result-name">'+esc(t.name)+'</p>'+
+'<p class="catch">'+esc(t.catch)+'</p>'+
+'<p class="result-desc">'+esc(t.desc)+'</p>'+
+'<div class="grid">'+
+'<div class="mini"><h3>強み</h3><ul>'+t.strengths.map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul></div>"+
+'<div class="mini"><h3>一人で作るときは</h3><p>'+esc(t.solo)+"</p></div>"+
+"</div>"+
+'<div class="grid">'+
+'<div class="mini"><h3>相性のいい組み方</h3><p><strong>'+esc(TYPES[t.good.type].name)+'</strong>と組むと<br>'+esc(t.good.why)+'</p></div>'+
+'<div class="mini"><h3>すれ違いやすい組み方</h3><p><strong>'+esc(TYPES[t.tricky.type].name)+'</strong>と組むと<br>'+esc(t.tricky.why)+'</p></div>'+
+'</div>'+
+'<div class="stats"><div class="pct">'+st.pct.toFixed(1)+'<small>%</small></div>'+
+'<span class="rarity">'+esc(st.rarity)+'</span>'+
+'<p>全回答パターン4096通りのうち'+st.count+'通り（'+st.pct.toFixed(1)+'%）がこの結果になります。世の中の人の割合ではありません。<br>100人いたら <strong>'+st.per100+'人くらい</strong> の換算になります。</p>'+
+'<p class="note">※ これは実際の調査人数ではなく、6問×4択の全4,096通りの回答パターンを数えた分布からの換算です。タイプ間の差は小さく、どのタイプも同じくらい出やすい作りになっています。娯楽診断の目安としてどうぞ。</p></div>'+
+'<div class="radar-wrap"><h3>あなたの6軸バランス</h3>'+radarSvg(r.scores)+
+'<p class="radar-note">引っ張る・整える・進める・温める・磨く・読み手の目の6軸（軸の順番は固定）です。各軸は、あなたの回答でその傾向に入った点数を、その軸の理論上の最大点（引っ張る14・整える13・進める14・温める14・磨く14・読み手の目13）で割って100点満点に直した値で、グラフのラベルにも数値を併記しています。</p></div>'+
+'<div class="grid">'+
+'<div class="mini"><h3>次に近いタイプ（2位）</h3><p><strong>'+esc(TYPES[second].name)+'</strong>（'+r.scores[second]+'点）<br>'+esc(TYPES[second].catch)+'。こちらも少し混ざっているかもしれません。</p></div>'+
+'<div class="mini"><h3>組み方のヒント</h3><p>相性は「合う・合わない」の判定ではなく、軸の一致と違いで見るものです。違いがある組み合わせほど、役割を分けたときに強くなります。</p></div>'+
+'</div>'+
+"</div>"+
+'<div class="reco"><h3>あなたに合うかもしれない道具</h3><div class="reco-list">'+freeHtml+boothHtml+sampleHtml+"</div></div>"+
+'<div class="actions">'+
+'<button type="button" class="btn pink" id="copy-result">結果をコピーする</button>'+
+'<button type="button" class="btn sky" id="retry">もう一度診断する</button>'+
+"</div>";
+$("copy-result").addEventListener("click",function(){
+copyText("創作相性・組み方診断の結果は「"+t.name+"」でした。"+t.catch+"。一緒に作るとき、あなたはどの役？ https://shiori-ho.github.io/partner-diagnosis/ #創作診断 #しおりの道具箱");
+});
+$("retry").addEventListener("click",function(){
+answers=[];current=0;
+$("result-panel").hidden=true;
+$("quiz-panel").hidden=false;
+renderQuestion();
+window.scrollTo({top:0,behavior:"smooth"});
+});
+window.scrollTo({top:0,behavior:"smooth"});
+}
+$("back").addEventListener("click",function(){if(current>0){current--;renderQuestion();}});
+renderQuestion();
+}
+</script>
+</body>
+</html>
