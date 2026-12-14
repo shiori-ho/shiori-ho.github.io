@@ -1,0 +1,274 @@
+<!-- 更新：2026/12/14 20:17 -->
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="使える時間と今の気分を選ぶと、小さな創作タスクを1つ出す無料ツール。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>今日の創作クエスト｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px;--wobble2:18px 225px 18px 255px/225px 18px 255px 18px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{max-width:40em;margin:0;color:var(--soft)}
+.doodles{position:absolute;right:2px;top:16px;width:132px;pointer-events:none}
+@media(max-width:640px){.doodles{width:84px;top:6px}.lead{padding-right:58px}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px;margin-top:24px}
+.panel h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.22rem;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;background:var(--pink);color:#fff;font-size:.95rem;border-radius:50% 46% 54% 48%/48% 54% 46% 52%}
+.group-label{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin:16px 0 8px}
+.group-label:first-of-type{margin-top:0}
+.choices{display:flex;flex-wrap:wrap;gap:9px}
+.choice{padding:7px 17px;border-radius:999px;background:#fff;border:2px solid #d9e6ec;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:var(--soft)}
+.choice[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+.choice.mood[aria-pressed="true"]{background:var(--pink);border-color:var(--pink)}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);transition:transform .12s ease}
+.btn:hover{transform:translateY(-1px) rotate(-.3deg)}
+.btn.primary{width:100%;font-size:1.12rem;padding:13px 18px;margin-top:22px;color:#fff;background:linear-gradient(135deg,#e58bab,#6db6d6);border-color:#a04a68;box-shadow:0 4px 0 #a04a68}
+.btn.primary:active{box-shadow:0 1px 0 #a04a68;transform:translateY(2px)}
+.btn.small{min-height:40px;padding:5px 15px;font-size:.92rem}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.quest-card{position:relative;background:var(--pink-pale);border:2px solid #eda9c0;border-radius:22px 26px 20px 28px/26px 20px 28px 22px;padding:26px 22px 20px;text-align:center;overflow:hidden}
+.quest-card::before{content:"";position:absolute;top:0;right:26px;width:30px;height:52px;background:var(--pink);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);opacity:.85}
+.quest-meta{font-family:"Yomogi",cursive;color:#a04a68;font-size:1.02rem;margin:0 0 8px}
+.quest-text{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.25rem,4.6vw,1.7rem);line-height:1.6;margin:0 auto;max-width:24em;overflow-wrap:anywhere}
+.quest-note{color:var(--soft);font-size:.92rem;margin:12px auto 0;max-width:32em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.empty{text-align:center;padding:34px 20px;color:var(--soft);border:2px dashed #dcc9a4;border-radius:22px;background:#fff}
+.empty .big{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.12rem;color:var(--ink);margin:0 0 4px}
+.promise{margin:14px 0 0;font-size:.86rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer .hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#a04a68}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<path d="M52 8 h44 v96 l-22-18 -22 18Z" fill="#fde3ec" stroke="#e07a9b" stroke-width="3" stroke-linejoin="round"/>
+<path d="M64 30 h20 M64 46 h20" stroke="#e07a9b" stroke-width="3" stroke-linecap="round"/>
+<path d="M118 24 l3 9 9 3 -9 3 -3 9 -3-9 -9-3 9-3Z" fill="#dff2fa" stroke="#5aa9c9" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="28" cy="88" r="5" fill="#bfe3f2"/><circle cx="132" cy="84" r="4" fill="#f2b8cc"/>
+</svg>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1>今日の<span class="hl">創作クエスト</span></h1>
+<p class="lead">使える時間と今の気分を選ぶと、小さな創作タスクを1つ出します。終わらなくても大丈夫。手が動き始めるきっかけにどうぞ。</p>
+</header>
+
+<section class="panel" aria-labelledby="pick-title">
+<h2 id="pick-title"><span class="num">1</span>時間と気分を選ぶ</h2>
+<p class="group-label" id="time-label">使える時間</p>
+<div class="choices" id="time-choices" role="group" aria-labelledby="time-label"></div>
+<p class="group-label" id="mood-label">今の気分</p>
+<div class="choices" id="mood-choices" role="group" aria-labelledby="mood-label"></div>
+<button type="button" class="btn primary" id="draw">クエストを引く</button>
+<p class="promise">選んだ内容はこの画面の中だけで使います。外部に送信されません。</p>
+</section>
+
+<section class="panel" aria-labelledby="quest-title">
+<h2 id="quest-title"><span class="num">2</span>今日のクエスト</h2>
+<div id="quest-area" aria-live="polite">
+<div class="empty"><p class="big">まだ引いていません</p><p>上のボタンから、今日の小さな一歩を引いてみてください。</p></div>
+</div>
+</section>
+
+<footer>
+<p class="hand">小さく始めて、しおりを挟んでおく。</p>
+<p>創作の道具はほかにもあります。よかったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>や<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a>もどうぞ。</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+var TIMES=[{key:"5",label:"5分"},{key:"15",label:"15分"},{key:"30",label:"30分"},{key:"60",label:"60分"}];
+var MOODS=[
+{key:"stuck",label:"手が止まってる"},
+{key:"idea",label:"アイデアが欲しい"},
+{key:"finish",label:"仕上げたい"},
+{key:"play",label:"ゆるく楽しみたい"}
+];
+var TASKS={
+stuck:{
+"5":[
+"主人公が朝ごはんに何を食べたか、3行だけ書く",
+"今書いている場面の、最後の一文だけを書き直す",
+"登場人物の持ち物を1つ決めて、なぜそれを持っているか1行書く",
+"止まっている場所に「ここは後で」と書いて、次の場面の冒頭1行を書く"
+],
+"15":[
+"主人公が今いる場所の音・匂い・明るさを、それぞれ1行ずつ書く",
+"脇役同士がすれ違うだけの短い場面を書く。本筋には入れなくてよい",
+"次に起こる出来事を3つ書き出して、一番書けそうなものに丸を付ける",
+"登場人物が言えなかった一言を、台詞だけで3つ書く"
+],
+"30":[
+"止まっている場面を飛ばして、その翌朝の場面から書き始める",
+"主人公の一日を、起きてから寝るまで箇条書きで並べる",
+"物語の中で一番好きな場面を、別の人物の目線で書き直す",
+"今の原稿を最初から読み返して、気に入った一文に印を付ける"
+],
+"60":[
+"物語の結末を3通り、短いあらすじで書き比べてみる",
+"主人公と一番遠い脇役の、出会いの場面を書く",
+"舞台の地図を描いて、人物がよく行く場所に名前を付ける",
+"書きかけの章を声に出して読んで、引っかかった所だけ直す"
+]
+},
+idea:{
+"5":[
+"身近な物を1つ選んで、それが証拠品になる事件を1行考える",
+"「もしも明日、○○がなくなったら」の○○を5つ書き出す",
+"知らない街の名前を1つ作って、そこにある店を1つ決める",
+"登場人物に秘密を1つ持たせて、誰にだけは知られたくないか書く"
+],
+"15":[
+"好きな言葉を3つ並べて、全部入る短いあらすじを考える",
+"主人公の願いと、それを邪魔するものを1つずつ書き出す",
+"日常の困りごとを1つ選んで、魔法や道具で解決する話にする",
+"タイトル案を10個書き出して、声に出して一番しっくりくるものを選ぶ"
+],
+"30":[
+"同じ出来事を、喜劇・怪談・恋愛の3つの方向で書き分けてみる",
+"脇役を主人公にした番外編のあらすじを書く",
+"物語の舞台で起きる小さな行事や習慣を3つ考える",
+"結末だけ先に決めて、そこへたどり着く道を逆向きに3つ書く"
+],
+"60":[
+"新しい物語のあらすじを、起承転結で1枚にまとめる",
+"登場人物を5人作って、それぞれの願いと弱点を書き出す",
+"短編を1本、最後まで一気に書いてみる。直すのは明日でよい",
+"自分の好きな作品の好きな所を3つ書き出して、自分の話に取り入れる形を考える"
+]
+},
+finish:{
+"5":[
+"冒頭の3行だけを読み返して、削れる言葉を1つ消す",
+"タイトルと見出しの誤字だけをチェックする",
+"一番長い一文を、2つに分けてみる",
+"登場人物の名前の表記がそろっているか、検索で確かめる"
+],
+"15":[
+"会話文だけを拾って読み、誰の台詞か分かるか確かめる",
+"場面の切れ目に、時間と場所が分かる一文があるか見る",
+"同じ言い回しが続いている所を1か所直す",
+"結末の最後の3行を書き直して、余韻の残り方を比べる"
+],
+"30":[
+"原稿を声に出して読んで、息継ぎしにくい文に印を付ける",
+"説明が続く段落を1つ、行動や台詞に置き換える",
+"伏線を置いた所と回収した所を書き出して、対応を確かめる",
+"あらすじを3行で書いて、本文とずれていないか比べる"
+],
+"60":[
+"全体を通して読み、直す場所を優先順に5つだけ決める",
+"冒頭と結末を並べて読み、最初と最後が響き合うか確かめる",
+"脇役の出番を書き出して、出てこない期間が長すぎないか見る",
+"清書用に原稿をコピーして、推敲した版を1つ作る"
+]
+},
+play:{
+"5":[
+"登場人物の好きな飲み物を決めて、理由を1行書く",
+"物語に出てくる店の看板メニューを3つ考える",
+"主人公の鞄の中身を、5つ書き出す",
+"今日見た景色を、物語の舞台の言葉で1行書く"
+],
+"15":[
+"登場人物同士の、何気ない朝の挨拶の場面を書く",
+"物語の世界の天気予報を、今日の日付で書いてみる",
+"脇役の休日の過ごし方を、短く書く",
+"好きな場面の台詞を、別の季節に置き換えて書き直す"
+],
+"30":[
+"本編には入れない、登場人物の小さな日常の話を書く",
+"舞台の街を散歩するつもりで、店や路地を5つ考える",
+"登場人物への手紙を、別の登場人物のつもりで書く",
+"物語の道具や食べ物の、ちょっとした説明文を書く"
+],
+"60":[
+"番外編の短い話を1本書いて、誰かに読んでもらう形にする",
+"登場人物の年表を作って、思い出の出来事を書き足す",
+"物語の舞台の案内文を、観光パンフレット風に書く",
+"好きな場面を絵や図に描いて、原稿の横に置いてみる"
+]
+}
+};
+var NOTES=[
+"終わったら、できた所までで区切って大丈夫です。",
+"途中で別のことが浮かんだら、メモだけ残して戻ってきてください。",
+"うまく書けなくても、手が動いた分だけ今日の成果です。",
+"タイマーが鳴ったら、文の途中でも一区切りにしてみてください。"
+];
+var selTime="15",selMood="stuck",lastText="",toastTimer=null;
+
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function copyText(text){
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("クエストをコピーしました");}catch(e){toast("コピーできませんでした。長押しで選んでください");}document.body.removeChild(ta);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast("クエストをコピーしました");},fallback);}else{fallback();}
+}
+function renderChoices(boxId,items,current,extraClass,onPick){
+var box=$(boxId);box.innerHTML="";
+items.forEach(function(item){
+var b=document.createElement("button");
+b.type="button";b.className="choice"+(extraClass?" "+extraClass:"");b.textContent=item.label;
+b.setAttribute("aria-pressed",String(current===item.key));
+b.addEventListener("click",function(){onPick(item.key);});
+box.appendChild(b);
+});
+}
+function renderAll(){
+renderChoices("time-choices",TIMES,selTime,"",function(k){selTime=k;renderAll();});
+renderChoices("mood-choices",MOODS,selMood,"mood",function(k){selMood=k;renderAll();});
+}
+function labelOf(items,key){for(var i=0;i<items.length;i++){if(items[i].key===key)return items[i].label;}return "";}
+function draw(){
+var list=TASKS[selMood][selTime];
+var text=list[Math.floor(Math.random()*list.length)];
+if(list.length>1){var guard=0;while(text===lastText&&guard<8){text=list[Math.floor(Math.random()*list.length)];guard++;}}
+lastText=text;
+var note=NOTES[Math.floor(Math.random()*NOTES.length)];
+var meta=labelOf(TIMES,selTime)+" ／ "+labelOf(MOODS,selMood);
+$("quest-area").innerHTML=
+'<div class="quest-card">'+
+'<p class="quest-meta">'+esc(meta)+'のクエスト</p>'+
+'<p class="quest-text">'+esc(text)+'</p>'+
+'<p class="quest-note">'+esc(note)+'</p>'+
+'<div class="actions">'+
+'<button type="button" class="btn small pink" id="again">もう1つ引く</button>'+
+'<button type="button" class="btn small sky" id="copy-quest">コピーする</button>'+
+'</div></div>';
+$("again").addEventListener("click",draw);
+$("copy-quest").addEventListener("click",function(){
+copyText("今日の創作クエスト（"+meta+"）\n"+text);
+});
+}
+$("draw").addEventListener("click",draw);
+renderAll();
+})();
+</script>
+</body>
+</html>
