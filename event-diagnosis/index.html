@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:36 -->
+<!-- 更新：2026/12/14 21:50 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -543,7 +543,7 @@ function shareText() {
   return "イベント参加スタイル診断の結果は「" + w.name + "」でした★\n" +
     "この診断の回答パターン全体では約" + w.pct.toFixed(1) + "%（100通りあったら約" + Math.round(w.pct) + "通りくらい）のタイプです。\n" +
     "あなたはどのタイプ？ " + DIAGNOSIS_URL + "\n" +
-    "しおり｜本棚の奥の事件簿\n#本棚の奥の事件簿 #イベント参加診断";
+    "しおり｜本棚の奥の事件簿\n#ほんおく事件簿 #イベント参加診断";
 }
 wireShare(shareText, function () {
   el("copy-status").textContent = "コピーしました。お好きな場所へ貼ってシェアできます。";
