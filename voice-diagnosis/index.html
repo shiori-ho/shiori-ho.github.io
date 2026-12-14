@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 21:36 -->
+<!-- 更新：2026/12/14 21:50 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -384,7 +384,7 @@ function showResult(){
 
   var shareText = "キャラクターの口調タイプ診断の結果は「" + t.name + "」でした。" +
     "この診断の回答パターン全体では" + pctText + "%（100人いたら" + per100 + "人くらい）のタイプです。" +
-    "2位は「" + TYPES[second].name + "」。\n" + DIAG_URL + " #本棚の奥の事件簿 #口調診断";
+    "2位は「" + TYPES[second].name + "」。\n" + DIAG_URL + " #ほんおく事件簿 #口調診断";
 
   wireShare(function(){ return shareText; }, function(){
     document.getElementById("copyStatus").textContent = "コピーしました。そのまま貼ってシェアできます。";
