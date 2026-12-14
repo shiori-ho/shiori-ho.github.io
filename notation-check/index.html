@@ -1,0 +1,635 @@
+<!-- 更新：2026/12/14 20:40 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="google" content="notranslate" />
+<meta name="description" content="本文を貼るだけで、表記ゆれ・送り仮名・数字表記・カタカナの似た表記と、自分の辞書に登録した固有名詞のゆれを一覧できる無料ツールです。本文は外部に送信されません。" />
+<link rel="icon" href="data:," />
+<title>表記ゆれ・固有名詞チェッカー｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--ink-soft:#6b7a88;
+--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;
+--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;
+--line:#e8dcc8;--warn:#b4552d;--warn-bg:#fdf0e4;--ok:#3f7d5a;--ok-bg:#e9f5ee;
+--radius-wobble:255px 18px 225px 18px/18px 225px 18px 255px;
+--radius-wobble2:18px 225px 18px 255px/225px 18px 255px 18px;
+}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;
+background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream);
+padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+button{font:inherit;cursor:pointer;min-height:42px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 64px}
+header{position:relative;padding:26px 6px 8px}
+.brandline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--radius-wobble)}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.32;margin:16px 0 8px}
+.hl-sky{background:linear-gradient(transparent 62%,var(--sky-soft) 62%);padding:0.08em}
+.hl-pink{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:0.08em}
+.lead{max-width:44em;margin:0;color:var(--ink-soft)}
+.doodles{position:absolute;right:2px;top:14px;width:158px;pointer-events:none}
+@media(max-width:760px){.doodles{width:94px;top:6px;opacity:.92}.lead{padding-right:58px}}
+.privacy{margin:20px 0 0;background:var(--ok-bg);border:2.5px solid #9cc7ab;border-radius:18px 22px 17px 24px/22px 17px 24px 18px;padding:14px 18px;display:flex;gap:12px;align-items:flex-start}
+.privacy svg{flex:none;margin-top:3px}
+.privacy p{margin:0}
+.privacy b{font-family:"Zen Maru Gothic",sans-serif;color:var(--ok)}
+.layout{display:grid;grid-template-columns:430px 1fr;gap:26px;align-items:start;margin-top:26px}
+@media(max-width:940px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px}
+.panel h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.25rem;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;background:var(--pink);color:#fff;font-size:.95rem;border-radius:50% 46% 54% 48%/48% 54% 46% 52%}
+.num.sky{background:var(--sky)}
+.sub{margin:0 0 16px;color:var(--ink-soft);font-size:.92rem}
+label.field{display:block;margin-bottom:14px}
+.lab{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin-bottom:5px}
+.hint{display:block;font-size:.82rem;color:var(--ink-soft);font-weight:400;font-family:"Noto Sans JP",sans-serif}
+input[type="text"],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9e6ec;border-radius:14px 16px 13px 17px/16px 13px 17px 14px;padding:10px 13px;min-height:46px;resize:vertical}
+textarea#body-text{min-height:340px;line-height:1.9}
+input[type="text"]:focus,textarea:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px var(--sky-soft)}
+::placeholder{color:#a9b6c0}
+.btn{border:2px solid var(--ink);border-radius:var(--radius-wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);transition:transform.12s ease}
+.btn:hover{transform:translateY(-1px) rotate(-.3deg)}
+.btn:active{transform:translateY(1px)}
+.btn.sky{background:var(--sky-soft);border-color:#7dbcd8;color:#2f637c}
+.btn.pink{background:var(--pink-soft);border-color:#eda9c0;color:#8f3d5c}
+.btn.primary{width:100%;font-size:1.1rem;padding:13px 18px;color:#fff;background:linear-gradient(135deg,#6db6d6,#e58bab);border-color:#4a7d94;box-shadow:0 4px 0 #4a7d94}
+.btn.small{min-height:38px;padding:4px 14px;font-size:.9rem}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.char-note{font-size:.86rem;color:var(--ink-soft);margin:8px 0 0;text-align:right}
+.note{margin:14px 0 0;font-size:.88rem;color:var(--ink-soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.note.warn{background:var(--warn-bg);border-color:#eec39f;color:#7c4a2d}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 6px}
+@media(max-width:520px){.summary-grid{grid-template-columns:1fr 1fr}}
+.stat{background:#fff;border:2px solid var(--line);border-radius:16px 19px 15px 20px/19px 15px 20px 16px;padding:12px 15px}
+.stat.n{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.7rem;line-height:1.2;color:#2f637c}
+.stat.pink.n{color:#a04a68}
+.stat.t{font-size:.86rem;color:var(--ink-soft)}
+.result-sec{margin-top:26px}
+.result-sec h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1.12rem;margin:0 0 4px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.badge{font-size:.78rem;font-weight:700;padding:1px 11px;border-radius:999px;border:2px solid}
+.badge.sky{color:#2f637c;background:var(--sky-soft);border-color:#a8d4e8}
+.badge.pink{color:#8f3d5c;background:var(--pink-soft);border-color:#eda9c0}
+.sec-note{margin:0 0 10px;font-size:.88rem;color:var(--ink-soft)}
+.hit-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hit{background:#fff;border:2px solid #f2d7e1;border-radius:16px 19px 15px 20px/19px 15px 20px 16px;padding:12px 15px}
+.hit.sky{border-color:#c4e2f0}
+.hit.pair{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.05rem;overflow-wrap:anywhere}
+.hit.vs{color:var(--pink);margin:0.35em}
+.hit.meta{font-size:.88rem;color:var(--ink-soft);margin-top:2px;overflow-wrap:anywhere}
+.hit.meta b{color:var(--ink)}
+.none{color:var(--ink-soft);background:var(--ok-bg);border:1.5px dashed #9cc7ab;border-radius:14px;padding:10px 14px;margin:0;font-size:.94rem}
+.dict-panel{margin-top:26px}
+.dict-form{display:grid;grid-template-columns:1fr 1.6fr auto;gap:12px;align-items:end}
+@media(max-width:760px){.dict-form{grid-template-columns:1fr}}
+.dict-form label.field{margin-bottom:0}
+.dict-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.dict-item{background:#fff;border:2px solid #f2d7e1;border-radius:16px 19px 15px 20px/19px 15px 20px 16px;padding:12px 15px;display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.dict-item.txt{flex:1;min-width:220px}
+.dict-item.pair{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;overflow-wrap:anywhere}
+.dict-item.meta{font-size:.88rem;color:var(--ink-soft);overflow-wrap:anywhere}
+.dict-item.meta b{color:#a04a68}
+.sticky-note{display:inline-block;background:#fff3b8;border:1.5px solid #e8d488;border-radius:3px 10px 4px 12px;padding:0 9px;transform:rotate(-1deg);font-family:"Yomogi",cursive;color:#7a6420}
+.file-label{display:inline-flex;align-items:center}
+footer{margin-top:44px;text-align:center;color:var(--ink-soft);font-size:.92rem}
+footer.hand{font-family:"Yomogi",cursive;font-size:1.05rem;color:#4a7d94}
+footer a{color:#2f637c}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),0px));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity.2s ease,transform.2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="doodles" viewBox="0 0 160 120" aria-hidden="true">
+<rect x="18" y="34" width="66" height="72" rx="7" fill="#dff2fa" stroke="#5aa9c9" stroke-width="3" transform="rotate(-4 51 70)"/>
+<path d="M30 34 v72" stroke="#5aa9c9" stroke-width="3"/>
+<path d="M40 52 h34 M40 66 h34 M40 80 h24" stroke="#8fc6dd" stroke-width="4" stroke-linecap="round"/>
+<path d="M62 34 l7 20 7-20" fill="#f7c8d8" stroke="#e07a9b" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="112" cy="52" r="24" fill="#fffdf7" fill-opacity=".55" stroke="#e07a9b" stroke-width="5"/>
+<path d="M129 69 l20 20" stroke="#e07a9b" stroke-width="8" stroke-linecap="round"/>
+<path d="M100 48 q6-8 14-6" fill="none" stroke="#5aa9c9" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="96" y="8" width="34" height="26" rx="3" fill="#fff3b8" stroke="#e8d488" stroke-width="2" transform="rotate(6 113 21)"/>
+</svg>
+<div class="brandline"><span class="brand">しおり｜本棚の奥の事件簿</span></div>
+<h1><span class="hl-sky">表記ゆれ</span>・<span class="hl-pink">固有名詞</span>チェッカー</h1>
+<p class="lead">本文を貼ると、「出来る／できる」のような表記ゆれ、送り仮名の違い、漢数字と算用数字の混在、カタカナの似た表記、そして自分の辞書に登録した名前のゆれを、件数と行番号で一覧にします。読み返しの見落としを減らすための、検出だけの道具です。</p>
+<div class="privacy" role="note">
+<svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><rect x="3" y="12" width="20" height="16" rx="4" fill="#fff" stroke="#3f7d5a" stroke-width="2.5"/><path d="M8 12 V9 a5 5 0 0 1 10 0 v3" fill="none" stroke="#3f7d5a" stroke-width="2.5"/><circle cx="13" cy="20" r="2.6" fill="#3f7d5a"/></svg>
+<p><b>入力した本文は、外部に送信されません。</b><br>チェックはすべてこのブラウザの中だけで行われます。未公開の原稿も、そのまま貼って大丈夫です。自分の辞書も、この端末のブラウザ内にだけ保存されます。</p>
+</div>
+</header>
+
+<div class="layout">
+<section class="panel" aria-labelledby="input-title">
+<h2 id="input-title"><span class="num">1</span>本文を貼る</h2>
+<p class="sub">貼り替えると、右の結果が自動で更新されます。最初はサンプル文が入っています。</p>
+<label class="field">
+<span class="lab">本文</span>
+<textarea id="body-text" spellcheck="false" aria-label="チェックする本文"></textarea>
+</label>
+<p class="char-note" id="char-note"></p>
+<div class="btn-row">
+<button type="button" class="btn primary" id="check-btn">チェックする</button>
+</div>
+<div class="btn-row">
+<button type="button" class="btn sky small" id="sample-btn">サンプル文に戻す</button>
+<button type="button" class="btn small" id="clear-btn">本文を空にする</button>
+</div>
+<p class="note warn">簡易版の検出です。文脈は読まないため、誤検出や見落としがあります（例：「物」は「物語」の中でも数えます）。<b>置換は行いません。</b>一覧を見て、直すかどうかはご自身で決めてください。</p>
+</section>
+
+<section class="panel" aria-labelledby="result-title">
+<h2 id="result-title"><span class="num sky">2</span>チェック結果</h2>
+<p class="sub">両方の表記が本文にあるものだけを候補として出します。</p>
+<div class="summary-grid" id="summary-grid"></div>
+<div class="btn-row">
+<button type="button" class="btn pink" id="copy-summary">結果サマリーをコピー</button>
+</div>
+<div id="results" aria-live="polite"></div>
+</section>
+</div>
+
+<section class="panel dict-panel" aria-labelledby="dict-title">
+<h2 id="dict-title"><span class="num">3</span>自分の辞書 <span class="sticky-note">固有名詞はここへ</span></h2>
+<p class="sub">登場人物の名前や地名など、「正しい表記」と「ゆれ表記」を登録すると、本文中のゆれ表記の出現箇所を一覧にします。辞書はこの端末のブラウザ内（localStorage）に保存されます。</p>
+<form class="dict-form" id="dict-form">
+<label class="field">
+<span class="lab">正しい表記</span>
+<input type="text" id="dict-correct" placeholder="例：ミオ" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">ゆれ表記<span class="hint">カンマ区切りで複数登録できます</span></span>
+<input type="text" id="dict-variants" placeholder="例：みお、ミヲ" autocomplete="off">
+</label>
+<button type="submit" class="btn sky">辞書に追加</button>
+</form>
+<ul class="dict-list" id="dict-list"></ul>
+<p class="sub" id="dict-empty" hidden>辞書は空です。上の欄から追加してください。</p>
+<div class="btn-row">
+<button type="button" class="btn small" id="dict-export">辞書をJSONで書き出す</button>
+<button type="button" class="btn small" id="dict-copy-json">JSONをコピー</button>
+<label class="btn small file-label" for="dict-import-file">JSONを読み込む</label>
+<input type="file" id="dict-import-file" accept=".json,application/json" hidden>
+</div>
+<p class="note">読み込むと、今の辞書は読み込んだ内容に置き換わります。大事な辞書は、先に書き出して保管してください。</p>
+</section>
+
+<footer>
+<p class="hand">ゆれは、直す前に見つけるのがいちばん大変。</p>
+<p>創作の道具はほかにもあります。<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>／<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a></p>
+<p>しおり｜本棚の奥の事件簿</p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- 内蔵辞書 ---------- */
+var YURE_PAIRS = [
+["出来る","できる"],["事","こと"],["物","もの"],["為","ため"],["様々","さまざま"],
+["色々","いろいろ"],["沢山","たくさん"],["直ぐ","すぐ"],["漸く","ようやく"],["一寸","ちょっと"],
+["迄","まで"],["程","ほど"],["等","など"],["時","とき"],["所","ところ"],
+["方","ほう"],["訳","わけ"],["筈","はず"],["積り","つもり"],["振り","ふり"],
+["頂く","いただく"],["下さい","ください"],["有難う","ありがとう"],["御座います","ございます"],
+["宜しく","よろしく"],["殆ど","ほとんど"],["既に","すでに"],["暫く","しばらく"],
+["忽ち","たちまち"],["恐らく","おそらく"],["余り","あまり"],["兎に角","とにかく"],
+["折角","せっかく"],["態々","わざわざ"],["却って","かえって"]
+];
+
+var OKURIGANA_PAIRS = [
+["行なう","行う"],["表わす","表す"],["現われる","現れる"],["現わす","現す"],
+["表われる","表れる"],["断わる","断る"],["終わる","終る"],["変わる","変る"],
+["申し込む","申込む"],["取り組む","取組む"],["引き受ける","引受ける"],
+["受け付ける","受付ける"],["繰り返す","繰返す"],["落ち着く","落着く"],
+["立ち上がる","立上がる"],["振り返る","振返る"],["行なわれる","行われる"],
+["表わされる","表される"]
+];
+
+var SAMPLE_TEXT = [
+"ミオは港町のカフェで、コーヒーを頼んだ。",
+"店のサーバーが落ちていて、注文は紙に書く事になった。",
+"「出来るだけ直ぐにお願いします」と言うと、店員はすぐに笑って「できるだけ早く出しますね」と答えた。",
+"客はたくさんいて、棚には沢山の本が並んでいた。",
+"みおは三人分の席を取り、2杯目のコーヒを待った。",
+"サーバの復旧作業を行なう間、店内は静かだった。",
+"やがて店員が「作業を行うので、少しお待ちください」と声をかけた。",
+"ミオは気持ちを表わすように、しおりをそっと置いた。",
+"帰り際、ミオは感謝を表す手紙と、栞の絵を描いたカードを渡した。",
+"そのことを思い出すと、今でも少し笑ってしまう。"
+].join("\n");
+
+var SAMPLE_DICT = [
+{correct:"ミオ", variants:["みお","ミヲ"]},
+{correct:"栞", variants:["しおり","シオリ"]}
+];
+
+/* ---------- 純粋な検出ロジック（Node検品でも使う） ---------- */
+function countOccurrences(text, needle){
+if(!needle) return 0;
+var count = 0, idx = 0;
+while(true){
+idx = text.indexOf(needle, idx);
+if(idx === -1) break;
+count++;
+idx += needle.length;
+}
+return count;
+}
+
+function linesFor(text, needle){
+var lines = text.split("\n"), out = [];
+for(var i = 0; i < lines.length; i++){
+if(lines[i].indexOf(needle)!== -1) out.push(i + 1);
+}
+return out;
+}
+
+function termInfo(text, term){
+return {term:term, count:countOccurrences(text, term), lines:linesFor(text, term)};
+}
+
+function detectPairs(text, pairs){
+var hits = [];
+pairs.forEach(function(pair){
+var a = termInfo(text, pair[0]);
+var b = termInfo(text, pair[1]);
+if(a.count > 0 && b.count > 0) hits.push({a:a, b:b});
+});
+return hits;
+}
+
+function detectNumbers(text){
+var kanjiMatches = text.match(/[一二三四五六七八九十百千万億兆]+/g) || [];
+var arabicMatches = text.match(/[0-9０-９]+/g) || [];
+function linesMatching(re){
+var lines = text.split("\n"), out = [];
+for(var i = 0; i < lines.length; i++){ if(re.test(lines[i])) out.push(i + 1);}
+return out;
+}
+return {
+kanjiCount: kanjiMatches.length,
+arabicCount: arabicMatches.length,
+kanjiExamples: kanjiMatches.slice(0, 8),
+arabicExamples: arabicMatches.slice(0, 8),
+kanjiLines: linesMatching(/[一二三四五六七八九十百千万億兆]/),
+arabicLines: linesMatching(/[0-9０-９]/),
+mixed: kanjiMatches.length > 0 && arabicMatches.length > 0
+};
+}
+
+function extractKatakana(text){
+var map = {}, order = [];
+text.split("\n").forEach(function(line, idx){
+var matches = line.match(/[ァ-ヶー]{2,}/g) || [];
+matches.forEach(function(word){
+if(!map[word]){ map[word] = {term:word, count:0, lines:[]}; order.push(word); }
+map[word].count++;
+if(map[word].lines.indexOf(idx + 1) === -1) map[word].lines.push(idx + 1);
+});
+});
+return order.map(function(k){ return map[k];});
+}
+
+function normalizeKatakana(word){
+var small = {"ァ":"ア","ィ":"イ","ゥ":"ウ","ェ":"エ","ォ":"オ","ッ":"ツ","ャ":"ヤ","ュ":"ユ","ョ":"ヨ","ヵ":"カ","ヶ":"ケ","ヮ":"ワ"};
+return word.split("").map(function(ch){ return small[ch] || ch;}).join("").replace(/ー/g, "");
+}
+
+function levenshtein(a, b){
+var m = a.length, n = b.length, dp = [], i, j;
+for(i = 0; i <= m; i++){ dp.push([i]);}
+for(j = 1; j <= n; j++){ dp[0][j] = j;}
+for(i = 1; i <= m; i++){
+for(j = 1; j <= n; j++){
+dp[i][j] = Math.min(
+dp[i-1][j] + 1,
+dp[i][j-1] + 1,
+dp[i-1][j-1] + (a[i-1] === b[j-1]? 0: 1)
+);
+}
+}
+return dp[m][n];
+}
+
+function detectKatakanaSimilar(text){
+var words = extractKatakana(text), hits = [];
+for(var i = 0; i < words.length; i++){
+for(var j = i + 1; j < words.length; j++){
+var a = words[i], b = words[j];
+var sameNormalized = normalizeKatakana(a.term) === normalizeKatakana(b.term);
+var distance = levenshtein(a.term, b.term);
+var minLen = Math.min(a.term.length, b.term.length);
+if(sameNormalized || (distance === 1 && minLen >= 3)){
+hits.push({a:a, b:b, distance:distance});
+}
+}
+}
+return hits;
+}
+
+function detectDict(text, dict){
+return dict.map(function(entry){
+var variants = entry.variants.map(function(v){ return termInfo(text, v);});
+var total = variants.reduce(function(sum, v){ return sum + v.count;}, 0);
+return {correct:entry.correct, correctInfo:termInfo(text, entry.correct), variants:variants, total:total};
+});
+}
+
+function analyze(text, dict){
+return {
+yure: detectPairs(text, YURE_PAIRS),
+okurigana: detectPairs(text, OKURIGANA_PAIRS),
+numbers: detectNumbers(text),
+katakana: detectKatakanaSimilar(text),
+dict: detectDict(text, dict || [])
+};
+}
+
+function fmtLines(lines){
+return lines.length? lines.join("、") + "行目": "なし";
+}
+
+function buildSummary(result){
+var lines = ["表記ゆれ・固有名詞チェック結果"];
+lines.push("■ 表記ゆれ候補（" + result.yure.length + "組）");
+result.yure.forEach(function(h){
+lines.push("・" + h.a.term + "（" + h.a.count + "件／" + fmtLines(h.a.lines) + "）／" + h.b.term + "（" + h.b.count + "件／" + fmtLines(h.b.lines) + "）");
+});
+lines.push("■ 送り仮名のゆれ候補（" + result.okurigana.length + "組）");
+result.okurigana.forEach(function(h){
+lines.push("・" + h.a.term + "（" + h.a.count + "件／" + fmtLines(h.a.lines) + "）／" + h.b.term + "（" + h.b.count + "件／" + fmtLines(h.b.lines) + "）");
+});
+var num = result.numbers;
+lines.push("■ 数字表記：漢数字 " + num.kanjiCount + "件／算用数字 " + num.arabicCount + "件" + (num.mixed? "（混在しています）": ""));
+lines.push("■ カタカナの似た表記（" + result.katakana.length + "組）");
+result.katakana.forEach(function(h){
+lines.push("・" + h.a.term + "（" + h.a.count + "件／" + fmtLines(h.a.lines) + "）／" + h.b.term + "（" + h.b.count + "件／" + fmtLines(h.b.lines) + "）");
+});
+lines.push("■ 自分の辞書（ゆれ表記の出現）");
+result.dict.forEach(function(d){
+var parts = d.variants.filter(function(v){ return v.count > 0;})
+.map(function(v){ return v.term + "（" + v.count + "件／" + fmtLines(v.lines) + "）";});
+lines.push("・正：" + d.correct + " ／ " + (parts.length? parts.join("、"): "ゆれ表記は見つかりませんでした"));
+});
+lines.push("※簡易版の検出です。誤検出・見落としがあります。置換は行っていません。");
+return lines.join("\n");
+}
+
+if(typeof module!== "undefined" && module.exports){
+module.exports = {
+YURE_PAIRS:YURE_PAIRS, OKURIGANA_PAIRS:OKURIGANA_PAIRS,
+SAMPLE_TEXT:SAMPLE_TEXT, SAMPLE_DICT:SAMPLE_DICT,
+countOccurrences:countOccurrences, linesFor:linesFor,
+detectPairs:detectPairs, detectNumbers:detectNumbers,
+extractKatakana:extractKatakana, levenshtein:levenshtein,
+detectKatakanaSimilar:detectKatakanaSimilar, detectDict:detectDict,
+analyze:analyze, buildSummary:buildSummary
+};
+}
+if(typeof document === "undefined") return;
+
+/* ---------- 画面 ---------- */
+var $ = function(id){ return document.getElementById(id);};
+var STORAGE_KEY = "shiori-notation-dict-v1";
+var dict = loadDict();
+var lastResult = null;
+
+function esc(s){
+return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function loadDict(){
+try{
+var raw = localStorage.getItem(STORAGE_KEY);
+if(raw === null) return JSON.parse(JSON.stringify(SAMPLE_DICT));
+var parsed = JSON.parse(raw);
+return sanitizeDict(parsed);
+}catch(e){
+return JSON.parse(JSON.stringify(SAMPLE_DICT));
+}
+}
+function sanitizeDict(data){
+if(!Array.isArray(data)) return [];
+return data.filter(function(e){
+return e && typeof e.correct === "string" && e.correct.trim() && Array.isArray(e.variants);
+}).map(function(e){
+return {
+correct: e.correct.trim(),
+variants: e.variants.filter(function(v){ return typeof v === "string" && v.trim();})
+.map(function(v){ return v.trim();})
+};
+}).filter(function(e){ return e.variants.length > 0;});
+}
+function saveDict(){
+try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(dict));}catch(e){}
+}
+
+var toastTimer = null;
+function toast(msg){
+var el = $("toast");
+el.textContent = msg;
+el.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ el.classList.remove("show");}, 2400);
+}
+function copyText(text, doneMsg){
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try{ document.execCommand("copy"); toast(doneMsg);}
+catch(e){ toast("コピーできませんでした。長押しで選んでください");}
+document.body.removeChild(ta);
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ toast(doneMsg);}, fallback);
+}else{ fallback();}
+}
+
+function pairHitHtml(h, sky){
+return '<li class="hit' + (sky? " sky": "") + '">' +
+'<div class="pair">' + esc(h.a.term) + '<span class="vs">／</span>' + esc(h.b.term) + '</div>' +
+'<div class="meta"><b>' + esc(h.a.term) + '</b> ' + h.a.count + '件（' + fmtLines(h.a.lines) + '）　' +
+'<b>' + esc(h.b.term) + '</b> ' + h.b.count + '件（' + fmtLines(h.b.lines) + '）</div></li>';
+}
+
+function sectionHtml(title, badgeClass, note, hitsHtml, emptyText){
+return '<div class="result-sec"><h3>' + title +
+' <span class="badge ' + badgeClass + '">' + hitsHtml.count + '</span></h3>' +
+'<p class="sec-note">' + note + '</p>' +
+(hitsHtml.html? '<ul class="hit-list">' + hitsHtml.html + '</ul>'
+: '<p class="none">' + emptyText + '</p>') + '</div>';
+}
+
+function render(){
+var text = $("body-text").value;
+lastResult = analyze(text, dict);
+var r = lastResult;
+var dictHits = r.dict.reduce(function(s, d){ return s + d.total;}, 0);
+
+$("char-note").textContent = text.length + "字／" + (text? text.split("\n").length: 0) + "行";
+
+var stats = [
+{n:r.yure.length, t:"表記ゆれ候補（組）", pink:false},
+{n:r.okurigana.length, t:"送り仮名のゆれ候補（組）", pink:true},
+{n:r.katakana.length, t:"カタカナの似た表記（組）", pink:false},
+{n:dictHits, t:"自分の辞書のゆれ表記（件）", pink:true}
+];
+$("summary-grid").innerHTML = stats.map(function(s){
+return '<div class="stat' + (s.pink? " pink": "") + '"><div class="n">' + s.n +
+'</div><div class="t">' + s.t + '</div></div>';
+}).join("");
+
+var num = r.numbers;
+var numHtml = "";
+if(num.kanjiCount > 0 || num.arabicCount > 0){
+numHtml = '<li class="hit sky"><div class="pair">' +
+(num.mixed? "漢数字と算用数字が混在しています": "数字表記は片方だけです") + '</div>' +
+'<div class="meta">漢数字 <b>' + num.kanjiCount + '件</b>（' + fmtLines(num.kanjiLines) + '）' +
+(num.kanjiExamples.length? ' 例：' + esc(num.kanjiExamples.join("、")): "") + '<br>' +
+'算用数字 <b>' + num.arabicCount + '件</b>（' + fmtLines(num.arabicLines) + '）' +
+(num.arabicExamples.length? ' 例：' + esc(num.arabicExamples.join("、")): "") + '</div></li>';
+}
+
+$("results").innerHTML =
+sectionHtml("表記ゆれ候補", "sky",
+"よくある揺れペア" + YURE_PAIRS.length + "組のうち、両方の表記が本文にあるものです。",
+{count:r.yure.length + "組", html:r.yure.map(function(h){ return pairHitHtml(h, true);}).join("")},
+"両方の表記がそろった候補は見つかりませんでした。") +
+sectionHtml("送り仮名のゆれ候補", "pink",
+"同じ言葉で送り仮名の付け方が違うペア" + OKURIGANA_PAIRS.length + "組を調べています。",
+{count:r.okurigana.length + "組", html:r.okurigana.map(function(h){ return pairHitHtml(h, false);}).join("")},
+"両方の表記がそろった候補は見つかりませんでした。") +
+sectionHtml("数字表記", "sky",
+"「三人」と「2人」のような、漢数字と算用数字の混在を見ます。場面で使い分ける場合は、そのままで大丈夫です。",
+{count:num.mixed? "混在あり": "混在なし", html:numHtml},
+"数字表記は見つかりませんでした。") +
+sectionHtml("カタカナの似た表記", "pink",
+"長音（ー）や小書き文字の違いなどで似ているカタカナ語のペアです。別の言葉同士を拾うこともあります。",
+{count:r.katakana.length + "組", html:r.katakana.map(function(h){ return pairHitHtml(h, false);}).join("")},
+"似た表記のペアは見つかりませんでした。");
+
+renderDict(r);
+}
+
+function renderDict(r){
+var list = $("dict-list");
+list.innerHTML = "";
+$("dict-empty").hidden = dict.length > 0;
+dict.forEach(function(entry, i){
+var d = r.dict[i];
+var li = document.createElement("li");
+li.className = "dict-item";
+var found = d.variants.filter(function(v){ return v.count > 0;});
+var meta = found.length
+? found.map(function(v){
+return '<b>' + esc(v.term) + '</b> ' + v.count + '件（' + fmtLines(v.lines) + '）';
+}).join("　")
+: "ゆれ表記は本文に見つかりませんでした";
+li.innerHTML =
+'<div class="txt"><div class="pair">正：' + esc(entry.correct) +
+'　<span class="vs">←</span>　ゆれ：' + esc(entry.variants.join("、")) + '</div>' +
+'<div class="meta">' + meta + '／正しい表記は ' + d.correctInfo.count + '件</div></div>' +
+'<button type="button" class="btn small">削除</button>';
+li.querySelector("button").addEventListener("click", function(){
+dict.splice(i, 1);
+saveDict();
+render();
+toast("辞書から削除しました");
+});
+list.appendChild(li);
+});
+}
+
+/* ---------- イベント ---------- */
+var debounce = null;
+$("body-text").addEventListener("input", function(){
+clearTimeout(debounce);
+debounce = setTimeout(render, 250);
+});
+$("check-btn").addEventListener("click", function(){ render(); toast("チェックしました");});
+$("sample-btn").addEventListener("click", function(){
+$("body-text").value = SAMPLE_TEXT;
+render();
+toast("サンプル文に戻しました");
+});
+$("clear-btn").addEventListener("click", function(){
+$("body-text").value = "";
+render();
+$("body-text").focus();
+});
+$("copy-summary").addEventListener("click", function(){
+if(!lastResult) render();
+copyText(buildSummary(lastResult), "結果サマリーをコピーしました");
+});
+
+$("dict-form").addEventListener("submit", function(e){
+e.preventDefault();
+var correct = $("dict-correct").value.trim();
+var variants = $("dict-variants").value.split(/[,、，]/)
+.map(function(v){ return v.trim();}).filter(Boolean);
+if(!correct ||!variants.length){
+toast("正しい表記とゆれ表記を入れてください");
+return;
+}
+dict.push({correct:correct, variants:variants});
+saveDict();
+$("dict-correct").value = "";
+$("dict-variants").value = "";
+render();
+toast("辞書に追加しました");
+});
+
+$("dict-export").addEventListener("click", function(){
+var blob = new Blob([JSON.stringify(dict, null, 2)], {type:"application/json;charset=utf-8"});
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "表記ゆれ辞書.json";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function(){ URL.revokeObjectURL(a.href);}, 1000);
+toast("辞書JSONを書き出しました");
+});
+$("dict-copy-json").addEventListener("click", function(){
+copyText(JSON.stringify(dict, null, 2), "辞書JSONをコピーしました");
+});
+$("dict-import-file").addEventListener("change", function(e){
+var file = e.target.files && e.target.files[0];
+if(!file) return;
+var reader = new FileReader();
+reader.onload = function(){
+try{
+var parsed = sanitizeDict(JSON.parse(String(reader.result)));
+if(!parsed.length) throw new Error("empty");
+dict = parsed;
+saveDict();
+render();
+toast("辞書を読み込みました（" + dict.length + "件）");
+}catch(err){
+toast("読み込めませんでした。書き出したJSONを選んでください");
+}
+e.target.value = "";
+};
+reader.readAsText(file);
+});
+
+/* ---------- 初期表示：サンプルで結果が見える状態 ---------- */
+$("body-text").value = SAMPLE_TEXT;
+render();
+})();
+</script>
+</body>
+</html>
