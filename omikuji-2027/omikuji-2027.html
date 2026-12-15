@@ -1,0 +1,140 @@
+<!-- 更新：2026/12/16 05:58 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="2027年の創作運、最初の1手、ラッキー道具が分かる無料おみくじ。凶なし、登録不要。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>2027年 創作おみくじ｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--gold:#c99a2e;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button,input{font:inherit}
+button{cursor:pointer;min-height:48px}
+.wrap{max-width:820px;margin:0 auto;padding:20px 18px 56px}
+.brand{font-family:"Yomogi",cursive;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(2rem,7vw,3.2rem);line-height:1.25;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{color:var(--soft);max-width:42em}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8;padding:22px;margin-top:24px}
+.notice{font-size:.92rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+label{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin:14px 0 6px}
+input[type=text]{width:100%;padding:11px 13px;border:2px solid #d9e6ec;border-radius:14px;background:#fff;color:var(--ink)}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;margin:6px 6px 0 0}
+.btn.main{background:var(--pink);border-color:#b84f72;color:#fff}
+.btn.sky{background:var(--sky);border-color:#3d7d99;color:#fff}
+.result{border:3px solid var(--gold);background:linear-gradient(180deg,#fffdf7,#fff8ec);border-radius:28px;padding:24px;text-align:center;margin-top:22px}
+.fortune{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(2.4rem,10vw,4rem);line-height:1.15;color:#8f3d5c;margin:8px 0}
+.title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.35rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;text-align:left}
+.box{background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px}
+.box strong{font-family:"Zen Maru Gothic",sans-serif}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.share-actions .btn{flex:1 1 42%;margin:0}
+.share-fallback textarea{width:100%;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit}
+a{color:#3d7d99}
+footer{color:var(--soft);font-size:.9rem;margin-top:32px}
+@media(max-width:640px){.panel{padding:16px}.grid{grid-template-columns:1fr}.share-actions .btn{flex-basis:100%}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p><a href="../">← ほんおくの棚へ戻る</a></p>
+<span class="brand">しおり｜本棚の奥の事件簿</span>
+<h1>2027年 <span class="hl">創作おみくじ</span></h1>
+<p class="lead">今年の創作運と、最初の1手、ラッキー道具を引けます。凶はありません。名前を入れると、同じ名前では同じ結果になります。友達と見比べる用にどうぞ。</p>
+<p class="notice">娯楽のおみくじです。結果は12種を同じ確率で引く、このページだけの決め方です。実在の神社や占いの割合ではありません。入力は送信されません。</p>
+
+<section class="panel">
+<label for="name">名前やペンネーム（任意）</label>
+<input type="text" id="name" maxlength="40" placeholder="入れなくても引けます">
+<button class="btn main" id="draw" type="button">おみくじを引く</button>
+<button class="btn" id="random" type="button">名前なしで引き直す</button>
+<div id="result" hidden></div>
+</section>
+
+<section class="panel">
+<h2>結果のあとに</h2>
+<p>
+<a href="../year-review-diagnosis/">今年の創作ふりかえり診断</a>／
+<a href="../today-quest/">今日の創作クエスト</a>／
+<a href="../daily-fortune/">今日の創作占い</a>／
+<a href="https://note.com/shiori_hondana/n/n949065e12875">診断結果の読み解きガイド（有料note・500円）</a>／
+<a href="../">ほかの診断・ツールを見る →</a>
+</p>
+</section>
+
+<footer>しおり｜本棚の奥の事件簿　#ほんおく事件簿<br>結果は、このブラウザの中だけに「やったよ」として記録されます。</footer>
+</main>
+<script>
+const results=[
+{fortune:'大吉',title:'種が芽を出す年',text:'小さく出したものが、思わぬ場所で見つかる年です。完成度より、まず置く場所を決めることが効きます。',first:'公開先を1つ決めて、題名だけ先に置く',item:'締切逆算ミニ',quest:'5分で、今年いちばん出したい作品の題名を書く',tool:'../deadline-calc/',toolName:'締切逆算ミニ'},
+{fortune:'大吉',title:'本棚が味方する年',text:'積読や過去作の中に、次の作品の材料が眠っています。新しく集めるより、棚を一巡する方が早い年です。',first:'本棚を15分だけ見て、今年の一冊を決める',item:'本棚の年末棚卸し＋積読シート',quest:'棚から1冊取り出して、好きな場面を3行メモする',tool:'../bookshelf-stocktake/',toolName:'本棚の年末棚卸し＋積読シート'},
+{fortune:'中吉',title:'下書きが育つ年',text:'書きかけを直すより、続きを1場面足す方が進む年です。直したい所はメモへ逃がして大丈夫です。',first:'最後の場面の次に、会話を3往復だけ書く',item:'あらすじ3行メーカー',quest:'書きかけ作品の最後の1行を開く',tool:'../synopsis-maker/',toolName:'あらすじ3行メーカー'},
+{fortune:'中吉',title:'相棒が見つかる年',text:'一人で抱えるより、感想や作業の相棒に小さく見せる方が進む年です。全部見せなくても大丈夫です。',first:'読み手に聞きたいことを1つだけ決める',item:'感想整理・読み手への質問メーカー',quest:'誰に何を聞くか、1行で書く',tool:'../feedback-questions/',toolName:'感想整理・読み手への質問メーカー'},
+{fortune:'中吉',title:'道具がそろう年',text:'やり方を増やすより、手元の道具を1つ決めて使い切る年です。保存場所をそろえると、探す時間が減ります。',first:'作品ファイルの置き場所を1つに決める',item:'創作道具タイプ診断',quest:'よく使う道具を3つだけ書き出す',tool:'../tool-diagnosis/',toolName:'創作道具タイプ診断'},
+{fortune:'小吉',title:'小さな一歩の年',text:'大きな目標より、5分で終わる一歩を積む年です。終わった印を残すと、次が軽くなります。',first:'今日のクエストを1つだけやる',item:'今日の創作クエスト',quest:'タイマーを5分にセットして、題名候補を3つ書く',tool:'../today-quest/',toolName:'今日の創作クエスト'},
+{fortune:'小吉',title:'言葉が整う年',text:'表記や口調をそろえるほど、作品の顔が見えてくる年です。全部直さず、目立つ所からで大丈夫です。',first:'登場人物の呼び方を1人分そろえる',item:'表記ゆれ・固有名詞チェッカー',quest:'主人公の名前の表記を検索する',tool:'../notation-check/',toolName:'表記ゆれ・固有名詞チェッカー'},
+{fortune:'小吉',title:'告知が届く年',text:'同じ告知を繰り返すより、角度を変えた一文が届く年です。悩み、場面、制作過程のどれか1つで大丈夫です。',first:'作品の悩みを1文で書く',item:'媒体別 告知文変換メーカー',quest:'過去作の好きな場面を1つ選ぶ',tool:'../announce-convert/',toolName:'媒体別 告知文変換メーカー'},
+{fortune:'吉',title:'休ませて伸びる年',text:'休むことも制作の一部になる年です。止まっている間に、次に開く場所だけ決めておくと戻りやすくなります。',first:'次に開く場所を1行メモして閉じる',item:'今年の創作ふりかえり診断',quest:'今年やったことを名前で3つ書く',tool:'../year-review-diagnosis/',toolName:'今年の創作ふりかえり診断'},
+{fortune:'吉',title:'締切と仲よくなる年',text:'締切を敵にせず、申込、入稿、告知を分ける年です。先に決めるのは申込だけで大丈夫です。',first:'春イベントの申込締切を1つ確認する',item:'春イベント申込＋公募締切カレンダー',quest:'気になるイベントの公式案内を開く',tool:'../spring-calendar/',toolName:'春イベント申込＋公募締切カレンダー'},
+{fortune:'末吉',title:'記録が守る年',text:'工程や素材の出どころを残すほど、後で迷わない年です。記録は短くて大丈夫です。',first:'今日使った道具と工程を1行残す',item:'AI利用工程ログ＆申告文メーカー',quest:'作品名と使った工程を書く',tool:'../ai-log-maker/',toolName:'AI利用工程ログ＆申告文メーカー'},
+{fortune:'末吉',title:'棚卸しで軽くなる年',text:'在庫、積読、書きかけを数えると、次にやることが1つ見える年です。全部片づけなくても大丈夫です。',first:'残っているものを1種類だけ数える',item:'年末同人棚卸し＋BOOTH集計チェック',quest:'机の上の本を5冊だけ数える',tool:'../doujin-stocktake/',toolName:'年末同人棚卸し＋BOOTH集計チェック'}
+];
+let current=null;
+function hashText(s){
+let h=2166136261;
+for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+return Math.abs(h);
+}
+function shareText(){
+if(!current)return '';
+return '2027年 創作おみくじの結果は「'+current.fortune+'・'+current.title+'」でした。最初の1手は「'+current.first+'」。あなたはどれ？\nhttps://shiori-ho.github.io/omikuji-2027/\n#ほんおく事件簿 #創作おみくじ';
+}
+function showFallback(){
+const box=document.getElementById('share-fallback');
+if(!box)return;
+box.hidden=false;
+const ta=box.querySelector('textarea');
+ta.value=shareText();ta.focus();ta.select();
+}
+async function copyText(){
+try{await navigator.clipboard.writeText(shareText());alert('コピーしました')}catch(e){showFallback()}
+}
+function draw(useName){
+const name=document.getElementById('name').value.trim();
+const seed=useName&&name ? '2027:'+name : '2027:'+Date.now()+':'+Math.random();
+current=results[hashText(seed)%results.length];
+const box=document.getElementById('result');
+box.hidden=false;
+box.innerHTML='<div class="result"><div>✓ やったよ</div><div class="fortune"></div><div class="title"></div><p class="text"></p><div class="grid"><div class="box"><strong>最初の1手</strong><br><span class="first"></span></div><div class="box"><strong>ラッキー道具</strong><br><a class="tool"></a></div><div class="box"><strong>小さなクエスト</strong><br><span class="quest"></span></div><div class="box"><strong>出現の決め方</strong><br>12種を同じ確率で引いています。この結果は12分の1です。</div></div><div class="share-actions"><a class="btn main" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button><button type="button" class="btn" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div></div>';
+box.querySelector('.fortune').textContent=current.fortune;
+box.querySelector('.title').textContent=current.title;
+box.querySelector('.text').textContent=current.text;
+box.querySelector('.first').textContent=current.first;
+box.querySelector('.quest').textContent=current.quest;
+const tool=box.querySelector('.tool');
+tool.href=current.tool;
+tool.textContent=current.toolName;
+try{localStorage.setItem('shiori-done-omikuji-2027',JSON.stringify({result:current.fortune+'・'+current.title,date:new Date().toISOString().slice(0,10)}))}catch(e){}
+document.getElementById('share-x').addEventListener('click',e=>{e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())});
+document.getElementById('share-bsky').addEventListener('click',e=>{e.currentTarget.href='https://bsky.app/intent/compose?text='+encodeURIComponent(shareText())});
+document.getElementById('share-other').addEventListener('click',()=>{
+if(navigator.share){navigator.share({text:shareText()}).catch(e=>{if(e&&e.name==='AbortError')return;copyText()})}
+else copyText();
+});
+document.getElementById('share-copy').addEventListener('click',copyText);
+box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('draw').addEventListener('click',()=>draw(true));
+document.getElementById('random').addEventListener('click',()=>draw(false));
+</script>
+</body>
+</html>
