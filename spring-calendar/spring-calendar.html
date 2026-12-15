@@ -1,0 +1,165 @@
+<!-- 更新：2026/12/16 05:58 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="2027年春イベントの申込締切と、公募前の確認をまとめた無料カレンダー。公式確認日と終了表示つき。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>春イベント申込＋公募締切カレンダー｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:48px}
+.wrap{max-width:900px;margin:0 auto;padding:20px 18px 56px}
+.brand{font-family:"Yomogi",cursive;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{color:var(--soft);max-width:44em}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8;padding:22px;margin-top:24px}
+.notice{font-size:.92rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+h2{font-family:"Zen Maru Gothic",sans-serif;margin:4px 0 10px}
+.event{background:#fff;border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.event.done{opacity:.62}
+.event h3{font-family:"Zen Maru Gothic",sans-serif;margin:0 0 6px;font-size:1.18rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pill{display:inline-block;border-radius:999px;padding:2px 11px;font-size:.86rem;font-weight:700;background:var(--sky-soft);color:#35677e}
+.pill.pink{background:var(--pink-soft);color:#8f3d5c}
+.pill.done{background:#ece7dd;color:#6b7a88}
+a{color:#3d7d99}
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e8dcc8;border-radius:14px;padding:11px 14px;margin:9px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:3px;flex:none}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;margin:6px 6px 0 0}
+.btn.main{background:var(--pink);border-color:#b84f72;color:#fff}
+.btn.sky{background:var(--sky);border-color:#3d7d99;color:#fff}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.share-actions .btn{flex:1 1 42%;margin:0}
+.share-fallback textarea{width:100%;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit}
+.total{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;background:var(--pink-soft);border-radius:14px;padding:12px 16px;margin-top:14px}
+footer{color:var(--soft);font-size:.9rem;margin-top:32px}
+@media(max-width:640px){.panel{padding:16px}.share-actions .btn{flex-basis:100%}}
+@media print{button,.noprint{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p><a href="../">← ほんおくの棚へ戻る</a></p>
+<span class="brand">しおり｜本棚の奥の事件簿</span>
+<h1>春イベント申込＋<span class="hl">公募締切カレンダー</span></h1>
+<p class="lead">開催日より先に来る、申込締切だけを集めた季節版です。申込を決めることと、原稿を完成させることは分けて考えられます。</p>
+<p class="notice">公式確認日：2026年12月16日。日程・時刻・参加条件は変わることがあります。申し込む前に、各項目の確認先で最新の公式案内を必ず見てください。締切を過ぎた項目は「終了」と表示します。</p>
+
+<section class="panel">
+<h2>申込締切の順</h2>
+<div id="events"></div>
+</section>
+
+<section class="panel">
+<h2>申し込む前のチェック</h2>
+<label class="check"><input type="checkbox" class="chk">公式案内で、締切日と時刻、郵送必着かどうかを確認した</label>
+<label class="check"><input type="checkbox" class="chk">参加条件、頒布できる作品、生成AI作品の扱いを確認した</label>
+<label class="check"><input type="checkbox" class="chk">参加費、支払い方法、支払い期限を確認した</label>
+<label class="check"><input type="checkbox" class="chk">申込後に変更できる項目と、変更できない項目を確認した</label>
+<label class="check"><input type="checkbox" class="chk">入稿・印刷・搬入から逆算して、原稿の締切を別に決めた</label>
+<label class="check"><input type="checkbox" class="chk">申込完了メールや受付番号を保存した</label>
+<div class="total" id="chkTotal">チェック：0 / 6</div>
+</section>
+
+<section class="panel">
+<h2>2027年1〜2月の公募を見る順</h2>
+<p>賞ごとに、分量、完結必須かどうか、未発表の範囲、生成AIの扱いと申告場所、権利の扱いが違います。一覧の転載ではなく、公式要項で次の順に確認するための入口です。</p>
+<label class="check"><input type="checkbox" class="chk2">締切日と時刻、提出方法を確認した</label>
+<label class="check"><input type="checkbox" class="chk2">文字数、完結必須かどうか、部門を確認した</label>
+<label class="check"><input type="checkbox" class="chk2">生成AI利用の可否と、申告する場所を確認した</label>
+<label class="check"><input type="checkbox" class="chk2">未発表の範囲と、他コンテストとの重複応募を確認した</label>
+<label class="check"><input type="checkbox" class="chk2">受賞時の権利、契約、元データ保存を確認した</label>
+<div class="total" id="chk2Total">チェック：0 / 5</div>
+<p>
+<a href="../submission-check/">公募フォーマット換算＆応募前チェック</a>／
+<a href="../ai-log-maker/">AI利用工程ログ＆申告文メーカー</a>／
+<a href="../deadline-calc/">締切逆算ミニ</a>／
+<a href="../colophon-check/">奥付・入稿前チェックメーカー</a>／
+<a href="../announce-convert/">媒体別 告知文変換メーカー</a>
+</p>
+</section>
+
+<section class="panel">
+<h2>このページをシェア</h2>
+<p>申込締切を忘れそうな人へ、そのまま送れます。</p>
+<div class="share-actions">
+<a class="btn main" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a>
+<a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a>
+<button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button>
+<button type="button" class="btn" id="share-copy">結果をコピーする</button>
+</div>
+<div class="share-fallback" id="share-fallback" hidden>
+<p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p>
+<textarea readonly aria-label="シェア文"></textarea>
+</div>
+<p><a href="../">ほかの診断・ツールを見る →</a></p>
+</section>
+
+<footer>しおり｜本棚の奥の事件簿　#ほんおく事件簿<br>このページは申込の代行や、参加・受賞の保証をするものではありません。</footer>
+</main>
+<script>
+const events=[
+{name:'COMITIA159',deadline:'2026-12-18T18:00:00+09:00',deadlineLabel:'2026年12月18日 18時まで（郵送は同日必着）',event:'2027年3月14日・東京ビッグサイト西1・2・3・4ホール',note:'オリジナルオンリー。オンラインと郵送で締切の意味が違うので、公式案内で確認してください。',url:'https://bsky.app/profile/comitia.co.jp/post/3n352un3nd22o',source:'公式発信'},
+{name:'九州コミティア11',deadline:'2027-01-12T18:00:00+09:00',deadlineLabel:'2027年1月12日 18時まで',event:'2027年3月28日開催',note:'申込不備は落選対象になる場合があります。公式案内の入力項目を先に見てください。',url:'https://www.q-comitia.com/event/11_2027/entry',source:'公式案内'},
+{name:'文学フリマ香川4',deadline:'2027-02-01T23:59:59+09:00',deadlineLabel:'2027年2月1日まで',event:'2027年4月11日・高松シンボルタワー展示場ほか',note:'締切時刻と出店条件は、申込前に文学フリマ公式で再確認してください。',url:'https://dounats.com/event/comiket-comitia-bunfree-zinefest2027/',source:'二次一覧で確認'},
+{name:'北海道COMITIA25',deadline:'2027-02-08T23:59:59+09:00',deadlineLabel:'2027年2月8日まで',event:'2027年4月18日・札幌コンベンションセンター',note:'締切時刻と申込方法は、申込前に公式案内で再確認してください。',url:'https://dounats.com/event/comiket-comitia-bunfree-zinefest2027/',source:'二次一覧で確認'},
+{name:'文学フリマ東京44',deadline:'2027-02-08T23:59:00+09:00',deadlineLabel:'2027年2月8日 23時59分まで',event:'2027年5月23日・東京ビッグサイト南1-4ホール',note:'先着枠と抽選枠で支払い期限が分かれる場合があります。公式ページで確認してください。',url:'https://c.bunfree.net/event/tokyo44',source:'公式ページ'}
+];
+const box=document.getElementById('events');
+const now=new Date();
+events.forEach(ev=>{
+const d=new Date(ev.deadline);
+const done=now>d;
+const days=Math.ceil((d-now)/86400000);
+const el=document.createElement('article');
+el.className='event'+(done?' done':'');
+el.innerHTML='<h3></h3><div class="meta"><span class="pill '+(done?'done':'pink')+'"></span><span class="pill"></span><span class="pill"></span></div><p class="event-line"></p><p class="note"></p><p><a target="_blank" rel="noopener">確認先を開く</a></p>';
+el.querySelector('h3').textContent=ev.name;
+el.querySelectorAll('.pill')[0].textContent=done?'終了':'申込締切まで あと'+days+'日';
+el.querySelectorAll('.pill')[1].textContent='締切：'+ev.deadlineLabel;
+el.querySelectorAll('.pill')[2].textContent=ev.source+'・2026年12月16日確認';
+el.querySelector('.event-line').textContent='開催：'+ev.event;
+el.querySelector('.note').textContent=ev.note;
+el.querySelector('a').href=ev.url;
+box.appendChild(el);
+});
+function bindChecks(cls,id,total){
+const update=()=>{
+const done=document.querySelectorAll('.'+cls+':checked').length;
+document.getElementById(id).textContent='チェック：'+done+' / '+total;
+};
+document.querySelectorAll('.'+cls).forEach(c=>c.addEventListener('change',update));
+update();
+}
+bindChecks('chk','chkTotal',6);
+bindChecks('chk2','chk2Total',5);
+const shareText='春イベントの申込締切、開催日より先に来ます。公式確認日と終了表示つきでまとめました。\nhttps://shiori-ho.github.io/spring-calendar/\n#ほんおく事件簿 #同人イベント';
+function showFallback(){
+const box=document.getElementById('share-fallback');
+box.hidden=false;
+const ta=box.querySelector('textarea');
+ta.value=shareText;ta.focus();ta.select();
+}
+async function copyText(){
+try{await navigator.clipboard.writeText(shareText);alert('コピーしました')}catch(e){showFallback()}
+}
+document.getElementById('share-x').addEventListener('click',e=>{e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText)});
+document.getElementById('share-bsky').addEventListener('click',e=>{e.currentTarget.href='https://bsky.app/intent/compose?text='+encodeURIComponent(shareText)});
+document.getElementById('share-other').addEventListener('click',()=>{
+if(navigator.share){navigator.share({text:shareText}).catch(e=>{if(e&&e.name==='AbortError')return;copyText()})}
+else copyText();
+});
+document.getElementById('share-copy').addEventListener('click',copyText);
+</script>
+</body>
+</html>
