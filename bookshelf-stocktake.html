@@ -1,0 +1,115 @@
+<!-- 更新：2026/12/15 21:16 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="15分で本棚を棚卸しして、積読と今年の一冊を整理する無料シート。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>本棚の年末棚卸し＋積読シート｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:48px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+.brand{font-family:"Yomogi",cursive;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.9rem,6vw,3rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em.1em}
+.lead{color:var(--soft);max-width:40em}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8;padding:22px;margin-top:24px}
+.notice{font-size:.9rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+label{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin:16px 0 6px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:11px 13px;border:2px solid #d9e6ec;border-radius:14px;background:#fff;color:var(--ink)}
+textarea{min-height:96px}
+.check{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e8dcc8;border-radius:14px;padding:11px 14px;margin:9px 0;cursor:pointer}
+.check input{width:22px;height:22px;margin-top:3px;flex:none}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions.btn{flex:1 1 42%}
+.out{white-space:pre-wrap;background:#fff;border:2px dashed #a8d4e8;border-radius:16px;padding:16px;margin-top:18px}
+.entrance-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:2px dashed #7fb6cc;border-radius:999px;background:rgba(255,255,255,.85);color:#3d4a57;text-decoration:none;font-weight:700}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer a{color:#2f637c;font-weight:700}
+@media print{.actions,.entrance-back,footer{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="entrance-back"><a class="entrance-link" href="https://shiori-ho.github.io/">← ほんおくの棚へ戻る</a></div>
+<p><span class="brand">しおり</span> <span class="brand pink">本棚の奥の事件簿</span></p>
+
+<h1>本棚の年末棚卸し<br><span class="hl">＋積読シート</span></h1>
+<p class="lead">タイマーを15分にセットして、本棚を一巡するだけ。今年読んだ本、積読、来年読みたい本を整理して、今年の一冊を選びます。</p>
+</header>
+<section class="panel">
+<p class="notice">入力はこの画面の中だけで使い、外部に送信されません。終わったら印刷するか、結果をコピーして手帳やメモに貼れます。</p>
+<label for="timer">15分タイマー</label>
+<div class="actions"><button type="button" class="btn sky" id="start">15分タイマーを始める</button><button type="button" class="btn pink" id="reset">止める</button></div>
+<p id="clock" style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:1.6rem;text-align:center">15:00</p>
+<label>棚卸しチェック（当てはまるものに印）</label>
+<div id="checks"></div>
+<label for="read">今年読んだ本（1行に1冊）</label>
+<textarea id="read" placeholder="題名を書く"></textarea>
+<label for="tsundoku">積読の本（1行に1冊）</label>
+<textarea id="tsundoku" placeholder="買ったけれど、まだ読んでいない本"></textarea>
+<label for="want">来年読みたい本（1行に1冊）</label>
+<textarea id="want" placeholder="来年の候補"></textarea>
+<label for="best">今年の一冊</label>
+<input type="text" id="best" placeholder="今年いちばん残った一冊">
+<label for="why">その理由を一言</label>
+<input type="text" id="why" placeholder="どんな所が残った？">
+<div class="actions">
+<button type="button" class="btn pink" onclick="make()">棚卸しシートを作る</button>
+<button type="button" class="btn sky" onclick="window.print()">印刷する</button>
+</div>
+<div class="out" id="out" hidden></div>
+<div class="actions" id="after" hidden>
+<button type="button" class="btn sky" onclick="copyOut('out')">結果をコピーする</button>
+<button type="button" class="btn pink" onclick="shareResult()">結果をシェアする</button>
+</div>
+</section>
+<script>
+var ITEMS=["本棚を左から右へ一巡した","今年買った本を数えた","積読の山を1か所に集めた","手放す本を3冊選んだ","来年読みたい本を3冊選んだ","今年の一冊を決めた"];
+document.getElementById("checks").innerHTML=ITEMS.map(function(t,i){return '<label class="check"><input type="checkbox" id="c'+i+'"><span>'+t+'</span></label>';}).join("");
+var timer=null,left=900;
+function show(){var m=Math.floor(left/60),s=left%60;document.getElementById("clock").textContent=m+":"+(s<10?"0":"")+s;}
+document.getElementById("start").onclick=function(){if(timer)return;timer=setInterval(function(){left--;show();if(left<=0){clearInterval(timer);timer=null;alert("15分たったよ。おつかれさま");}},1000);};
+document.getElementById("reset").onclick=function(){clearInterval(timer);timer=null;left=900;show();};
+function lines(id){return document.getElementById(id).value.split("\n").map(function(x){return x.trim();}).filter(Boolean);}
+function make(){
+var done=ITEMS.filter(function(_,i){return document.getElementById("c"+i).checked;}).length;
+var read=lines("read"),tsu=lines("tsundoku"),want=lines("want");
+var best=document.getElementById("best").value.trim(),why=document.getElementById("why").value.trim();
+var text="\nチェック "+done+" / "+ITEMS.length+"\n今年読んだ本 "+read.length+"冊\n積読 "+tsu.length+"冊\n来年読みたい本 "+want.length+"冊";
+if(best)text+="\n今年の一冊："+best+(why?"（"+why+"）":"");
+if(tsu.length)text+="\n\n積読リスト\n"+tsu.map(function(x){return "・"+x;}).join("\n");
+if(want.length)text+="\n\n来年読みたい本\n"+want.map(function(x){return "・"+x;}).join("\n");
+var out=document.getElementById("out");out.textContent=text;out.hidden=false;document.getElementById("after").hidden=false;
+}
+function shareResult(){
+var best=document.getElementById("best").value.trim();
+var t="本棚の年末棚卸しをしました。"+(best?"今年の一冊は『"+best+"』。":"")+"あなたも15分だけ棚卸ししてみる？ https://shiori-ho.github.io/bookshelf-stocktake/ #ほんおく事件簿 #積読";
+shareText(t);
+}
+</script>
+<footer>
+<p>道具の選び方に迷ったら、<a href="https://note.com/shiori_hondana/n/nac382a115b5c">note「商品選びガイド」</a>もどうぞ。まずは<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」（¥0）</a>から試せます。</p>
+<div class="entrance-more"><a class="entrance-link" href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></div>
+</footer>
+</div>
+<script>
+function shareText(t){if(navigator.share){navigator.share({text:t}).catch(function(){});}else if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert("コピーしました");});}}
+function copyOut(id){var el=document.getElementById(id);if(navigator.clipboard){navigator.clipboard.writeText(el.textContent).then(function(){alert("コピーしました");});}}
+</script>
+</body>
+</html>
