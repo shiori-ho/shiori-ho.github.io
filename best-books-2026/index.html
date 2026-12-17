@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/17 09:40 -->
+<!-- 更新：2026/12/17 09:43 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -114,7 +114,7 @@ function draw(){
   if(!list.length){alert('本の題名を1冊以上入れてください。');return false;}
   const tall=document.getElementById('size').value==='tall';
   const c=document.getElementById('card');
-  c.width=tall?1080:1200;c.height=tall?1350:675;
+  c.width=tall?1080:1200;c.height=tall?1350:800;
   const ctx=c.getContext('2d');
   ctx.fillStyle='#fff8ec';ctx.fillRect(0,0,c.width,c.height);
   ctx.fillStyle='#f3e3c2';
@@ -133,15 +133,15 @@ function draw(){
   const sub=[name?name+'の3冊':'',count?'今年は'+count+'冊':''].filter(Boolean).join('　');
   if(sub)ctx.fillText(sub,pad,tall?218:190);
   let y=tall?300:252;
-  const gap=tall?300:118;
+  const gap=tall?300:152;
   list.forEach((b,i)=>{
     ctx.fillStyle=i===0?'#e07a9b':'#5aa9c9';
     ctx.beginPath();ctx.arc(pad+34,y+34,tall?38:30,0,7);ctx.fill();
     ctx.fillStyle='#fff';ctx.font='900 '+(tall?42:34)+'px "Zen Maru Gothic",sans-serif';
     ctx.textAlign='center';ctx.fillText(String(i+1),pad+34,y+(tall?12:14));ctx.textAlign='left';
     ctx.fillStyle='#3d4a57';ctx.font='900 '+(tall?50:40)+'px "Zen Maru Gothic",sans-serif';
-    wrap(ctx,b.title,pad+100,y,c.width-pad*2-110,tall?62:50,2);
-    let yy=y+(tall?132:104);
+    wrap(ctx,b.title,pad+100,y,c.width-pad*2-110,tall?62:50,tall?2:1);
+    let yy=y+(tall?132:58);
     if(b.author){ctx.font='500 '+(tall?32:27)+'px "Noto Sans JP",sans-serif';ctx.fillStyle='#6b7a88';ctx.fillText(b.author,pad+100,yy);yy+=tall?48:40;}
     if(b.comment){ctx.font='500 '+(tall?34:28)+'px "Noto Sans JP",sans-serif';ctx.fillStyle='#3d4a57';wrap(ctx,b.comment,pad+100,yy,c.width-pad*2-110,tall?48:40,2);}
     y+=gap;
