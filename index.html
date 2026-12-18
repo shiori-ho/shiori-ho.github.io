@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/18 10:05 -->
+<!-- 更新：2026/12/18 19:24 -->
 <!doctype html>
 <html lang="ja" translate="no">
 <head>
@@ -97,211 +97,273 @@ footer a{ color:#2f637c; }
 .card.premium{border-top-color:#c99a2e}
 .card .tag{letter-spacing:.04em}
 </style>
+<style data-entrance-filter-moment="20261218">
+/* 一場面ヒーロー＋絞り込み：要素を並べず、手が止まった瞬間を近距離で見せる */
+.hero{display:grid;grid-template-columns:1.25fr .85fr;gap:8px 22px;align-items:center;margin:6px 0 20px}
+.hero .lead{margin-bottom:10px}
+.hero-moment{margin:0;color:#8f3d5c;font-family:"Yomogi",cursive;font-size:1rem}
+.hero-scene{width:100%;height:auto;max-width:330px;justify-self:center}
+@media (max-width:640px){.hero{grid-template-columns:1fr}.hero-scene{max-width:260px;order:-1;margin-top:4px}}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.filter-btn{font:inherit;cursor:pointer;min-height:52px;min-width:44px;padding:8px 16px;text-align:left;
+  background:var(--paper);color:var(--ink);border:2px solid var(--line);
+  border-radius:20px 24px 18px 26px/24px 18px 26px 20px;box-shadow:0 2px 0 #efe2c8}
+.filter-btn:hover{transform:translateY(-1px)}
+.filter-btn:focus-visible,.done-clear:focus-visible,.card:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.filter-btn.is-active{background:var(--sky-soft);border-color:var(--sky);color:#23485c}
+.filter-name{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;line-height:1.35}
+.filter-moment{display:block;font-size:.76rem;color:var(--ink-soft);line-height:1.4}
+.filter-count{display:inline-block;margin-top:2px;font-size:.76rem;font-weight:700;color:#8f3d5c;background:var(--pink-soft);border-radius:999px;padding:0 9px;line-height:1.7}
+.filter-status{margin:0 0 14px;color:var(--ink-soft);font-size:.9rem;font-weight:700}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;right:22px;width:16px;height:34px;
+  background:var(--pink);opacity:.75;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.card[data-category="premium"]::before{background:#c99a2e;opacity:.9}
+.card[data-category="tool"]::before{background:var(--sky)}
+.card[data-category="fortune"]::before{background:#b07a3f}
+.card[hidden]{display:none}
+.done-clear{min-height:44px;padding:6px 16px}
+@media (prefers-reduced-motion:reduce){.card,.filter-btn{transition:none}.card:hover,.filter-btn:hover{transform:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
   <span class="brand">しおり｜本棚の奥の事件簿</span>
-  <h1>創作する人のための、<span class="hl">小さな道具箱</span></h1>
-  <p class="lead">小説・シナリオ・同人・イベント・公募・販売で困る場面の、無料で触れる道具を置いています。入力した内容は外部に送信されません。</p>
+  <section class="hero" aria-label="しおりの道具箱について">
+    <div class="hero-copy">
+      <h1>原稿を開いて、<br><span class="hl">手が止まった夜に。</span></h1>
+      <p class="lead">一行の前で止まったとき、次の一手だけが見えれば進めます。しおりの小さな道具箱は、その瞬間のための診断と無料ツール置き場です。入力した内容は外部に送信されません。</p>
+      <p class="hero-moment">机の明かりの下、開いた原稿としおり一枚。まずは気になる棚からどうぞ。しおり、挟んでおきました🔖</p>
+    </div>
+    <svg class="hero-scene" viewBox="0 0 320 220" role="img" aria-label="机の明かりの下で開いた原稿にしおりが挟まっている絵">
+      <defs>
+        <radialGradient id="lampGlow" cx="50%" cy="38%" r="55%">
+          <stop offset="0%" stop-color="#ffe9b8" stop-opacity=".95"/>
+          <stop offset="100%" stop-color="#ffe9b8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="160" cy="96" rx="150" ry="92" fill="url(#lampGlow)"/>
+      <circle cx="160" cy="52" r="17" fill="#f6c453"/>
+      <path d="M160 69 L118 150 M160 69 L202 150" stroke="#e8b64c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M52 158 Q106 138 160 156 Q214 138 268 158 L268 196 Q214 178 160 194 Q106 178 52 196 Z" fill="#fffdf7" stroke="#d9c9a8" stroke-width="3"/>
+      <path d="M160 156 L160 194" stroke="#d9c9a8" stroke-width="3"/>
+      <path d="M72 166 Q108 154 142 164 M72 180 Q108 168 142 178 M178 164 Q212 154 248 166 M178 178 Q212 168 248 178" stroke="#b9cbd6" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M196 150 L196 204 L208 194 L220 204 L220 150 Z" fill="#e07a9b"/>
+      <circle cx="86" cy="112" r="3.5" fill="#5aa9c9"/><circle cx="240" cy="104" r="3" fill="#e07a9b"/><circle cx="262" cy="132" r="2.6" fill="#5aa9c9"/>
+    </svg>
+  </section>
 
+  <nav class="filters" aria-label="道具の絞り込み">
+    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true"><span class="filter-name">すべて</span><span class="filter-moment">棚を全部見る</span><span class="filter-count" data-count-for="all">41件</span></button>
+    <button type="button" class="filter-btn" data-filter="diagnosis" aria-pressed="false"><span class="filter-name">診断</span><span class="filter-moment">自分の癖を知りたい</span><span class="filter-count" data-count-for="diagnosis">12件</span></button>
+    <button type="button" class="filter-btn" data-filter="premium" aria-pressed="false"><span class="filter-name">プレミアム診断</span><span class="filter-moment">じっくり深く見たい</span><span class="filter-count" data-count-for="premium">5件</span></button>
+    <button type="button" class="filter-btn" data-filter="tool" aria-pressed="false"><span class="filter-name">無料ツール</span><span class="filter-moment">今すぐ一手がほしい</span><span class="filter-count" data-count-for="tool">22件</span></button>
+    <button type="button" class="filter-btn" data-filter="fortune" aria-pressed="false"><span class="filter-name">占い・おみくじ</span><span class="filter-moment">背中を押してほしい</span><span class="filter-count" data-count-for="fortune">2件</span></button>
+  </nav>
+  <p class="filter-status" id="filter-status" aria-live="polite">41件を表示中</p>
   <p class="done-note"><span>診断の「やったよ」の印は、このブラウザの中だけに記録されます。</span><button type="button" class="done-clear" id="done-clear">やった印を消す</button></p>
   <div class="cards">
-    <a class="card premium" href="./creator-premium/" data-diagnosis="creator-premium">
+    <a class="card premium" href="./creator-premium/" data-diagnosis="creator-premium" data-category="premium">
       <span class="tag">★ プレミアム診断</span>
       <h2>創作タイプ診断プレミアム</h2>
       <p>無料・24問・約4分。強み・つまずき・合う環境・7日間プランまで詳しく分かります。</p>
     </a>
-    <a class="card premium" href="./block-premium/" data-diagnosis="block-premium">
+    <a class="card premium" href="./block-premium/" data-diagnosis="block-premium" data-category="premium">
       <span class="tag">★ プレミアム診断</span>
       <h2>創作の詰まりポイント診断プレミアム</h2>
       <p>無料・18問・約3分。今の詰まりの原因と立て直しプランが詳しく分かります。</p>
     </a>
-    <a class="card premium" href="./partner-premium/" data-diagnosis="partner-premium">
+    <a class="card premium" href="./partner-premium/" data-diagnosis="partner-premium" data-category="premium">
       <span class="tag">★ プレミアム診断</span>
       <h2>創作相性・組み方診断プレミアム</h2>
       <p>無料・18問・約3分。あなたの役割と合う相棒、すれ違いやすい所まで詳しく分かります。</p>
     </a>
-    <a class="card premium" href="./voice-premium/" data-diagnosis="voice-premium">
+    <a class="card premium" href="./voice-premium/" data-diagnosis="voice-premium" data-category="premium">
       <span class="tag">★ プレミアム診断</span>
       <h2>キャラクターの口調タイプ診断プレミアム</h2>
       <p>無料・18問・約3分。書きがちな口調と、相性のいい口調ペアが詳しく分かります。</p>
     </a>
-    <a class="card theme-creator-diagnosis" href="./year-review-diagnosis/" data-diagnosis="year-review-diagnosis">
+    <a class="card premium" href="https://shiori-ho.github.io/reading-role-premium/" data-diagnosis="reading-role-premium" data-category="premium">
+      <span class="tag">★ プレミアム診断</span>
+      <h2>朗読役づくり診断｜MBTI風</h2>
+      <p>台本を前に「どの役をやろう」と迷う瞬間に。普段つい選ぶ役、好きな役、実は合う役のずれを見ます。※公式診断ではありません。</p>
+    </a>
+    <a class="card theme-creator-diagnosis" href="./year-review-diagnosis/" data-diagnosis="year-review-diagnosis" data-category="diagnosis">
       <span class="tag pink">年末診断</span>
       <h2>今年の創作ふりかえり診断</h2>
       <p>8問で、今年の一字と来年の最初の1手が分かります。</p>
     </a>
-    <a class="card" href="./best-books-2026/">
+    <a class="card" href="./best-books-2026/" data-category="tool">
       <span class="tag pink">読書</span>
       <h2>今年読んだ本ベスト3カードメーカー</h2>
       <p>来年も読み返したい3冊を、投稿用のカード画像にできます。</p>
     </a>
-    <a class="card" href="./nyuko-check/">
+    <a class="card" href="./nyuko-check/" data-category="tool">
       <span class="tag pink">入稿</span>
       <h2>入稿直前「削る／先行入稿／落とす」判断チェック</h2>
       <p>残り時間と残っている作業から、判断の目安と延期のお知らせ文が作れます。</p>
     </a>
-    <a class="card" href="./bingo-2027/">
+    <a class="card" href="./bingo-2027/" data-category="tool">
       <span class="tag pink">読書・創作</span>
       <h2>2027年 読書／創作ビンゴ</h2>
       <p>3×3の小さなビンゴ。項目は書き換えでき、達成したら日付スタンプ。途中報告カードも作れます。</p>
     </a>
-    <a class="card" href="./bookshelf-stocktake/">
+    <a class="card" href="./bookshelf-stocktake/" data-category="tool">
       <span class="tag sky">本棚</span>
       <h2>本棚の年末棚卸し＋積読シート</h2>
       <p>15分で本棚を一巡して、積読と今年の一冊を整理できます。</p>
     </a>
-    <a class="card" href="./ai-log-maker/">
+    <a class="card" href="./ai-log-maker/" data-category="tool">
       <span class="tag pink">公募</span>
       <h2>AI利用工程ログ＆申告文メーカー</h2>
       <p>AIを使った工程を記録して、申告文の下書きを作れます。</p>
     </a>
-    <a class="card" href="./doujin-stocktake/">
+    <a class="card" href="./doujin-stocktake/" data-category="tool">
       <span class="tag sky">年末</span>
       <h2>年末同人棚卸し＋BOOTH集計チェック</h2>
       <p>12月31日時点の残部数と、BOOTHの売上・送料・手数料を分けて記録できます。</p>
     </a>
-    <a class="card" href="./shipping-notice/">
+    <a class="card" href="./shipping-notice/" data-category="tool">
       <span class="tag pink">年末年始</span>
       <h2>年末年始・発送休止お知らせ文メーカー</h2>
       <p>最終発送日と休止期間を入れると、BOOTH用・商品ページ1行・SNS短文がまとめて作れます。</p>
     </a>
-    <a class="card" href="./spring-calendar/">
+    <a class="card" href="./spring-calendar/" data-category="tool">
       <span class="tag pink">春イベント</span>
       <h2>春イベント申込＋公募締切カレンダー</h2>
       <p>申込締切の順に、公式確認日と終了表示つきで見られます。</p>
     </a>
-    <a class="card" href="./omikuji-2027/" data-diagnosis="omikuji-2027">
+    <a class="card" href="./omikuji-2027/" data-diagnosis="omikuji-2027" data-category="fortune">
       <span class="tag sky">おみくじ</span>
       <h2>2027年 創作おみくじ</h2>
       <p>凶なし。今年の創作運と、最初の1手が分かります。</p>
     </a>
-    <a class="card theme-creator-diagnosis" href="./creator-diagnosis/" data-diagnosis="creator-diagnosis">
+    <a class="card theme-creator-diagnosis" href="./creator-diagnosis/" data-diagnosis="creator-diagnosis" data-category="diagnosis">
       <span class="tag pink">診断</span>
       <h2>創作タイプ診断</h2>
       <p>8問で、あなたに合う道具が分かります。</p>
     </a>
-    <a class="card" href="./daily-fortune/">
+    <a class="card" href="./daily-fortune/" data-category="fortune">
       <span class="tag sky">占い</span>
       <h2>今日の創作占い</h2>
       <p>今日の創作運と、小さなクエストをどうぞ。</p>
     </a>
-    <a class="card theme-deadline-diagnosis" href="./deadline-diagnosis/" data-diagnosis="deadline-diagnosis">
+    <a class="card theme-deadline-diagnosis" href="./deadline-diagnosis/" data-diagnosis="deadline-diagnosis" data-category="diagnosis">
       <span class="tag sky">診断</span>
       <h2>締切との付き合い方診断</h2>
       <p>あなたの締切タイプと、合う道具が分かります。</p>
     </a>
-    <a class="card theme-hero-diagnosis" href="./hero-diagnosis/" data-diagnosis="hero-diagnosis">
+    <a class="card theme-hero-diagnosis" href="./hero-diagnosis/" data-diagnosis="hero-diagnosis" data-category="diagnosis">
       <span class="tag pink">診断</span>
       <h2>あなたの作品の主人公タイプ診断</h2>
       <p>書きがちな主人公と、相棒タイプが分かります。</p>
     </a>
-    <a class="card theme-block-diagnosis" href="./block-diagnosis/" data-diagnosis="block-diagnosis">
+    <a class="card theme-block-diagnosis" href="./block-diagnosis/" data-diagnosis="block-diagnosis" data-category="diagnosis">
       <span class="tag sky">診断</span>
       <h2>創作の詰まりポイント診断</h2>
       <p>今の詰まりと、5分の一手が分かります。</p>
     </a>
-    <a class="card theme-genre-diagnosis" href="./genre-diagnosis/" data-diagnosis="genre-diagnosis">
+    <a class="card theme-genre-diagnosis" href="./genre-diagnosis/" data-diagnosis="genre-diagnosis" data-category="diagnosis">
       <span class="tag pink">診断</span>
       <h2>向いているジャンル診断</h2>
       <p>あなたに合うジャンルと道具が分かります。</p>
     </a>
-    <a class="card theme-voice-diagnosis" href="./voice-diagnosis/" data-diagnosis="voice-diagnosis">
+    <a class="card theme-voice-diagnosis" href="./voice-diagnosis/" data-diagnosis="voice-diagnosis" data-category="diagnosis">
       <span class="tag sky">診断</span>
       <h2>キャラクターの口調タイプ診断</h2>
       <p>書きがちなセリフの口調が分かります。</p>
     </a>
-    <a class="card theme-event-diagnosis" href="./event-diagnosis/" data-diagnosis="event-diagnosis">
+    <a class="card theme-event-diagnosis" href="./event-diagnosis/" data-diagnosis="event-diagnosis" data-category="diagnosis">
       <span class="tag pink">診断</span>
       <h2>イベント参加スタイル診断</h2>
       <p>同人イベントの過ごし方タイプが分かります。</p>
     </a>
-    <a class="card theme-input-diagnosis" href="./input-diagnosis/" data-diagnosis="input-diagnosis">
+    <a class="card theme-input-diagnosis" href="./input-diagnosis/" data-diagnosis="input-diagnosis" data-category="diagnosis">
       <span class="tag sky">診断</span>
       <h2>インプット・読書タイプ診断</h2>
       <p>作品の楽しみ方タイプが分かります。</p>
     </a>
-    <a class="card theme-tool-diagnosis" href="./tool-diagnosis/" data-diagnosis="tool-diagnosis">
+    <a class="card theme-tool-diagnosis" href="./tool-diagnosis/" data-diagnosis="tool-diagnosis" data-category="diagnosis">
       <span class="tag pink">診断</span>
       <h2>あなたの創作道具タイプ診断</h2>
       <p>万年筆、付箋、辞書。あなたはどの道具？</p>
     </a>
-    <a class="card theme-partner-diagnosis" href="./partner-diagnosis/" data-diagnosis="partner-diagnosis">
+    <a class="card theme-partner-diagnosis" href="./partner-diagnosis/" data-diagnosis="partner-diagnosis" data-category="diagnosis">
       <span class="tag sky">診断</span>
       <h2>創作相性・組み方診断</h2>
       <p>一緒に作るときの役割と相性が分かります。</p>
     </a>
-    <a class="card theme-naming-diagnosis" href="./naming-diagnosis/" data-diagnosis="naming-diagnosis">
+    <a class="card theme-naming-diagnosis" href="./naming-diagnosis/" data-diagnosis="naming-diagnosis" data-category="diagnosis">
       <span class="tag pink">診断</span>
       <h2>タイトル・ネーミングセンス診断</h2>
       <p>あなたの付け方の癖が分かります。</p>
     </a>
-    <a class="card" href="./today-quest/">
+    <a class="card" href="./today-quest/" data-category="tool">
       <span class="tag pink">今日の一歩</span>
       <h2>今日の創作クエスト</h2>
       <p>使える時間と今の気分を選ぶと、小さな創作タスクを1つ引けます。</p>
     </a>
-    <a class="card" href="./synopsis-maker/">
+    <a class="card" href="./synopsis-maker/" data-category="tool">
       <span class="tag sky">あらすじ</span>
       <h2>あらすじ3行メーカー</h2>
       <p>主人公・願い・障害を入れるだけで、型の違うあらすじ案が3つ出ます。</p>
     </a>
-    <a class="card" href="./text-counter/">
+    <a class="card" href="./text-counter/" data-category="tool">
       <span class="tag sky">文字数</span>
       <h2>文字数・読了時間カウンター</h2>
       <p>貼るだけで文字数、会話の割合、読了時間、原稿用紙換算が分かります。</p>
     </a>
-    <a class="card" href="./idea-generator/">
+    <a class="card" href="./idea-generator/" data-category="tool">
       <span class="tag pink">お題</span>
       <h2>創作お題メーカー</h2>
       <p>場所×物×出来事×気持ちで、物語の種を引けます。</p>
     </a>
-    <a class="card" href="./dialogue-check/">
+    <a class="card" href="./dialogue-check/" data-category="tool">
       <span class="tag sky">セリフ</span>
       <h2>セリフ口調チェック</h2>
       <p>語尾や一人称のばらつきを、貼るだけで集計します。</p>
     </a>
-    <a class="card" href="./title-maker/">
+    <a class="card" href="./title-maker/" data-category="tool">
       <span class="tag pink">タイトル</span>
       <h2>タイトル候補メーカー</h2>
       <p>キーワードから、型の違うタイトル候補を12案出します。</p>
     </a>
-    <a class="card" href="./deadline-calc/">
+    <a class="card" href="./deadline-calc/" data-category="tool">
       <span class="tag sky">締切</span>
       <h2>締切逆算ミニ</h2>
       <p>締切と目標量から、1日あたりの目安を逆算します。</p>
     </a>
-    <a class="card" href="./colophon-check/">
+    <a class="card" href="./colophon-check/" data-category="tool">
       <span class="tag pink">同人・入稿</span>
       <h2>奥付・入稿前チェックメーカー</h2>
       <p>奥付文面を作って、入稿前の確認もできます。</p>
     </a>
-    <a class="card" href="./notation-check/">
+    <a class="card" href="./notation-check/" data-category="tool">
       <span class="tag sky">推敲</span>
       <h2>表記ゆれ・固有名詞チェッカー</h2>
       <p>本文を貼ると、表記の揺れ候補を一覧にします。</p>
     </a>
-    <a class="card" href="./submission-check/">
+    <a class="card" href="./submission-check/" data-category="tool">
       <span class="tag sky">公募</span>
       <h2>公募フォーマット換算＆応募前チェック</h2>
       <p>原稿用紙換算と、出す前の確認ができます。</p>
     </a>
-    <a class="card" href="./timeline-age/">
+    <a class="card" href="./timeline-age/" data-category="tool">
       <span class="tag pink">設定</span>
       <h2>作中年表・年齢自動計算</h2>
       <p>出来事と人物の年齢を、年表で見渡せます。</p>
     </a>
-    <a class="card" href="./feedback-questions/">
+    <a class="card" href="./feedback-questions/" data-category="tool">
       <span class="tag pink">感想</span>
       <h2>感想整理・読み手への質問メーカー</h2>
       <p>読み手に渡す質問と、感想の整理ができます。</p>
     </a>
-    <a class="card" href="./announce-convert/">
+    <a class="card" href="./announce-convert/" data-category="tool">
       <span class="tag sky">告知</span>
       <h2>媒体別 告知文変換メーカー</h2>
       <p>X・Bluesky・note・BOOTH向けに変換します。</p>
     </a>
-    <a class="card" href="./post-hook-maker/">
+    <a class="card" href="./post-hook-maker/" data-category="tool">
       <span class="tag pink">投稿</span>
       <h2>投稿フック作成ツール</h2>
       <p>投稿の冒頭1行を、数字や結果を捏造せずに20案つくれます。</p>
@@ -313,6 +375,45 @@ footer a{ color:#2f637c; }
     まずは無料で試したい方は <a href="https://shiorihondana.booth.pm/items/9306055">BOOTH「無料お試し版サンプル集」</a> をどうぞ。</p>
   </footer>
 </div>
+<script data-entrance-filter="20261218">
+(function(){
+  var buttons=Array.prototype.slice.call(document.querySelectorAll(".filter-btn[data-filter]"));
+  var cards=Array.prototype.slice.call(document.querySelectorAll(".card[data-category]"));
+  var status=document.getElementById("filter-status");
+  var labels={all:"すべて",diagnosis:"診断",premium:"プレミアム診断",tool:"無料ツール",fortune:"占い・おみくじ"};
+  function countFor(key){
+    if(key==="all")return cards.length;
+    return cards.filter(function(c){return c.getAttribute("data-category")===key;}).length;
+  }
+  buttons.forEach(function(btn){
+    var key=btn.getAttribute("data-filter");
+    var slot=btn.querySelector("[data-count-for]");
+    if(slot)slot.textContent=countFor(key)+"件";
+  });
+  function apply(key,updateHash){
+    if(!labels.hasOwnProperty(key))key="all";
+    var shown=0;
+    cards.forEach(function(card){
+      var show=(key==="all"||card.getAttribute("data-category")===key);
+      card.hidden=!show;
+      if(show)shown++;
+    });
+    buttons.forEach(function(btn){
+      var active=btn.getAttribute("data-filter")===key;
+      btn.classList.toggle("is-active",active);
+      btn.setAttribute("aria-pressed",active?"true":"false");
+    });
+    if(status)status.textContent=labels[key]+"："+shown+"件を表示中";
+    if(updateHash){
+      try{history.replaceState(null,"",key==="all"?location.pathname+location.search:"#"+key);}catch(e){}
+    }
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener("click",function(){apply(btn.getAttribute("data-filter"),true);});
+  });
+  apply((location.hash||"").replace("#","")||"all",false);
+})();
+</script>
 <script data-shiori-done="entrance">
 (function(){
 function paint(){
