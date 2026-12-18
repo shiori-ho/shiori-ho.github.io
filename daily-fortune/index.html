@@ -307,7 +307,7 @@ function wireShare(getText,onCopied){
 var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
 if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText()+" @shiori_hondana");});
 if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText()+" @shiorihondana.bsky.social");});
-if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text+" @shiori_hondana"}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text+" @shiori_hondana"}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text+" @shiori_hondana",onCopied);});}else{copyText(text+" @shiori_hondana",onCopied);}});
 if(c)c.addEventListener("click",function(){copyText(getText()+" @shiori_hondana",onCopied);});}
 function marksHtml(score){
 var out="";
@@ -317,12 +317,30 @@ out+='<svg class="mark'+(on?" on":"")+(on&&i%2===0?" sky":"")+'" viewBox="0 0 26
 }
 return out;
 }
-function draw(){
+
+var STORE_KEY="shiori-done-daily-fortune";
+function loadSaved(){try{var r=localStorage.getItem(STORE_KEY);return r?JSON.parse(r):null;}catch(e){return null;}}
+function compareText(prev,f){
+if(!prev||typeof prev.score!=="number")return "前回の記録はまだありません。次に引いたとき、今回と比べられます。";
+var diff=f.score-prev.score;
+var head="前回（"+prev.date+"）はしおり"+prev.score+"枚。今回は"+f.score+"枚で、";
+var body=diff>0?diff+"枚アップです。":(diff<0?Math.abs(diff)+"枚控えめです。充電寄りの日として受け取って大丈夫です。":"同じ枚数です。");
+var lucky=prev.lucky===f.lucky[0]?"ラッキーアイテムも前回と同じです。":"ラッキーアイテムは前回の「"+prev.lucky+"」から変わりました。";
+return head+body+lucky;
+}
+function draw(restore){
 var now=new Date();
-var key=dateKey(now);
-var name=$("name").value.replace(/^\s+|\s+$/g,"");
+var key=restore&&restore.date?restore.date:dateKey(now);
+var name=restore&&typeof restore.name==="string"?restore.name:$("name").value.replace(/^\s+|\s+$/g,"");
 var f=fortuneFor(key,name);
-var dateLabel=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日";
+var parts=key.split("-");
+var dateLabel=Number(parts[0])+"年"+Number(parts[1])+"月"+Number(parts[2])+"日";
+var savedBefore=loadSaved();
+var prev=null;
+if(restore){prev=restore.prev||null;}
+else if(savedBefore&&(savedBefore.date!==key||savedBefore.name!==name)){prev={date:savedBefore.date,score:savedBefore.score,lucky:savedBefore.lucky};}
+else if(savedBefore){prev=savedBefore.prev||null;}
+if(!restore){try{localStorage.setItem(STORE_KEY,JSON.stringify({result:"しおり5枚中"+f.score+"枚",date:key,name:name,score:f.score,lucky:f.lucky[0],quest:f.quest,prev:prev}));}catch(e){}}
 var who=name?esc(name)+"さんの今日":"あなたの今日";
 $("result-area").innerHTML=
 '<div class="fortune-card">'+
@@ -331,7 +349,8 @@ $("result-area").innerHTML=
 '<p class="fortune-who">'+who+'</p>'+
 '<p class="score-label">今日の創作運</p>'+
 '<div class="marks" role="img" aria-label="しおり5枚中'+f.score+'枚">'+marksHtml(f.score)+'</div>'+
-'<p class="score-num">しおり 5枚中 '+f.score+'枚</p>'+
+'<p class="score-num">しおり 5枚中 '+f.score+'枚（'+(f.score/5*100).toFixed(1)+'%）</p>'+
+'<p class="fortune-msg">'+esc(compareText(prev,f))+'</p>'+
 '<p class="fortune-msg">'+esc(f.message)+'</p>'+
 '<div class="sub-grid">'+
 '<div class="sub"><p class="k">ラッキーアイテム</p><p class="v">'+esc(f.lucky[0])+'</p><p class="n">'+esc(f.lucky[1])+'</p></div>'+
@@ -352,7 +371,8 @@ wireShare(function(){return lastShare;});
 }
 $("draw").addEventListener("click",function(e){if(e.detail)e.currentTarget.blur();draw();});
 $("name").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();draw();}});
-draw();
+var savedInit=loadSaved();
+if(savedInit&&savedInit.date&&typeof savedInit.name==="string"){$("name").value=savedInit.name;draw(savedInit);}else{draw();}
 })();
 </script>
 </body>
