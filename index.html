@@ -60,6 +60,7 @@ footer{ margin-top:34px; color:var(--ink-soft); font-size:.9rem; }
 footer a{ color:#2f637c; }
 .card.premium{border-color:#c99a2e;background:linear-gradient(160deg,#fff8ec,#fff3cf)}
 .card.premium .tag{background:#c99a2e;color:#fff}
+@media(max-width:640px){.filter-btn small{display:none}.filter-btn{min-height:52px;padding:10px 12px}.filters{gap:8px}}
 </style>
 <style data-shiori-theme="entrance">
 .card.theme-creator-diagnosis{background:linear-gradient(160deg,#fff1f5,#eef8fc);border-color:#e07a9b}
@@ -106,7 +107,7 @@ footer a{ color:#2f637c; }
 @keyframes heroFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:640px){.hero{grid-template-columns:1fr}.hero-scene{max-width:260px;order:-1;margin-top:4px}}
 .menu-title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.15rem;margin:4px 0 10px}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;position:sticky;top:0;z-index:5;background:rgba(255,248,236,.94);padding:10px 0;backdrop-filter:blur(6px)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;padding:4px 0}
 .filter-btn[data-filter="premium"]{border-color:#c99a2e;background:#fff6dd}
 .filter-btn[data-filter="premium"].is-active{background:#ffe9a8;border-color:#b07a1e;color:#5c4210}
 .filter-btn{font:inherit;cursor:pointer;min-height:52px;min-width:44px;padding:8px 16px;text-align:left;
