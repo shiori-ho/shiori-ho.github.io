@@ -137,7 +137,7 @@ function showResult(){
  $("quiz").hidden=true;
  var r=diagnose(),main=r.ranked[0],second=r.ranked[1],t=DATA.types[main.i],st=DATA.types[second.i];
  var pct=DATA.stats[main.i];
- try{localStorage.setItem("shiori-done-"+DATA.slug,JSON.stringify({result:t.name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+ try{localStorage.setItem("shiori-done-"+DATA.slug,JSON.stringify({result:t.name,date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
  var shareText=DATA.title+"の結果は「"+t.name+"」（"+pct.toFixed(1)+"%）でした。"+t.catch+"。2番目は「"+st.name+"」。あなたはどのタイプ？\nhttps://shiori-ho.github.io/"+DATA.slug+"/\n#ほんおく事件簿 "+DATA.tag;
  var bars=r.ranked.map(function(x){
   var w=main.s?Math.round(x.s/main.s*100):0;
@@ -184,7 +184,7 @@ function showResult(){
  });
  $("retry").addEventListener("click",function(){current=0;answers=[];$("result").hidden=true;$("quiz").hidden=false;renderQuestion();});
 }
-renderQuestion();
+(function(){try{var saved=JSON.parse(localStorage.getItem("shiori-done-"+DATA.slug)||"null");if(saved&&Array.isArray(saved.answers)&&saved.answers.length===DATA.questions.length){answers=saved.answers.slice();showResult();return;}}catch(e){}renderQuestion();})();
 </script>
 </body>
 </html>
