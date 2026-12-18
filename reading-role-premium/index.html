@@ -168,59 +168,13 @@ function axisValues(scores){
 }
 function list(items){return "<ul>"+items.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
 function illustration(t,idx){
- var a=t.art,x=a.x;
- var hair="";
- if(a.hairStyle==="long")hair='<path d="M'+(x-52)+' 150 Q'+(x-58)+' 70 '+x+' 66 Q'+(x+58)+' 70 '+(x+52)+' 150 L'+(x+44)+' 238 Q'+(x+28)+' 226 '+(x+30)+' 160 L'+(x-30)+' 160 Q'+(x-28)+' 226 '+(x-44)+' 238 Z" fill="'+a.hair+'"/>';
- else if(a.hairStyle==="bun")hair='<circle cx="'+x+'" cy="66" r="20" fill="'+a.hair+'"/><path d="M'+(x-50)+' 142 Q'+(x-54)+' 68 '+x+' 64 Q'+(x+54)+' 68 '+(x+50)+' 142 Q'+(x+34)+' 104 '+x+' 100 Q'+(x-34)+' 104 '+(x-50)+' 142 Z" fill="'+a.hair+'"/>';
- else if(a.hairStyle==="wavy")hair='<path d="M'+(x-54)+' 168 Q'+(x-70)+' 96 '+(x-34)+' 72 Q'+(x-10)+' 52 '+(x+18)+' 64 Q'+(x+62)+' 74 '+(x+52)+' 132 Q'+(x+66)+' 168 '+(x+40)+' 190 Q'+(x+38)+' 140 '+(x+30)+' 112 Q'+x+' 92 '+(x-32)+' 112 Q'+(x-40)+' 150 '+(x-36)+' 192 Q'+(x-58)+' 188 '+(x-54)+' 168 Z" fill="'+a.hair+'"/>';
- else hair='<path d="M'+(x-50)+' 140 Q'+(x-56)+' 66 '+x+' 62 Q'+(x+56)+' 66 '+(x+50)+' 140 Q'+(x+36)+' 98 '+(x+8)+' 96 Q'+(x-30)+' 94 '+(x-50)+' 140 Z" fill="'+a.hair+'"/>';
- var eyes="",mouth="";
- if(a.expr==="closed"){eyes='<path d="M'+(x-26)+' 140 Q'+(x-16)+' 146 '+(x-6)+' 140 M'+(x+6)+' 140 Q'+(x+16)+' 146 '+(x+26)+' 140" stroke="#4a3a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>';mouth='<path d="M'+(x-7)+' 162 Q'+x+' 168 '+(x+7)+' 162" stroke="#a05a4a" stroke-width="3" fill="none" stroke-linecap="round"/>';}
- else if(a.expr==="lookup"){eyes='<circle cx="'+(x-16)+'" cy="136" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+16)+'" cy="136" r="4.5" fill="#3d2c2c"/><path d="M'+(x-27)+' 126 Q'+(x-16)+' 121 '+(x-5)+' 126 M'+(x+5)+' 126 Q'+(x+16)+' 121 '+(x+27)+' 126" stroke="#4a3a34" stroke-width="3" fill="none" stroke-linecap="round"/>';mouth='<ellipse cx="'+x+'" cy="164" rx="6" ry="7" fill="#a05a4a"/>';}
- else if(a.expr==="serious"){eyes='<circle cx="'+(x-16)+'" cy="140" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+16)+'" cy="140" r="4.5" fill="#3d2c2c"/><path d="M'+(x-28)+' 128 L'+(x-5)+' 134 M'+(x+28)+' 128 L'+(x+5)+' 134" stroke="#4a3a34" stroke-width="3.5" stroke-linecap="round"/>';mouth='<path d="M'+(x-9)+' 166 Q'+x+' 162 '+(x+9)+' 166" stroke="#a05a4a" stroke-width="3" fill="none" stroke-linecap="round"/>';}
- else if(a.expr==="listen"){eyes='<circle cx="'+(x-18)+'" cy="140" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+14)+'" cy="140" r="4.5" fill="#3d2c2c"/>';mouth='<path d="M'+(x-6)+' 163 Q'+x+' 168 '+(x+8)+' 162" stroke="#a05a4a" stroke-width="3" fill="none" stroke-linecap="round"/>';}
- else if(a.expr==="smile"){eyes='<path d="M'+(x-27)+' 142 Q'+(x-16)+' 132 '+(x-5)+' 142 M'+(x+5)+' 142 Q'+(x+16)+' 132 '+(x+27)+' 142" stroke="#4a3a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>';mouth='<path d="M'+(x-12)+' 160 Q'+x+' 174 '+(x+12)+' 160 Q'+x+' 166 '+(x-12)+' 160 Z" fill="#a05a4a"/>';}
- else{eyes='<circle cx="'+(x-16)+'" cy="140" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+16)+'" cy="140" r="4.5" fill="#3d2c2c"/>';mouth='<ellipse cx="'+x+'" cy="164" rx="8" ry="9" fill="#a05a4a"/>';}
- var scene="";
- if(a.scene==="sun")scene='<circle cx="540" cy="72" r="34" fill="#ffd66e" opacity=".9"/><g stroke="#f2b84b" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M540 18v-8M492 34l-8-8M588 34l8-8M486 78h-12M594 78h12"/></g><polygon points="500,60 640,0 640,360 430,360" fill="#fff2c4" opacity=".35"/>';
- else if(a.scene==="dusk")scene='<circle cx="96" cy="238" r="42" fill="#f2a65a" opacity=".85"/><polygon points="60,220 360,360 120,360 0,300" fill="#f7c58f" opacity=".35"/>';
- else if(a.scene==="plant")scene='<g><path d="M92 318 L104 262 h56 l12 56 Z" fill="#c97b5a"/><path d="M132 262 Q96 210 70 224 Q96 258 132 262 Q124 200 152 184 Q168 232 132 262 Q160 206 196 220 Q172 260 132 262" fill="#5da271"/></g><circle cx="540" cy="80" r="10" fill="#f2c94c"/><circle cx="572" cy="116" r="7" fill="#e07a9b"/><circle cx="516" cy="128" r="6" fill="#5aa9c9"/>';
- else if(a.scene==="lamp")scene='<g><path d="M520 150 L552 92 h44 l32 58 Z" fill="#f2c94c"/><rect x="570" y="150" width="8" height="112" fill="#8a6a4a"/><ellipse cx="574" cy="272" rx="42" ry="10" fill="#8a6a4a"/><circle cx="574" cy="150" r="86" fill="#ffe9a8" opacity=".35"/></g>';
- else if(a.scene==="spot")scene='<polygon points="320,0 180,360 470,360" fill="#fff6cf" opacity=".5"/><ellipse cx="325" cy="332" rx="150" ry="18" fill="#d9c9a8" opacity=".6"/>';
- else if(a.scene==="window")scene='<g><rect x="452" y="42" width="132" height="196" rx="10" fill="#aebfe8"/><rect x="452" y="42" width="132" height="196" rx="10" fill="none" stroke="#6b7a99" stroke-width="8"/><path d="M518 42v196M452 140h132" stroke="#6b7a99" stroke-width="6"/><circle cx="548" cy="88" r="18" fill="#fff6cf"/><circle cx="486" cy="104" r="3" fill="#fff"/><circle cx="500" cy="190" r="3" fill="#fff"/><circle cx="556" cy="196" r="3" fill="#fff"/></g>';
- else if(a.scene==="shadow")scene='<polygon points="640,0 640,360 300,360 470,0" fill="#4a3550" opacity=".28"/><polygon points="0,360 240,360 90,120 0,180" fill="#fff" opacity=".25"/>';
- else if(a.scene==="shelf")scene='<g opacity=".9"><rect x="36" y="58" width="128" height="252" rx="8" fill="#a97c50"/><rect x="48" y="74" width="104" height="66" fill="#8a623e"/><rect x="48" y="152" width="104" height="66" fill="#8a623e"/><rect x="48" y="230" width="104" height="66" fill="#8a623e"/>'+
-  [0,1,2].map(function(r){var cols=["#c95f4b","#4a7fb5","#5da271","#e0a83e","#9b6bb5"];return cols.map(function(c,i){return '<rect x="'+(54+i*19)+'" y="'+(82+r*78)+'" width="14" height="52" rx="2" fill="'+c+'"/>';}).join("");}).join("")+'</g>';
- var scriptRot=a.scene==="window"?10:(a.scene==="shadow"?-12:(a.scene==="spot"?-6:-3));
- var script='<g transform="translate('+x+' 252) rotate('+scriptRot+')">'
-  +'<path d="M-86 -34 Q-42 -48 0 -34 L0 44 Q-42 30 -86 44 Z" fill="#fffdf4" stroke="#d8c9a8" stroke-width="2.5"/>'
-  +'<path d="M86 -34 Q42 -48 0 -34 L0 44 Q42 30 86 44 Z" fill="#fff8e8" stroke="#d8c9a8" stroke-width="2.5"/>'
-  +'<g stroke="#b9c4cc" stroke-width="3" stroke-linecap="round"><path d="M-70 -18 Q-38 -28 -14 -20M-70 -2 Q-38 -12 -14 -4M-70 14 Q-38 4 -14 12M14 -20 Q38 -28 70 -18M14 -4 Q38 -12 70 -2M14 12 Q38 4 62 10"/></g>'
-  +(a.scene==="shelf"?'<path d="M58 -40 h14 v58 l-7 -8 -7 8 Z" fill="#e07a9b"/>':"")
-  +'</g>';
- return '<svg viewBox="0 0 640 360" role="img" aria-label="'+esc(t.name)+'のキャラクターイラスト。'+esc(t.moment)+'">'
-  +'<defs><linearGradient id="bg'+idx+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a.bg1+'"/><stop offset="1" stop-color="'+a.bg2+'"/></linearGradient></defs>'
-  +'<rect width="640" height="360" fill="url(#bg'+idx+')"/>'
-  +'<path d="M70 360 L70 130 Q70 36 190 36 L450 36 Q570 36 570 130 L570 360 Z" fill="#ffffff" opacity=".28"/>'
-  +scene
-  +'<ellipse cx="'+x+'" cy="338" rx="150" ry="16" fill="#8a6a4a" opacity=".18"/>'
-  +'<path d="M'+(x-78)+' 360 Q'+(x-72)+' 224 '+(x-34)+' 196 Q'+x+' 182 '+(x+34)+' 196 Q'+(x+72)+' 224 '+(x+78)+' 360 Z" fill="'+a.cloth+'"/>'
-  +'<path d="M'+(x-34)+' 196 Q'+x+' 214 '+(x+34)+' 196 L'+(x+22)+' 228 Q'+x+' 240 '+(x-22)+' 228 Z" fill="#fff8ec" opacity=".9"/>'
-  +'<path d="M'+(x-58)+' 238 Q'+(x-96)+' 268 '+(x-72)+' 292 Q'+(x-44)+' 278 '+(x-36)+' 252 Z" fill="'+a.cloth+'"/>'
-  +'<path d="M'+(x+58)+' 238 Q'+(x+96)+' 268 '+(x+72)+' 292 Q'+(x+44)+' 278 '+(x+36)+' 252 Z" fill="'+a.cloth+'"/>'
-  +'<circle cx="'+x+'" cy="138" r="48" fill="'+a.skin+'"/>'
-  +hair+eyes+mouth
-  +'<ellipse cx="'+(x-32)+'" cy="158" rx="10" ry="6" fill="#f2a0a0" opacity=".55"/><ellipse cx="'+(x+32)+'" cy="158" rx="10" ry="6" fill="#f2a0a0" opacity=".55"/>'
-  +script
-  +'<circle cx="'+(x-78)+'" cy="282" r="13" fill="'+a.skin+'"/><circle cx="'+(x+78)+'" cy="282" r="13" fill="'+a.skin+'"/>'
-  +'<circle cx="86" cy="70" r="4" fill="'+a.accent+'" opacity=".6"/><circle cx="112" cy="96" r="3" fill="'+a.accent+'" opacity=".5"/><circle cx="560" cy="300" r="4" fill="'+a.accent+'" opacity=".5"/>'
-  +'</svg>';
+ return '<img src="./result-card-'+idx+'.webp" alt="'+esc(t.name)+'のキャラクターイラスト。'+esc(t.moment)+'" width="1200" height="630" loading="eager">';
 }
 function showResult(){
  $("quiz").hidden=true;
  var r=diagnose(),main=r.ranked[0],second=r.ranked[1],t=DATA.types[main.i],st=DATA.types[second.i];
  var pct=DATA.stats[main.i];
- try{localStorage.setItem("shiori-done-reading-role-premium",JSON.stringify({result:t.name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+ try{localStorage.setItem("shiori-done-reading-role-premium",JSON.stringify({result:t.name,date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
  var shareText=DATA.title+"の結果は「"+t.name+"」（約"+fmt(pct)+"%）でした。"+t.catch+"。2番目は「"+st.name+"」。あなたはどの役？\nhttps://shiori-ho.github.io/reading-role-premium/\n#ほんおく事件簿 "+DATA.tag;
  var bars=r.ranked.map(function(x){
   var w=main.s?fmt(x.s/main.s*100):"0.0";
@@ -237,7 +191,7 @@ function showResult(){
  '<figure class="illust">'+illustration(t,main.i)+'<figcaption>'+esc(t.moment)+'</figcaption></figure>'+
  '<p class="result-desc">'+esc(t.desc)+'</p>'+
  '<div class="stats"><div class="pct">約'+fmt(pct)+'%</div><p>全回答パターンのうち、このタイプになる割合の目安です。100人いたら'+Math.round(pct)+'人くらい。世の中の人の割合ではありません。</p></div>'+
- '<p class="small">これはMBTI風の娯楽診断で、公式診断ではありません。娯楽診断です。結果イラストは、このページ用に描いたSVGイラストです。</p></div>'+
+ '<p class="small">これはMBTI風の娯楽診断で、公式診断ではありません。娯楽診断です。結果イラストは、このページ用に描いた水彩イラストです。</p></div>'+
  '<div class="bars"><h3>あなたのタイプ配分</h3>'+bars+'<p>2番目に近いのは <strong>'+esc(st.name)+'</strong>（'+fmt(second.s)+'点）。'+esc(st.catch)+'。こちらも少し混ざっています。</p></div>'+
  '<div class="bars"><h3>4つの軸（読み合わせ用・独自）</h3>'+axes+'</div>'+
  '<div class="grid">'+
@@ -258,7 +212,9 @@ function showResult(){
  '<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText+" @shiori_hondana")+'">Xでシェア</a>'+
  '<a class="btn" target="_blank" rel="noopener" href="https://bsky.app/intent/compose?text='+encodeURIComponent(shareText+" @shiorihondana.bsky.social")+'">Blueskyでシェア</a>'+
  '<button class="btn" type="button" id="share-other">その他のアプリでシェア</button>'+
- '<button class="btn" type="button" id="share-copy">結果をコピーする</button></div>'+
+  '<button class="btn" type="button" id="share-copy">結果をコピーする</button>'+
+ '<button class="btn" type="button" id="save-image">結果画像を保存</button></div>'+
+ '<p class="small">X・Blueskyのシェア画面には画像を自動で付けられないため、「その他のアプリでシェア」では画像付きで送れます。付かないときは結果画像を保存して添付してね。</p>'+
  '<div class="share-fallback" id="share-fallback" hidden><p>うまく開けないときは、長押しで選んでコピーしてね。</p><textarea readonly></textarea></div>'+
  '<div class="actions"><button class="btn" type="button" id="retry">もう一度やる</button><a class="btn" href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></div>';
  $("result").hidden=false;
@@ -268,12 +224,22 @@ function showResult(){
   else fallback();
  });
  $("share-other").addEventListener("click",function(){
-  if(navigator.share){navigator.share({text:shareText+" @shiori_hondana"}).catch(function(e){if(e&&e.name!=="AbortError")fallback();});}
-  else fallback();
+  var text=shareText+" @shiori_hondana";
+  function shareTextOnly(){if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name!=="AbortError")fallback();});}else fallback();}
+  if(navigator.share&&navigator.canShare){
+   fetch("./result-card-"+main.i+".webp").then(function(r){return r.blob();}).then(function(blob){
+    var file=new File([blob],"reading-role-result.webp",{type:"image/webp"});
+    if(navigator.canShare({files:[file]})){return navigator.share({text:text,files:[file]});}
+    shareTextOnly();
+   }).catch(function(e){if(e&&e.name!=="AbortError")shareTextOnly();});
+  }else shareTextOnly();
+ });
+ $("save-image").addEventListener("click",function(){
+  var a=document.createElement("a");a.href="./result-card-"+main.i+".webp";a.download="reading-role-result.webp";document.body.appendChild(a);a.click();a.remove();
  });
  $("retry").addEventListener("click",function(){current=0;answers=[];$("result").hidden=true;$("quiz").hidden=false;renderQuestion();});
 }
-renderQuestion();
+(function(){try{var saved=JSON.parse(localStorage.getItem("shiori-done-reading-role-premium")||"null");if(saved&&Array.isArray(saved.answers)&&saved.answers.length===DATA.questions.length){answers=saved.answers.slice();showResult();return;}}catch(e){}renderQuestion();})();
 </script>
 </body>
 </html>
