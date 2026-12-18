@@ -506,6 +506,7 @@ function axisSvg(scores) {
 var lastResult = null;
 
 function showResult() {
+  try{localStorage.setItem("shiori-done-event-diagnosis",JSON.stringify({result:"",date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
   var scores = calcScores();
   var ranked = rankTypes(scores);
   var winner = TYPES[ranked[0]];
@@ -594,7 +595,7 @@ wireShare(shareText, function () {
   el("copy-status").textContent = "コピーしました。お好きな場所へ貼ってシェアできます。";
 });
 
-renderQuestion();
+(function(){try{var saved=JSON.parse(localStorage.getItem("shiori-done-event-diagnosis")||"null");if(saved&&Array.isArray(saved.answers)&&saved.answers.length===QUESTIONS.length&&saved.answers.every(function(a){return a!==null;})){answers=saved.answers.slice();showResult();return;}}catch(e){}renderQuestion();})();
 </script>
 <script data-shiori-done="event-diagnosis">
 (function(){
@@ -606,7 +607,7 @@ function check(){
   var name=(el.textContent||"").replace(/★/g,"").trim();
   if(!name||name===last||!visible(el))return;
   last=name;
-  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10),answers:(JSON.parse(localStorage.getItem(KEY)||"null")||{}).answers}));}catch(e){}
   var card=el.closest?el.closest(".result-card"):null;
   if(!card)card=el.parentElement;
   if(card&&!card.querySelector(".done-badge")){
