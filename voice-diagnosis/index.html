@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/14 22:10 -->
+<!-- 更新：2026/12/18 19:22 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -131,6 +131,11 @@ h1{color:#33454f}
 .entrance-more{margin-top:14px;text-align:center}
 .entrance-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:2px dashed #7fb6cc;border-radius:999px;background:rgba(255,255,255,.85);color:#3d4a57;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.4}
 .entrance-link:hover,.entrance-link:focus-visible{text-decoration:underline}
+/* 選択状態とフォーカス枠（2026/12/18 不具合修正） */
+.opt.selected,.choice.selected,.choice.picked{border-color:var(--pink,#e07a9b);background:#fdf0f4;box-shadow:inset 0 0 0 1px var(--pink,#e07a9b)}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+button:focus-visible,a:focus-visible,input:focus-visible,.opt:focus-visible,.choice:focus-visible{outline:3px solid var(--sky,#5aa9c9);outline-offset:2px}
+.barrow>span:last-child{white-space:nowrap;text-align:right}
 </style>
 </head>
 <body>
@@ -176,10 +181,10 @@ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.s
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}
 function wireShare(getText,onCopied){
 var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
-if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
-if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
-if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
-if(c)c.addEventListener("click",function(){copyText(getText(),onCopied);});}
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText()+" @shiori_hondana");});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText()+" @shiorihondana.bsky.social");});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text+" @shiori_hondana"}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(c)c.addEventListener("click",function(){copyText(getText()+" @shiori_hondana",onCopied);});}
 var DIAG_URL = "https://shiori-ho.github.io/voice-diagnosis/";
 var SAMPLE = {name:"無料サンプル集", price:"¥0", url:"https://shiorihondana.booth.pm/items/9306055", desc:"まず無料で試せるサンプル。気になった道具の雰囲気を確かめるのにどうぞ。"};
 
@@ -304,9 +309,9 @@ function renderQuestion(){
   box.innerHTML = "";
   q.opts.forEach(function(o, i){
     var b = document.createElement("button");
-    b.type = "button"; b.className = "opt";
+    b.type = "button"; b.className = "opt" + (answers[current] === i ? " selected" : ""); b.setAttribute("aria-pressed", String(answers[current] === i));
     b.innerHTML = "<b>" + letters[i] + "</b>" + esc(o[0]);
-    b.addEventListener("click", function(){ choose(i); });
+    b.addEventListener("click", function(e){ if(e.detail)b.blur(); choose(i); });
     box.appendChild(b);
   });
   document.getElementById("backBtn").disabled = (current === 0);
@@ -318,7 +323,8 @@ function choose(i){
   else { showResult(); }
 }
 
-document.getElementById("backBtn").addEventListener("click", function(){
+document.getElementById("backBtn").addEventListener("click", function(e){
+  if(e.detail)e.currentTarget.blur();
   if(current > 0){ current--; renderQuestion(); }
 });
 
