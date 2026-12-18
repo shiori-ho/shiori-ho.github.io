@@ -247,10 +247,10 @@ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.s
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}
 function wireShare(getText,onCopied){
 var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
-if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
-if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
-if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
-if(c)c.addEventListener("click",function(){copyText(getText(),onCopied);});}
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText()+" @shiori_hondana");});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText()+" @shiorihondana.bsky.social");});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text+" @shiori_hondana"}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(c)c.addEventListener("click",function(){copyText(getText()+" @shiori_hondana",onCopied);});}
 /* 更新：2026/12/14 21:50
    判定：各選択肢に主タイプ3点・副タイプ1点。
    同点のときは主タイプとして選んだ回数、次に直近の質問で主タイプに選んだ方を優先。
@@ -454,6 +454,7 @@ function renderAxis(score){
 }
 
 function showResult(){
+try{localStorage.setItem("shiori-done-input-diagnosis",JSON.stringify({result:(typeof t!=="undefined"&&t.name)||"",date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
   $("progress-fill").style.width="100%";
   var r=judge(answers);
   var top=r.order[0], second=r.order[1];
@@ -531,7 +532,555 @@ function check(){
   var name=(el.textContent||"").replace(/★/g,"").trim();
   if(!name||name===last||!visible(el))return;
   last=name;
-  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10),answers:(JSON.parse(localStorage.getItem(KEY)||"null")||{}).answers}));}catch(e){}
+  var card=el.closest?el.closest(".result-card"):null;
+  if(!card)card=el.parentElement;
+  if(card&&!card.querySelector(".done-badge")){
+    var b=document.createElement("p");b.className="done-badge";
+    b.innerHTML='<span class="check" aria-hidden="true">✓</span>やったよ';
+    card.insertBefore(b,card.firstChild);
+  }
+}
+new MutationObserver(check).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["hidden","class","style"]});
+check();
+})();
+</script>
+</body>
+</html>(function(){try{var saved=JSON.parse(localStorage.getItem("shiori-done-input-diagnosis")||"null");if(saved&&Array.isArray(saved.answers)&&typeof QUESTIONS!=="undefined"&&saved.answers.length===QUESTIONS.length){answers=saved.answers.slice();showResult();return;}}catch(e){}renderQuestion();})();18 19:22 -->
+<!DOCTYPE html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>インプット・読書タイプ診断｜しおり｜本棚の奥の事件簿</title>
+<meta name="description" content="本や作品の楽しみ方を聞く6問の診断。物語没入派・設定掘り下げ派・人物推し派・言葉味わい派・伏線回収派・語り合い派のどれに近いか、合うかもしれない無料ツールと一緒に紹介します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fff8ec; --paper:#fffdf7; --blue:#5aa9c9; --blue-dark:#357a99;
+    --pink:#e07a9b; --pink-dark:#c2547a; --ink:#4a3f35; --muted:#8a7a6a;
+    --line:#ecd9bd; --radius:20px 26px 18px 28px / 26px 18px 28px 20px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink); font-family:"Noto Sans JP",sans-serif; line-height:1.75;
+    background-color:var(--cream);
+    background-image:radial-gradient(#f3dfba 1.6px, transparent 1.7px),radial-gradient(#f7e7cd 1.2px, transparent 1.3px);
+    background-size:26px 26px,18px 18px; background-position:0 0,9px 11px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+  header{text-align:center;padding:18px 0 6px}
+  .brand{font-family:"Yomogi",cursive;color:var(--pink-dark);font-size:1rem;margin:0}
+  h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.55rem,6vw,2.2rem);margin:.25em 0 .15em;color:var(--ink)}
+  h1 .accent{color:var(--blue-dark)}
+  .lead{color:var(--muted);margin:.2em 0 0;font-size:.95rem}
+  .card{
+    background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);
+    padding:24px 22px;margin:20px 0;box-shadow:0 6px 0 rgba(236,217,189,.55);
+  }
+  .card h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.2rem;margin:0 0 .6em}
+  .note{font-size:.85rem;color:var(--muted)}
+  .btn{
+    display:inline-block;border:none;cursor:pointer;text-decoration:none;text-align:center;
+    font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1rem;
+    padding:13px 26px;border-radius:16px 20px 15px 21px / 20px 15px 21px 16px;
+    background:var(--pink);color:#fff;box-shadow:0 4px 0 var(--pink-dark);
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-dark)}
+  .btn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blue-dark)}
+  .btn.ghost{background:#fff;color:var(--blue-dark);border:2px solid var(--blue);box-shadow:0 4px 0 #cfe6ef}
+  .btn.small{font-size:.9rem;padding:9px 18px}
+  .center{text-align:center}
+  .hidden{display:none !important}
+  /* 進捗 */
+  .progress-row{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .progress-label{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:var(--blue-dark);white-space:nowrap}
+  .progress-track{flex:1;height:14px;background:#f3e7cf;border-radius:999px;overflow:hidden;border:1.5px solid var(--line)}
+  .progress-fill{height:100%;width:0;background:repeating-linear-gradient(45deg,var(--blue) 0 10px,#7dbdd6 10px 20px);border-radius:999px;transition:width .3s ease}
+  .q-text{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.15rem;margin:.7em 0 .9em}
+  .choices{display:grid;gap:12px}
+  .choice{
+    text-align:left;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--ink);
+    font-family:"Noto Sans JP",sans-serif;font-size:1rem;line-height:1.6;padding:14px 16px;
+    border-radius:16px 21px 15px 22px / 21px 15px 22px 16px;transition:border-color .12s,background .12s;
+  }
+  .choice:hover,.choice:focus-visible{border-color:var(--blue);background:#f2fafd;outline:none}
+  .choice.picked{border-color:var(--pink);background:#fdf0f4}
+  .quiz-foot{margin-top:18px;display:flex;justify-content:space-between;align-items:center}
+  /* 結果 */
+  .result-card{position:relative;overflow:visible;border-color:#f0c9d6;background:linear-gradient(180deg,#fffdf7,#fff6ee)}
+  .ribbon{
+    position:absolute;top:-14px;right:26px;width:34px;height:64px;background:var(--pink);
+    border-radius:4px 4px 0 0;box-shadow:0 3px 6px rgba(194,84,122,.3);
+  }
+  .ribbon::after{content:"";position:absolute;left:0;right:0;bottom:-12px;border-left:17px solid var(--pink);border-right:17px solid var(--pink);border-bottom:12px solid transparent}
+  .stars{color:#e8b64c;letter-spacing:.35em;font-size:1rem}
+  .result-kicker{font-family:"Yomogi",cursive;color:var(--pink-dark);margin:.2em 0 0}
+  .result-type{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,7vw,2.4rem);margin:.05em 0;color:var(--blue-dark)}
+  .result-tagline{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin:0 0 .8em}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+  .stat{background:#fff;border:2px dashed #f0c9d6;border-radius:16px 20px 15px 21px / 20px 15px 21px 16px;padding:12px 14px;text-align:center}
+  .stat .big{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.5rem;color:var(--pink-dark);display:block;line-height:1.3}
+  .stat .cap{font-size:.8rem;color:var(--muted)}
+  h3.sub{font-family:"Zen Maru Gothic",sans-serif;font-size:1.05rem;margin:1.4em 0 .45em;color:var(--ink)}
+  h3.sub::before{content:"✦ ";color:#e8b64c}
+  ul.tight{margin:.2em 0;padding-left:1.3em}
+  ul.tight li{margin:.25em 0}
+  .axis-svg{width:100%;height:auto;display:block}
+  .reco{display:grid;gap:12px;margin-top:10px}
+  .reco-item{background:#fff;border:2px solid var(--line);border-radius:16px 21px 15px 22px / 21px 15px 22px 16px;padding:14px 16px}
+  .reco-item .tag{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:1px 10px;margin-bottom:5px}
+  .reco-item .tag.booth{background:var(--pink)}
+  .reco-item .tag.sample{background:#e8b64c}
+  .reco-item a{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:var(--blue-dark);text-decoration:none}
+  .reco-item a:hover{text-decoration:underline}
+  .reco-item p{margin:.25em 0 0;font-size:.92rem}
+  .price{font-weight:700;color:var(--pink-dark)}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+  .copied{color:var(--blue-dark);font-weight:700;font-size:.9rem;min-height:1.4em;text-align:center;margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:.88rem;margin-top:34px}
+  footer a{color:var(--blue-dark)}
+  .footer-links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-bottom:10px}
+  @media (max-width:480px){ .card{padding:20px 16px} .ribbon{right:16px} }
+
+/* 結果シェアボタン */
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;max-width:100%;box-sizing:border-box}
+.share-actions .btn{flex:1 1 42%;min-height:48px;padding:10px 12px;font-size:.95rem;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.share-actions .btn.pink{background:#fff1f5;border-color:#eda9c0;color:#8f3d5c}
+.share-fallback{margin-top:12px;max-width:100%;box-sizing:border-box}
+.share-fallback p{font-size:.9rem;margin:0 0 6px}
+.share-fallback textarea{width:100%;box-sizing:border-box;min-height:104px;font-size:16px;line-height:1.5;padding:10px;border:2px solid #a8d4e8;border-radius:14px;background:#fff;color:inherit;-webkit-user-select:text;user-select:text}
+@media (max-width:360px){.share-actions .btn{flex-basis:100%}}
+</style>
+<style data-shiori-theme="input-diagnosis">
+/* テーマ: 読書灯と星空 */
+:root{--cream:#232c4a;--paper:#fffaf0;--ink:#3d3a4a;--soft:#625d72;--muted:#625d72;--sky:#7a8fd0;--blue:#7a8fd0;--sky-soft:#dde3f7;--sky-pale:#eef1fc;--pink:#e8b64c;--pink-soft:#fbf0cd;--pink-pale:#fdf8e2;--line:#d9d2e0;--gold:#e8b64c}
+body{background-color:#232c4a;background-image:radial-gradient(circle,#f7ead0 1.6px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.75) 1.1px,transparent 1.5px),radial-gradient(circle at 85% 8%,rgba(232,182,76,.35) 0 60px,transparent 120px);background-size:72px 72px,44px 44px,auto;background-position:0 0,18px 22px,0 0;}
+h1{color:#fdf6e3}
+.lead,.hint{color:#d9def2}
+.hl{background:linear-gradient(transparent 62%,#fbf0cd 62%)}
+.brand{background:#dde3f7;border-color:#7a8fd0;color:#42539c}
+.brand.pink{background:#fbf0cd;border-color:#e8b64c;color:#8a6414}
+.panel,.card{background:#fffaf0;border-color:#d9d2e0}
+.notice{background:#eef1fc;border-color:#7a8fd0;color:#625d72}
+.progress-row,.catch,.today h3,.radar-wrap h3{color:#42539c}
+.bar{border-color:#d9d2e0}.bar i{background:linear-gradient(90deg,#7a8fd0,#e8b64c)}
+.opt{border-color:#d9d2e0}.opt:hover{border-color:#e8b64c}.opt b{color:#8a6414}
+.btn.sky,.btn.blue{background:#eef1fc;border-color:#7a8fd0;color:#42539c}
+.btn.pink{background:#fdf8e2;border-color:#e8b64c;color:#8a6414}
+.share-actions .btn.pink{background:#fdf8e2;border-color:#e8b64c;color:#8a6414}
+.result-card{background:linear-gradient(160deg,#fdf8e2,#eef1fc);border-color:#e8b64c;color:#3d3a4a}
+.result-card::before{background:#e8b64c}
+.result-card::after{content:"★ ★ ★";color:#7a8fd0}
+.result-meta,.mini h3,.stats .pct{color:#8a6414}
+.mini,.today,.stats,.radar-wrap{border-color:#d9d2e0}
+.today{border-color:#7a8fd0}
+.stats{border-color:#e8b64c}
+.rarity{background:#dde3f7;border-color:#7a8fd0;color:#42539c}
+.done-badge{display:inline-flex;align-items:center;gap:6px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.88rem;color:#8a6414;background:#fff;border:2px solid #e8b64c;border-radius:999px;padding:2px 14px 3px;margin:10px auto 0}
+.done-badge .check{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e8b64c;color:#fff;font-size:.72rem;line-height:1}
+</style>
+<style>
+/* 入口リンク（ほんおくの棚） */
+.entrance-back{margin:0 0 10px}
+.entrance-more{margin-top:14px;text-align:center}
+.entrance-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:2px dashed #7fb6cc;border-radius:999px;background:rgba(255,255,255,.85);color:#3d4a57;text-decoration:none;font-weight:700;font-size:.95rem;line-height:1.4}
+.entrance-link:hover,.entrance-link:focus-visible{text-decoration:underline}
+/* 選択状態とフォーカス枠（2026/12/18 不具合修正） */
+.opt.selected,.choice.selected,.choice.picked{border-color:var(--pink,#e07a9b);background:#fdf0f4;box-shadow:inset 0 0 0 1px var(--pink,#e07a9b)}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+button:focus-visible,a:focus-visible,input:focus-visible,.opt:focus-visible,.choice:focus-visible{outline:3px solid var(--sky,#5aa9c9);outline-offset:2px}
+.barrow>span:last-child{white-space:nowrap;text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="entrance-back"><a class="entrance-link" href="https://shiori-ho.github.io/">← ほんおくの棚へ戻る</a></div>
+<p class="brand">しおり｜本棚の奥の事件簿</p>
+    <h1>インプット・<span class="accent">読書タイプ診断</span></h1>
+    <p class="lead">本や作品の楽しみ方を聞く6問で、あなたの「読み方のくせ」を見つけます。</p>
+  </header>
+
+  <!-- スタート -->
+  <section class="card" id="start-card">
+    <h2>どんな診断？</h2>
+    <p>物語に没入する人、設定を掘り下げる人、人物を推す人、言葉を味わう人、伏線の回収にうなる人、感想を語り合う人。同じ一冊でも、楽しみ方は人それぞれです。</p>
+    <p>6つの質問に直感で答えると、6タイプのうち今のあなたに近いものと、合うかもしれない無料ツール・道具をご紹介します。所要時間は1分ほどです。</p>
+    <p class="note">※この診断は医療・心理検査の本物ではなく、楽しむための娯楽診断です。結果は「今の気分に近い読み方」として気軽に受け取ってください。</p>
+    <p class="note">※回答はこの画面の中だけで処理し、外部へ送信することはありません。</p>
+    <div class="center" style="margin-top:18px">
+      <button class="btn" id="start-btn" type="button">診断をはじめる</button>
+    </div>
+  </section>
+
+  <!-- 質問 -->
+  <section class="card hidden" id="quiz-card" aria-live="polite">
+    <div class="progress-row">
+      <span class="progress-label" id="progress-label">質問 1 / 6</span>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <p class="q-text" id="q-text"></p>
+    <div class="choices" id="choices"></div>
+    <div class="quiz-foot">
+      <button class="btn ghost small" id="back-btn" type="button">← ひとつ戻る</button>
+      <span class="note">選ぶと自動で次へ進みます</span>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="card result-card hidden" id="result-card" aria-live="polite">
+    <div class="ribbon" aria-hidden="true"></div>
+    <div class="stars" aria-hidden="true">✦ ✦ ✦</div>
+    <p class="result-kicker">あなたの読書タイプは…</p>
+    <p class="result-type" id="result-type"></p>
+    <p class="result-tagline" id="result-tagline"></p>
+    <p id="result-desc"></p>
+
+    <div class="stat-grid">
+      <div class="stat"><span class="big" id="stat-pct"></span><span class="cap">この診断の回答パターン全体（6問4択＝4096通り）の中で、このタイプになる割合</span></div>
+      <div class="stat"><span class="big" id="stat-per100"></span><span class="cap">同じ割合で換算すると、100人いたらこのくらい</span></div>
+      <div class="stat"><span class="big" id="stat-rarity"></span><span class="cap" id="stat-rarity-cap"></span></div>
+    </div>
+    <p class="note" id="stat-note"></p>
+
+    <h3 class="sub">あなたの楽しみ方バランス</h3>
+    <p class="note">6タイプそれぞれへの近さ（回答のスコア）です。2番目に近かったのは <strong id="second-type"></strong> でした。</p>
+    <svg class="axis-svg" id="axis-svg" viewBox="0 0 640 252" role="img" aria-label="タイプ別スコアの棒グラフ"></svg>
+
+    <h3 class="sub">このタイプの強み</h3>
+    <ul class="tight" id="strengths"></ul>
+
+    <h3 class="sub">つまずきやすい場面</h3>
+    <p id="stumble"></p>
+
+    <h3 class="sub">今日の一手</h3>
+    <p id="today"></p>
+
+    <h3 class="sub">相性のいいタイプ</h3>
+    <p id="compat"></p>
+
+    <h3 class="sub">合うかもしれない道具</h3>
+    <p class="note">読む楽しみを、作る楽しみにもつなげたいときに。無理のない範囲でどうぞ。</p>
+    <div class="reco" id="reco"></div>
+
+    <div class="share-actions"><a class="btn " id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn blue" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn ghost" id="share-other">その他のアプリでシェア</button><button type="button" class="btn blue" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div><div class="entrance-more"><a class="entrance-link" href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></div>
+    <div class="actions">
+      <button class="btn ghost" id="retry-btn" type="button">もう一度診断する</button>
+    </div>
+    <p class="copied" id="copied-msg"></p>
+  </section>
+
+  <footer>
+    <div class="footer-links">
+      <a href="https://note.com/shiori_hondana/n/nac382a115b5c" target="_blank" rel="noopener">note：道具選びガイド</a>
+      <a href="https://shiorihondana.booth.pm/items/9306055" target="_blank" rel="noopener">無料サンプル（¥0）</a>
+      <a href="https://shiori-ho.github.io/creator-diagnosis/" target="_blank" rel="noopener">創作タイプ診断</a>
+    </div>
+    <p>しおり｜本棚の奥の事件簿<br>この診断は娯楽用です。回答は外部へ送信されません。</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* 結果シェア（X／Bluesky／その他アプリ／コピー）。シェア文は各ページの既存生成をそのまま使う */
+function showShareFallback(text){var box=document.getElementById("share-fallback");if(!box)return;var ta=box.querySelector("textarea");box.hidden=false;if(ta){ta.value=text;ta.focus();ta.select();}}
+function copyText(text,onCopied){
+function done(){if(onCopied)onCopied();else if(typeof toast==="function")toast("結果をコピーしました");}
+function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();try{ta.setSelectionRange(0,text.length);}catch(e){}var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}document.body.removeChild(ta);if(ok)done();else showShareFallback(text);}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}
+function wireShare(getText,onCopied){
+var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText()+" @shiori_hondana");});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText()+" @shiorihondana.bsky.social");});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text+" @shiori_hondana"}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(c)c.addEventListener("click",function(){copyText(getText()+" @shiori_hondana",onCopied);});}
+/* 更新：2026/12/14 21:50
+   判定：各選択肢に主タイプ3点・副タイプ1点。
+   同点のときは主タイプとして選んだ回数、次に直近の質問で主タイプに選んだ方を優先。
+   分布（DIST）は6問4択＝4096パターンを全列挙して算出した実数値。 */
+var TYPES = [
+  { id:"monogatari", name:"物語没入派", short:"物語没入", color:"#5aa9c9",
+    tagline:"場面の中に入って、主人公と一緒に歩く人",
+    desc:"あなたは物語の空気の中にすっぽり入って、主人公の隣で一緒にハラハラしたり、ほっとしたりする読み方が得意なタイプ。場面の温度や登場人物の息づかいを感じ取る力があって、「続きが気になる！」という勢いで一気に読めるのが魅力です。",
+    strengths:["場面の空気や緊張感を、自分の体験のように受け取れる","物語の山場や転機を、感情の動きと一緒に覚えていられる","「面白かった！」を勢いよく伝えられるので、人に勧めるのが上手"],
+    stumble:"勢いで読み切ったあと、「どこがどう面白かったんだっけ」と言葉にしようとして手が止まることがあるかもしれません。それは感動が大きかった証拠でもあります。",
+    today:"最近読んで心が動いた場面を1つだけ選んで、「何が起きたか」を3行で書き留めてみてください。感動の置き場所ができます。",
+    compat:{ type:3, reason:"言葉味わい派と一緒に読むと、あなたが感じた場面の熱を、相手が一文の美しさで言葉にしてくれて、余韻が二重に深まります。" },
+    reco:[
+      { tag:"無料ツール", name:"あらすじ3行メーカー", url:"https://shiori-ho.github.io/synopsis-maker/", price:"", text:"心が動いた場面を3行にまとめると、感想も自分の物語のあらすじも書きやすくなるかもしれません。" },
+      { tag:"無料ツール", name:"今日の創作クエスト", url:"https://shiori-ho.github.io/today-quest/", price:"", text:"読んで高まった気持ちを、その日の小さな創作のお題に変えてみるのも合うかもしれません。" },
+      { tag:"BOOTH", name:"プロット構成ボード", url:"https://shiorihondana.booth.pm/items/9390480", price:"¥700", text:"「この山場、どう組み立てられてるんだろう」を自分の物語でも試したくなったら、合うかもしれません。" }
+    ] },
+  { id:"settei", name:"設定掘り下げ派", short:"設定掘り下げ", color:"#7a9e43",
+    tagline:"世界の仕組みを解きほぐすのが楽しい人",
+    desc:"あなたは世界の仕組みや歴史、道具の由来といった「裏側の設計」を見つけるのが楽しいタイプ。説明のくだりで立ち止まって「なるほど、だからこうなってるのか」とつながる瞬間に喜びを感じる、作品の土台を味わえる読み手です。",
+    strengths:["設定同士のつながりや、世界観の整合性に気づける","細部を覚えているので、考察や二次創作の土台がしっかりしている","「なぜそうなるのか」を考える力が、自分の創作の説得力になる"],
+    stumble:"設定を掘り下げるのが楽しくて、本編の続きや自分の創作の手が止まってしまうことがあるかもしれません。掘った分は、きっとあとで効いてきます。",
+    today:"気になった設定を1つだけメモして、「この仕組みがあると、どんな場面が生まれるか」を一行添えてみてください。",
+    compat:{ type:4, reason:"伏線回収派と一緒に読むと、あなたが掘り下げた設定の知識が、相手の見つけた伏線の裏付けになって考察が一気に進みます。" },
+    reco:[
+      { tag:"無料ツール", name:"作中年表・年齢自動計算", url:"https://shiori-ho.github.io/timeline-age/", price:"", text:"世界の歴史や人物の年齢を年表で見渡すと、設定のつながりが確かめやすくなるかもしれません。" },
+      { tag:"無料ツール", name:"表記ゆれチェック", url:"https://shiori-ho.github.io/notation-check/", price:"", text:"地名や用語の書き方をそろえると、自分の世界観メモも読み返しやすくなるかもしれません。" },
+      { tag:"BOOTH", name:"プロジェクト管理", url:"https://shiorihondana.booth.pm/items/9390594", price:"¥700", text:"設定資料やメモが増えてきたら、置き場所をひとつにまとめる道具が合うかもしれません。" }
+    ] },
+  { id:"jinbutsu", name:"人物推し派", short:"人物推し", color:"#e07a9b",
+    tagline:"登場人物の関係に心が動く人",
+    desc:"あなたは登場人物同士の関係の機微に心が動くタイプ。「この二人の距離感、たまらない」という一瞬を見逃さず、人物の気持ちの移り変わりを丁寧に追える読み手です。推しの場面を何度も読み返す時間も、大切な楽しみ方です。",
+    strengths:["人物の気持ちの変化や、関係の温度差に敏感に気づける","「この人ならこう言う」という口調や振る舞いの理解が深い","人物への愛着が、感想や二次創作の原動力になる"],
+    stumble:"推しの出番が少ない巻や場面では、少し寂しくなって読む手が緩むことがあるかもしれません。それだけ人物を大切に読んでいるということです。",
+    today:"推しの登場人物について、「この人の一番好きな言い方」を1つ書き留めてみてください。自分の人物づくりのヒントにもなります。",
+    compat:{ type:5, reason:"語り合い派と一緒に読むと、あなたの推しへの愛を相手が受け止めて広げてくれて、感想の時間がもっと楽しくなります。" },
+    reco:[
+      { tag:"無料ツール", name:"セリフ口調チェック", url:"https://shiori-ho.github.io/dialogue-check/", price:"", text:"人物ごとの言い方の違いを確かめると、推しの口調の魅力も自分の人物も際立つかもしれません。" },
+      { tag:"無料ツール", name:"感想整理・読み手への質問メーカー", url:"https://shiori-ho.github.io/feedback-questions/", price:"", text:"人物への気持ちを質問の形にすると、感想が伝えやすくなるかもしれません。" },
+      { tag:"BOOTH", name:"人物相関図", url:"https://shiorihondana.booth.pm/items/9390344", price:"¥700", text:"関係の機微を図にしておくと、推し同士の距離感が見渡しやすくなるかもしれません。" }
+    ] },
+  { id:"kotoba", name:"言葉味わい派", short:"言葉味わい", color:"#b07cc6",
+    tagline:"一文の響きをゆっくり味わう人",
+    desc:"あなたは心に残る一文や、題名・帯の言葉の美しさに立ち止まれるタイプ。速く読み切るより、言い回しの響きをゆっくり味わう読み方が似合います。気に入った言葉を書き写したり、口に出して確かめたりする時間も楽しみの一つです。",
+    strengths:["一文の響きや言葉選びの妙に気づける、耳のいい読み手","気に入った表現の蓄積が、自分の文章の語彙やリズムになる","題名や帯の言葉から、作品の空気を読み取るのが上手"],
+    stumble:"美しい一文に出会うと先へ進むのがもったいなくて、読書がゆっくりになることがあるかもしれません。その味わい方自体が、あなたの楽しみ方です。",
+    today:"今日出会った気に入りの言い回しを1つ、ノートやメモに書き写してみてください。集まると自分の言葉の引き出しになります。",
+    compat:{ type:0, reason:"物語没入派と一緒に読むと、相手が場面の熱を運んできて、あなたがその熱を言葉で留める、いい役割分担になります。" },
+    reco:[
+      { tag:"無料ツール", name:"タイトルメーカー", url:"https://shiori-ho.github.io/title-maker/", price:"", text:"言葉の響きを比べながら題名を考える時間が、合うかもしれません。" },
+      { tag:"無料ツール", name:"文字数カウンター", url:"https://shiori-ho.github.io/text-counter/", price:"", text:"書き写した一文や自分の文章の長さを確かめながら整えるのに、合うかもしれません。" },
+      { tag:"BOOTH", name:"お品書き", url:"https://shiorihondana.booth.pm/items/9390765", price:"¥300", text:"言葉で作品の魅力を伝える場面では、見せ方を整える道具が合うかもしれません。" }
+    ] },
+  { id:"fukusen", name:"伏線回収派", short:"伏線回収", color:"#e08a4c",
+    tagline:"引っかかりを覚えていて、回収でうなる人",
+    desc:"あなたは「あれ、これ前にも出てきたような…」という小さな引っかかりを覚えていて、回収の瞬間にうなれるタイプ。作者の仕掛けに気づく観察眼と、読み返して確かめる丁寧さが魅力です。ミステリーでも日常ものでも、その目は効きます。",
+    strengths:["小さな違和感や繰り返しの描写に気づける観察眼がある","読み返して確かめる丁寧さで、作品の仕掛けを味わい尽くせる","「約束を守る物語」の組み立て方を、自分の創作にも活かせる"],
+    stumble:"伏線を探す目が働きすぎて、素直に驚く楽しみを先回りしてしまうことがあるかもしれません。当たっても外れても、考察自体が楽しいはずです。",
+    today:"今読んでいる作品で気になっている引っかかりを1つメモして、「どう回収されたら嬉しいか」を添えてみてください。",
+    compat:{ type:1, reason:"設定掘り下げ派と一緒に読むと、あなたが見つけた伏線の裏側を相手の設定知識が支えてくれて、回収の喜びが倍になります。" },
+    reco:[
+      { tag:"無料ツール", name:"感想整理・読み手への質問メーカー", url:"https://shiori-ho.github.io/feedback-questions/", price:"", text:"「あの場面は伏線でしたか？」のような質問にすると、考察が感想として伝えやすくなるかもしれません。" },
+      { tag:"無料ツール", name:"作中年表・年齢自動計算", url:"https://shiori-ho.github.io/timeline-age/", price:"", text:"出来事の順序を年表で確かめると、伏線の張られ方が見えやすくなるかもしれません。" },
+      { tag:"BOOTH", name:"伏線・約束 回収台帳", url:"https://shiorihondana.booth.pm/items/9390653", price:"¥700", text:"自分の物語で張った伏線や約束を台帳で見守る道具が、合うかもしれません。" }
+    ] },
+  { id:"katari", name:"語り合い派", short:"語り合い", color:"#4ca3a3",
+    tagline:"読んだ気持ちを誰かと分け合う人",
+    desc:"あなたは読んだ気持ちを誰かと分け合うことで、楽しみが何倍にもなるタイプ。人によって受け取り方が違うところを聞くのが好きで、感想を言葉にするうちに自分の読みも深まっていきます。読書会や感想のやり取りが似合う読み手です。",
+    strengths:["感想を言葉にする力があって、自分の読みを深めていける","人の受け取り方の違いを楽しめる、開かれた読み手","作品の魅力を伝えるのが上手で、周りの読書の輪を広げられる"],
+    stumble:"語り合える相手が見つからないとき、感動の置き場所に困ることがあるかもしれません。書き残しておくと、あとで語る種になります。",
+    today:"最近読んだ作品について、「誰かに聞いてみたいこと」を1つだけ書き留めてみてください。語り合いの入口になります。",
+    compat:{ type:2, reason:"人物推し派と一緒に読むと、相手の推しへの愛を受け止めながら、あなたが感想の輪を広げていく楽しい組み合わせになります。" },
+    reco:[
+      { tag:"無料ツール", name:"感想整理・読み手への質問メーカー", url:"https://shiori-ho.github.io/feedback-questions/", price:"", text:"感想を質問の形に整えると、語り合いのきっかけが作りやすくなるかもしれません。" },
+      { tag:"無料ツール", name:"投稿フックメーカー", url:"https://shiori-ho.github.io/post-hook-maker/", price:"", text:"読んだ気持ちを短い投稿にするとき、最初の一文の案出しに合うかもしれません。" },
+      { tag:"BOOTH", name:"お品書き", url:"https://shiorihondana.booth.pm/items/9390765", price:"¥300", text:"好きな作品や自分の本を紹介する場面では、見せ方を整える道具が合うかもしれません。" }
+    ] }
+];
+
+/* 質問：各選択肢 { text, main(3点), sub(1点) } */
+var QUESTIONS = [
+  { q:"新しい本や作品に出会って、最初に心が動くのは？", choices:[
+    { text:"主人公が一歩踏み出す、物語が動き出す場面", main:0, sub:2 },
+    { text:"世界の仕組みや歴史が見えてくる説明", main:1, sub:3 },
+    { text:"登場人物同士の関係の、ちょっとした気配", main:2, sub:4 },
+    { text:"思わず線を引きたくなる、心に残る一文", main:3, sub:5 } ] },
+  { q:"読んでいる途中で、つい立ち止まるのは？", choices:[
+    { text:"「あれ、これ前にも出てきたような…」という引っかかり", main:4, sub:0 },
+    { text:"「この気持ち、誰かに話したい！」と思う場面", main:5, sub:1 },
+    { text:"景色や空気の中にすっぽり入ってしまう感覚", main:0, sub:2 },
+    { text:"地名や道具の由来が分かってくるくだり", main:1, sub:3 } ] },
+  { q:"読み終わったあと、まずしたくなるのは？", choices:[
+    { text:"推しの登場人物の場面をもう一度読み返す", main:2, sub:4 },
+    { text:"気に入った言い回しをノートに書き写す", main:3, sub:5 },
+    { text:"張られていた伏線がどう回収されたか確かめる", main:4, sub:0 },
+    { text:"感想を誰かと語り合ったり、書き残したりする", main:5, sub:1 } ] },
+  { q:"本棚や配信一覧で、つい手が伸びるのは？", choices:[
+    { text:"「続きが気になる！」と一気に読めそうな物語", main:0, sub:4 },
+    { text:"世界観や設定資料がたっぷりありそうな作品", main:1, sub:5 },
+    { text:"表紙の人物の表情に惹かれる作品", main:2, sub:0 },
+    { text:"題名や帯の言葉がきれいな作品", main:3, sub:1 } ] },
+  { q:"読書会や感想を聞く場面で、楽しいのは？", choices:[
+    { text:"「あの場面、実は伏線だったんだよ」と明かす瞬間", main:4, sub:2 },
+    { text:"人によって受け取り方が違うところを聞くこと", main:5, sub:3 },
+    { text:"物語の山場をみんなで思い出して盛り上がること", main:0, sub:4 },
+    { text:"設定の細かいところを掘り下げて話すこと", main:1, sub:5 } ] },
+  { q:"自分で物語を作るなら、まず決めたいのは？", choices:[
+    { text:"主人公と相棒など、人物同士の関係", main:2, sub:0 },
+    { text:"物語の核になる、印象的な一文や題名", main:3, sub:1 },
+    { text:"最後に回収したい伏線や約束", main:4, sub:2 },
+    { text:"読んだ人が語りたくなる場面や問い", main:5, sub:3 } ] }
+];
+
+/* 分布：4096パターン全列挙の実数値（タイプ順） */
+var DIST = [
+  { count:627, pct:15.31 },
+  { count:627, pct:15.31 },
+  { count:692, pct:16.89 },
+  { count:692, pct:16.89 },
+  { count:729, pct:17.80 },
+  { count:729, pct:17.80 }
+];
+var SAMPLE = { tag:"無料サンプル", name:"無料サンプル集", url:"https://shiorihondana.booth.pm/items/9306055", price:"¥0",
+  text:"まずは無料で、道具の使い心地を試してみたいときにどうぞ。" };
+
+var answers = [];   /* 選択肢インデックス */
+var current = 0;
+var lastResult = null;
+
+function $(id){ return document.getElementById(id); }
+
+function judge(ans){
+  var score=[0,0,0,0,0,0], mainHits=[0,0,0,0,0,0], lastMain=[-1,-1,-1,-1,-1,-1];
+  ans.forEach(function(a,q){
+    var o=QUESTIONS[q].choices[a];
+    score[o.main]+=3; score[o.sub]+=1; mainHits[o.main]++; lastMain[o.main]=q;
+  });
+  var order=[0,1,2,3,4,5].sort(function(x,y){
+    return score[y]-score[x] || mainHits[y]-mainHits[x] || lastMain[y]-lastMain[x] || x-y;
+  });
+  return { score:score, order:order };
+}
+
+function maxScore(t){
+  var mx=0;
+  QUESTIONS.forEach(function(q){
+    var best=0;
+    q.choices.forEach(function(o){ best=Math.max(best, o.main===t?3:(o.sub===t?1:0)); });
+    mx+=best;
+  });
+  return mx;
+}
+
+function rarityLabel(pct){
+  if(pct < 16) return "少しめずらしいほう";
+  if(pct < 17.5) return "ほどよいバランス";
+  return "出やすいほう";
+}
+
+function showQuestion(){
+  $("progress-label").textContent = "質問 " + (current+1) + " / " + QUESTIONS.length;
+  $("progress-fill").style.width = (current/QUESTIONS.length*100) + "%";
+  $("q-text").textContent = QUESTIONS[current].q;
+  $("back-btn").style.visibility = current===0 ? "hidden" : "visible";
+  var box = $("choices");
+  box.innerHTML = "";
+  QUESTIONS[current].choices.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.type="button"; b.className="choice"; b.textContent=c.text;
+    if(answers[current]===i) b.classList.add("picked");
+    b.setAttribute("aria-pressed", String(answers[current]===i));
+    b.addEventListener("click", function(e){
+      answers[current]=i;
+      if(e.detail)b.blur();
+      var btns=box.querySelectorAll(".choice");
+      btns.forEach(function(x){ x.classList.remove("picked"); x.setAttribute("aria-pressed","false"); });
+      b.classList.add("picked");
+      b.setAttribute("aria-pressed","true");
+      setTimeout(function(){
+        if(current < QUESTIONS.length-1){ current++; showQuestion(); }
+        else { showResult(); }
+      }, 180);
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderAxis(score){
+  var svg=$("axis-svg");
+  var W=640, labelW=150, barX=labelW+10, barMaxW=W-barX-70, rowH=40, top=8, barH=22;
+  var html="";
+  TYPES.forEach(function(t,i){
+    var y=top+i*rowH;
+    var w=Math.round(barMaxW * score[i] / maxScore(i));
+    html += '<text x="'+labelW+'" y="'+(y+barH-6)+'" text-anchor="end" font-size="16" fill="#4a3f35" font-family="Zen Maru Gothic,sans-serif" font-weight="700">'+t.short+'</text>';
+    html += '<rect x="'+barX+'" y="'+y+'" width="'+barMaxW+'" height="'+barH+'" rx="11" fill="#f3e7cf"/>';
+    html += '<rect x="'+barX+'" y="'+y+'" width="'+Math.max(w,barH)+'" height="'+barH+'" rx="11" fill="'+t.color+'"/>';
+    html += '<text x="'+(barX+barMaxW+10)+'" y="'+(y+barH-6)+'" font-size="15" fill="#8a7a6a">'+score[i]+'点</text>';
+  });
+  svg.innerHTML=html;
+}
+
+function showResult(){
+try{localStorage.setItem("shiori-done-input-diagnosis",JSON.stringify({result:(typeof t!=="undefined"&&t.name)||"",date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
+  $("progress-fill").style.width="100%";
+  var r=judge(answers);
+  var top=r.order[0], second=r.order[1];
+  var t=TYPES[top], d=DIST[top];
+  var per100=Math.round(d.pct);
+  lastResult={ type:t, pct:d.pct, per100:per100, second:TYPES[second] };
+
+  $("quiz-card").classList.add("hidden");
+  $("result-card").classList.remove("hidden");
+  $("result-type").textContent=t.name;
+  $("result-tagline").textContent=t.tagline;
+  $("result-desc").textContent=t.desc;
+  $("stat-pct").textContent=d.pct.toFixed(1)+"%";
+  $("stat-per100").textContent="約"+per100+"人";
+  $("stat-rarity").textContent=rarityLabel(d.pct);
+  $("stat-rarity-cap").textContent="6タイプの中での出やすさ（分布に基づく目安）";
+  $("stat-note").textContent="※割合は実在の調査結果ではなく、この診断の全回答パターン4096通りを数えたとき、"+t.name+"になるのが"+d.count+"通り（"+d.pct.toFixed(2)+"%）という計算上の分布です。";
+  $("second-type").textContent=TYPES[second].name;
+  renderAxis(r.score);
+
+  var ul=$("strengths"); ul.innerHTML="";
+  t.strengths.forEach(function(s){
+    var li=document.createElement("li"); li.textContent=s; ul.appendChild(li);
+  });
+  $("stumble").textContent=t.stumble;
+  $("today").textContent=t.today;
+  $("compat").textContent="相性がいいのは"+TYPES[t.compat.type].name+"。"+t.compat.reason;
+
+  var reco=$("reco"); reco.innerHTML="";
+  t.reco.concat([SAMPLE]).forEach(function(item){
+    var div=document.createElement("div"); div.className="reco-item";
+    var tagCls=item.tag==="BOOTH"?"tag booth":(item.tag==="無料サンプル"?"tag sample":"tag");
+    var priceHtml=item.price?' <span class="price">'+item.price+'</span>':"";
+    div.innerHTML='<span class="'+tagCls+'">'+item.tag+'</span><br>'+
+      '<a href="'+item.url+'" target="_blank" rel="noopener">'+item.name+'</a>'+priceHtml+
+      '<p>'+item.text+'</p>';
+    reco.appendChild(div);
+  });
+  $("copied-msg").textContent="";
+  window.scrollTo({ top:0, behavior:"smooth" });
+}
+
+$("start-btn").addEventListener("click", function(){
+  $("start-card").classList.add("hidden");
+  $("quiz-card").classList.remove("hidden");
+  current=0; answers=[];
+  showQuestion();
+});
+$("back-btn").addEventListener("click", function(e){
+  if(e.detail)e.currentTarget.blur();
+  if(current>0){ current--; showQuestion(); }
+});
+$("retry-btn").addEventListener("click", function(){
+  $("result-card").classList.add("hidden");
+  $("quiz-card").classList.remove("hidden");
+  current=0; answers=[];
+  showQuestion();
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+function shareText(){
+  if(!lastResult) return "";
+  return "わたしの読書タイプは「"+lastResult.type.name+"」でした（この診断の回答パターン全体で約"+lastResult.pct.toFixed(1)+"%、100人いたら約"+lastResult.per100+"人くらい）。2番目に近かったのは"+lastResult.second.name+"。\nインプット・読書タイプ診断｜しおり｜本棚の奥の事件簿\nhttps://shiori-ho.github.io/input-diagnosis/ #ほんおく事件簿 #読書タイプ診断";
+}
+wireShare(shareText, function(){
+  $("copied-msg").textContent="コピーしました。そのまま貼ってシェアできます。";
+});
+</script>
+<script data-shiori-done="input-diagnosis">
+(function(){
+var KEY="shiori-done-input-diagnosis",last="";
+function visible(el){for(var n=el;n&&n!==document.body;n=n.parentElement){var s=getComputedStyle(n);if(s.display==="none"||s.visibility==="hidden")return false;if(n.hidden)return false;}return true;}
+function check(){
+  var el=document.getElementById("result-name")||document.getElementById("result-type")||document.querySelector(".result-name");
+  if(!el)return;
+  var name=(el.textContent||"").replace(/★/g,"").trim();
+  if(!name||name===last||!visible(el))return;
+  last=name;
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10),answers:(JSON.parse(localStorage.getItem(KEY)||"null")||{}).answers}));}catch(e){}
   var card=el.closest?el.closest(".result-card"):null;
   if(!card)card=el.parentElement;
   if(card&&!card.querySelector(".done-badge")){
