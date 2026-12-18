@@ -369,6 +369,7 @@ function chartSVG(scores){
 }
 
 function showResult(){
+try{localStorage.setItem("shiori-done-voice-diagnosis",JSON.stringify({result:(typeof t!=="undefined"&&t.name)||"",date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
   var r = scoreAll();
   var order = rankOrder(r.scores, r.mains);
   var top = order[0], second = order[1];
@@ -440,7 +441,7 @@ function showResult(){
   });
 }
 
-renderQuestion();
+(function(){try{var saved=JSON.parse(localStorage.getItem("shiori-done-voice-diagnosis")||"null");if(saved&&Array.isArray(saved.answers)&&typeof QUESTIONS!=="undefined"&&saved.answers.length===QUESTIONS.length){answers=saved.answers.slice();showResult();return;}}catch(e){}renderQuestion();})();
 </script>
 <script data-shiori-done="voice-diagnosis">
 (function(){
@@ -452,7 +453,7 @@ function check(){
   var name=(el.textContent||"").replace(/★/g,"").trim();
   if(!name||name===last||!visible(el))return;
   last=name;
-  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10),answers:(JSON.parse(localStorage.getItem(KEY)||"null")||{}).answers}));}catch(e){}
   var card=el.closest?el.closest(".result-card"):null;
   if(!card)card=el.parentElement;
   if(card&&!card.querySelector(".done-badge")){
