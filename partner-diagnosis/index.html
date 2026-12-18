@@ -382,6 +382,7 @@ var aria=vals.map(function(v){return v.label+" "+v.value;}).join("、");
 return '<svg viewBox="-52 -4 404 284" role="img" aria-label="6軸レーダーチャート。'+aria+'（各軸100が最大）">'+grid+spokes+shape+dots+labels+"</svg>";
 }
 function showResult(){
+try{localStorage.setItem("shiori-done-partner-diagnosis",JSON.stringify({result:(typeof t!=="undefined"&&t.name)||"",date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
 var r=diagnose(answers),t=TYPES[r.type],st=STATS[r.type],second=secondType(r.type,r.scores,answers);
 $("quiz-panel").hidden=true;
 $("result-panel").hidden=false;
@@ -431,7 +432,7 @@ window.scrollTo({top:0,behavior:"smooth"});
 window.scrollTo({top:0,behavior:"smooth"});
 }
 $("back").addEventListener("click",function(e){if(e.detail)e.currentTarget.blur();if(current>0){current--;renderQuestion();}});
-renderQuestion();
+(function(){try{var saved=JSON.parse(localStorage.getItem("shiori-done-partner-diagnosis")||"null");if(saved&&Array.isArray(saved.answers)&&typeof QUESTIONS!=="undefined"&&saved.answers.length===QUESTIONS.length){answers=saved.answers.slice();showResult();return;}}catch(e){}renderQuestion();})();
 }
 </script>
 <script data-shiori-done="partner-diagnosis">
@@ -444,7 +445,7 @@ function check(){
   var name=(el.textContent||"").replace(/★/g,"").trim();
   if(!name||name===last||!visible(el))return;
   last=name;
-  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10),answers:(JSON.parse(localStorage.getItem(KEY)||"null")||{}).answers}));}catch(e){}
   var card=el.closest?el.closest(".result-card"):null;
   if(!card)card=el.parentElement;
   if(card&&!card.querySelector(".done-badge")){
