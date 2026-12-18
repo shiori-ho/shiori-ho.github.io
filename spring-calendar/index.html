@@ -1,4 +1,4 @@
-<!-- 更新：2026/12/18 09:38 -->
+<!-- 更新：2026/12/18 10:05 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
@@ -96,6 +96,19 @@ footer{color:var(--soft);font-size:.9rem;margin-top:32px}
 </section>
 
 <section class="panel">
+<h2>1月公募・提出直前の最終確認</h2>
+<p>1月は締切が段階的に集まります。1月上旬締切の分は年明けすぐ（1/5ごろ）、下旬締切の分は1/25ごろに、公式要項を開いて最終確認するのが目安です。個別の条件は主催者の公式案内で確かめてください。</p>
+<label class="check"><input type="checkbox" class="chk3">締切の日時と、提出方法（フォーム・郵送・メール）を公式で再確認した</label>
+<label class="check"><input type="checkbox" class="chk3">文字数・枚数、完結必須かどうか、部門を再確認した</label>
+<label class="check"><input type="checkbox" class="chk3">生成AI利用の可否と申告場所を公式要項で確認した</label>
+<label class="check"><input type="checkbox" class="chk3">未発表の範囲と、他コンテストとの重複応募を確認した</label>
+<label class="check"><input type="checkbox" class="chk3">提出ファイルの形式・ファイル名・文字コードを確認した</label>
+<label class="check"><input type="checkbox" class="chk3">提出前に、控え（元データと提出版）を保存した</label>
+<div class="total" id="chk3Total">チェック：0 / 6</div>
+<p>九州コミティア11の申込締切は2027年1月12日18時です。イベント申込と公募提出が重なる週は、先に締切の早い方から片付けるのがおすすめです。</p>
+</section>
+
+<section class="panel">
 <h2>このページをシェア</h2>
 <p>申込締切を忘れそうな人へ、そのまま送れます。</p>
 <div class="share-actions">
@@ -149,6 +162,7 @@ update();
 }
 bindChecks('chk','chkTotal',6);
 bindChecks('chk2','chk2Total',5);
+bindChecks('chk3','chk3Total',6);
 const shareText='春イベントの申込締切、開催日より先に来ます。公式確認日と終了表示つきでまとめました。\nhttps://shiori-ho.github.io/spring-calendar/\n#ほんおく事件簿 #同人イベント';
 function showFallback(){
 const box=document.getElementById('share-fallback');
