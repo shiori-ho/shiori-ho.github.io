@@ -350,10 +350,10 @@ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.s
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}
 function wireShare(getText,onCopied){
 var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
-if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
-if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
-if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
-if(c)c.addEventListener("click",function(){copyText(getText(),onCopied);});}
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText()+" @shiori_hondana");});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText()+" @shiorihondana.bsky.social");});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text+" @shiori_hondana"}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(c)c.addEventListener("click",function(){copyText(getText()+" @shiori_hondana",onCopied);});}
 function radarSvg(values){
 var cx=160,cy=150,R=92;
 function point(j,r){var ang=-Math.PI/2+j*2*Math.PI/5;return[cx+r*Math.cos(ang),cy+r*Math.sin(ang)];}
@@ -388,6 +388,7 @@ else{showResult();}
 });
 }
 function showResult(){
+try{localStorage.setItem("shiori-done-hero-diagnosis",JSON.stringify({result:(typeof t!=="undefined"&&t.name)||"",date:new Date().toISOString().slice(0,10),answers:answers}));}catch(e){}
 var r=diagnose(answers),t=TYPES[r.type],second=TYPES[r.second],partner=TYPES[t.partner];
 var dist=distribution();
 var pct=dist.counts[r.type]/dist.total*100;
@@ -437,7 +438,7 @@ window.scrollTo({top:0,behavior:"smooth"});
 window.scrollTo({top:0,behavior:"smooth"});
 }
 $("back").addEventListener("click",function(e){if(e.detail)e.currentTarget.blur();if(current>0){current--;renderQuestion();}});
-renderQuestion();
+(function(){try{var saved=JSON.parse(localStorage.getItem("shiori-done-hero-diagnosis")||"null");if(saved&&Array.isArray(saved.answers)&&typeof QUESTIONS!=="undefined"&&saved.answers.length===QUESTIONS.length){answers=saved.answers.slice();showResult();return;}}catch(e){}renderQuestion();})();
 }
 </script>
 <script data-shiori-done="hero-diagnosis">
@@ -450,7 +451,7 @@ function check(){
   var name=(el.textContent||"").replace(/★/g,"").trim();
   if(!name||name===last||!visible(el))return;
   last=name;
-  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify({result:name,date:new Date().toISOString().slice(0,10),answers:(JSON.parse(localStorage.getItem(KEY)||"null")||{}).answers}));}catch(e){}
   var card=el.closest?el.closest(".result-card"):null;
   if(!card)card=el.parentElement;
   if(card&&!card.querySelector(".done-badge")){
