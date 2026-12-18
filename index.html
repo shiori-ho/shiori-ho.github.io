@@ -102,9 +102,13 @@ footer a{ color:#2f637c; }
 .hero{display:grid;grid-template-columns:1.25fr .85fr;gap:8px 22px;align-items:center;margin:6px 0 20px}
 .hero .lead{margin-bottom:10px}
 .hero-moment{margin:0;color:#8f3d5c;font-family:"Yomogi",cursive;font-size:1rem}
-.hero-scene{width:100%;height:auto;max-width:330px;justify-self:center}
+.hero-scene{width:100%;height:auto;max-width:380px;justify-self:center;border-radius:28px;box-shadow:0 10px 28px rgba(120,90,60,.18);animation:heroFade 1.2s ease both}
+@keyframes heroFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:640px){.hero{grid-template-columns:1fr}.hero-scene{max-width:260px;order:-1;margin-top:4px}}
-.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.menu-title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.15rem;margin:4px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;position:sticky;top:0;z-index:5;background:rgba(255,248,236,.94);padding:10px 0;backdrop-filter:blur(6px)}
+.filter-btn[data-filter="premium"]{border-color:#c99a2e;background:#fff6dd}
+.filter-btn[data-filter="premium"].is-active{background:#ffe9a8;border-color:#b07a1e;color:#5c4210}
 .filter-btn{font:inherit;cursor:pointer;min-height:52px;min-width:44px;padding:8px 16px;text-align:left;
   background:var(--paper);color:var(--ink);border:2px solid var(--line);
   border-radius:20px 24px 18px 26px/24px 18px 26px 20px;box-shadow:0 2px 0 #efe2c8}
@@ -123,7 +127,7 @@ footer a{ color:#2f637c; }
 .card[data-category="fortune"]::before{background:#b07a3f}
 .card[hidden]{display:none}
 .done-clear{min-height:44px;padding:6px 16px}
-@media (prefers-reduced-motion:reduce){.card,.filter-btn{transition:none}.card:hover,.filter-btn:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.card,.filter-btn{transition:none}.card:hover,.filter-btn:hover{transform:none}.hero-scene{animation:none}}
 </style>
 </head>
 <body>
@@ -135,30 +139,16 @@ footer a{ color:#2f637c; }
       <p class="lead">一行の前で止まったとき、次の一手だけが見えれば進めます。しおりの小さな道具箱は、その瞬間のための診断と無料ツール置き場です。入力した内容は外部に送信されません。</p>
       <p class="hero-moment">机の明かりの下、開いた原稿としおり一枚。まずは気になる棚からどうぞ。しおり、挟んでおきました🔖</p>
     </div>
-    <svg class="hero-scene" viewBox="0 0 320 220" role="img" aria-label="机の明かりの下で開いた原稿にしおりが挟まっている絵">
-      <defs>
-        <radialGradient id="lampGlow" cx="50%" cy="38%" r="55%">
-          <stop offset="0%" stop-color="#ffe9b8" stop-opacity=".95"/>
-          <stop offset="100%" stop-color="#ffe9b8" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <ellipse cx="160" cy="96" rx="150" ry="92" fill="url(#lampGlow)"/>
-      <circle cx="160" cy="52" r="17" fill="#f6c453"/>
-      <path d="M160 69 L118 150 M160 69 L202 150" stroke="#e8b64c" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-      <path d="M52 158 Q106 138 160 156 Q214 138 268 158 L268 196 Q214 178 160 194 Q106 178 52 196 Z" fill="#fffdf7" stroke="#d9c9a8" stroke-width="3"/>
-      <path d="M160 156 L160 194" stroke="#d9c9a8" stroke-width="3"/>
-      <path d="M72 166 Q108 154 142 164 M72 180 Q108 168 142 178 M178 164 Q212 154 248 166 M178 178 Q212 168 248 178" stroke="#b9cbd6" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <path d="M196 150 L196 204 L208 194 L220 204 L220 150 Z" fill="#e07a9b"/>
-      <circle cx="86" cy="112" r="3.5" fill="#5aa9c9"/><circle cx="240" cy="104" r="3" fill="#e07a9b"/><circle cx="262" cy="132" r="2.6" fill="#5aa9c9"/>
-    </svg>
+    <img class="hero-scene" src="./hero-illustration.webp" alt="夜の机で、卓上灯の明かりの下、開いた原稿の上で鉛筆を持った手が止まっている水彩イラスト" width="740" height="670" loading="eager">
   </section>
 
+  <p class="menu-title">何を探してる？　まずはプレミアム診断からどうぞ🔖</p>
   <nav class="filters" aria-label="道具の絞り込み">
-    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true"><span class="filter-name">すべて</span><span class="filter-moment">棚を全部見る</span><span class="filter-count" data-count-for="all">41件</span></button>
-    <button type="button" class="filter-btn" data-filter="diagnosis" aria-pressed="false"><span class="filter-name">診断</span><span class="filter-moment">自分の癖を知りたい</span><span class="filter-count" data-count-for="diagnosis">12件</span></button>
     <button type="button" class="filter-btn" data-filter="premium" aria-pressed="false"><span class="filter-name">プレミアム診断</span><span class="filter-moment">じっくり深く見たい</span><span class="filter-count" data-count-for="premium">5件</span></button>
+    <button type="button" class="filter-btn" data-filter="diagnosis" aria-pressed="false"><span class="filter-name">診断</span><span class="filter-moment">自分の癖を知りたい</span><span class="filter-count" data-count-for="diagnosis">12件</span></button>
     <button type="button" class="filter-btn" data-filter="tool" aria-pressed="false"><span class="filter-name">無料ツール</span><span class="filter-moment">今すぐ一手がほしい</span><span class="filter-count" data-count-for="tool">22件</span></button>
     <button type="button" class="filter-btn" data-filter="fortune" aria-pressed="false"><span class="filter-name">占い・おみくじ</span><span class="filter-moment">背中を押してほしい</span><span class="filter-count" data-count-for="fortune">2件</span></button>
+    <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true"><span class="filter-name">すべて</span><span class="filter-moment">棚を全部見る</span><span class="filter-count" data-count-for="all">41件</span></button>
   </nav>
   <p class="filter-status" id="filter-status" aria-live="polite">41件を表示中</p>
   <p class="done-note"><span>診断の「やったよ」の印は、このブラウザの中だけに記録されます。</span><button type="button" class="done-clear" id="done-clear">やった印を消す</button></p>
