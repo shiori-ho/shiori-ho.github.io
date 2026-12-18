@@ -325,10 +325,10 @@ function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.s
 if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}}
 function wireShare(getText,onCopied){
 var x=document.getElementById("share-x"),b=document.getElementById("share-bsky"),o=document.getElementById("share-other"),c=document.getElementById("share-copy");
-if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText());});
-if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText());});
-if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
-if(c)c.addEventListener("click",function(){copyText(getText(),onCopied);});}
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(getText()+" @shiori_hondana");});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(getText()+" @shiorihondana.bsky.social");});
+if(o)o.addEventListener("click",function(){var text=getText();if(navigator.share){navigator.share({text:text+" @shiori_hondana"}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,onCopied);});}else{copyText(text,onCopied);}});
+if(c)c.addEventListener("click",function(){copyText(getText()+" @shiori_hondana",onCopied);});}
 function renderQuestion(){
 var q=QUESTIONS[current];
 $("progress-label").textContent="質問 "+(current+1)+" / "+QUESTIONS.length;
