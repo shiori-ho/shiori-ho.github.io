@@ -1,0 +1,279 @@
+<!-- 更新：2026/12/18 19:23 -->
+<!doctype html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="朗読役づくり診断｜MBTI風。しおり｜本棚の奥の事件簿の無料プレミアム診断。公式診断ではありません。娯楽診断です。">
+<link rel="icon" href="data:,">
+<title>朗読役づくり診断｜MBTI風｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--pink:#e07a9b;--gold:#c99a2e;--teal:#4a9e8f;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:48px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 18px 56px}
+.top-link{display:inline-block;margin-bottom:14px;color:#2f637c;font-weight:700}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.premium{color:#7a5a12;background:#fff3cf;border-color:var(--gold);font-family:"Zen Maru Gothic",sans-serif;font-weight:900;letter-spacing:.08em}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.8rem,6vw,2.9rem);line-height:1.35;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:.05em .1em}
+.lead{max-width:42em;color:var(--soft)}
+.panel{background:var(--paper);border:2px solid var(--gold);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.10);padding:22px;margin-top:24px}
+.notice{font-size:.9rem;color:var(--soft);background:#fff8e6;border:1.5px dashed var(--gold);border-radius:14px;padding:10px 13px}
+.progress-row{display:flex;justify-content:space-between;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#7a5a12}
+.bar{height:14px;background:#fff;border:2px solid #e8dcc8;border-radius:999px;overflow:hidden;margin:8px 0 20px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .3s}
+.qtext{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.2rem,4.4vw,1.55rem);line-height:1.55;margin:0 0 18px;outline:none}
+.opts{display:grid;gap:11px}
+.opt{text-align:left;background:#fff;border:2px solid #e8dcc8;border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:13px 17px;color:var(--ink)}
+.opt:hover{border-color:var(--gold)}
+.opt.selected{border-color:var(--teal);background:#eaf6f2;box-shadow:inset 0 0 0 1px var(--teal)}
+.opt:focus{outline:none}
+.opt:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.opt b{color:#a04a68;font-family:"Zen Maru Gothic",sans-serif;margin-right:8px}
+.navrow{display:flex;justify-content:space-between;margin-top:20px}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:disabled{opacity:.35}
+.btn:focus-visible,.reco-item:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.result-card{position:relative;background:linear-gradient(160deg,#fff8ec,#eef7f2);border:2px solid var(--gold);border-radius:24px 28px 22px 30px/28px 22px 30px 24px;padding:30px 24px 24px;text-align:center;overflow:hidden}
+.result-card::before{content:"PREMIUM";position:absolute;top:14px;right:-34px;transform:rotate(35deg);background:var(--gold);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:.75rem;letter-spacing:.15em;padding:4px 44px}
+.done-badge{display:inline-flex;gap:5px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.82rem;color:#7a5a12;background:#fff;border:1.5px solid var(--gold);border-radius:999px;padding:1px 12px}
+.result-meta{font-family:"Yomogi",cursive;color:#a04a68;margin:10px 0 0}
+.result-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.35;margin:6px 0}
+.catch{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;color:#2f637c;margin:0}
+.illust{margin:18px auto 0;max-width:640px}
+.illust svg{display:block;width:100%;height:auto;border:2px solid #e8dcc8;border-radius:20px 24px 18px 26px/24px 18px 26px 20px;background:#fff}
+.illust figcaption{font-size:.88rem;color:var(--soft);margin-top:8px;text-align:left}
+.result-desc{text-align:left;max-width:38em;margin:16px auto 0}
+.stats{margin-top:16px;background:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px}
+.stats .pct{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:2.2rem;color:#7a5a12}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.mini{background:#fff;border:2px solid var(--line);border-radius:18px 22px 16px 24px/22px 16px 24px 18px;padding:15px 17px}
+.mini h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1rem;margin:0 0 6px;color:#7a5a12}
+.mini p,.mini ul,.mini ol{margin:0}
+.mini ul,.mini ol{padding-left:1.25em}
+.bars{margin-top:18px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left}
+.bars h3{font-family:"Zen Maru Gothic",sans-serif;margin:0 0 10px;color:#2f637c}
+.barrow{display:grid;grid-template-columns:11em 1fr 3.6em;gap:8px;align-items:center;margin:7px 0;font-size:.92rem}
+@media(max-width:560px){.barrow{grid-template-columns:8em 1fr 3.4em}}
+.track{height:12px;background:#f3ead8;border-radius:999px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--pink))}
+.axisrow{margin:12px 0}
+.axislabels{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700}
+.axistrack{height:14px;background:linear-gradient(90deg,#bfe3d8,#f3ead8 50%,#f6cfdc);border-radius:999px;position:relative;margin-top:4px}
+.axistrack i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--teal);transform:translate(-50%,-50%)}
+.reco{margin-top:22px;text-align:left}
+.reco-list{display:grid;gap:11px}
+.reco-item{display:block;background:#fff;border:2px solid #d9e6ec;border-radius:18px;padding:13px 17px;color:var(--ink);text-decoration:none}
+.reco-item .tag{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.78rem;color:#fff;background:var(--sky);border-radius:999px;padding:1px 10px;margin-right:8px}
+.reco-item .name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900}
+.reco-item .why{display:block;color:var(--soft);font-size:.92rem}
+.actions,.share-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.share-actions .btn{flex:1 1 42%;min-height:48px}
+.share-fallback{margin-top:12px}
+.share-fallback textarea{width:100%;min-height:104px;font-size:16px;padding:10px;border:2px solid #a8d4e8;border-radius:14px}
+.small{font-size:.85rem;color:var(--soft)}
+footer{margin-top:40px;text-align:center;color:var(--soft);font-size:.9rem}
+footer a{color:#2f637c;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="top-link" href="https://shiori-ho.github.io/">← ほんおくの棚へ戻る</a>
+<header>
+<div class="brandline"><span class="brand">しおり｜本棚の奥の事件簿</span><span class="brand premium">★ PREMIUM</span></div>
+<h1><span class="hl">朗読役づくり診断</span><br>MBTI風</h1>
+<p class="lead">18問で、普段どんな役をやるか、好きな役はどれか、あなたに合う役と朗読の役づくりを見ます。結果は8タイプで、役ごとのキャラクターイラスト付きです。</p>
+</header>
+<main class="panel">
+<p class="notice">無料プレミアム（課金なし）です。全18問・約3分で、結果は最後まで無料で見られます。これはMBTI風の娯楽診断で、公式診断ではありません。娯楽診断です。医療・心理検査でもありません。4つの軸（外へ開く／内へ深める、気持ちで読む／筋で読む、その場の呼吸／事前の設計、場を動かす／余韻を守る）は、読み合わせ用に独自に作ったものです。回答は外部に送信されません。</p>
+<section id="quiz">
+<div class="progress-row"><span id="progress-label"></span><span>プレミアム</span></div>
+<div class="bar"><i id="bar-fill"></i></div>
+<p class="qtext" id="qtext" tabindex="-1" aria-live="polite"></p>
+<div class="opts" id="opts"></div>
+<div class="navrow"><button class="btn" id="back" type="button">← 前の質問</button><span></span></div>
+</section>
+<section id="result" hidden></section>
+</main>
+<footer><p><a href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></p><p>しおり｜本棚の奥の事件簿</p></footer>
+</div>
+<script>
+var DATA={"slug": "reading-role-premium", "title": "朗読役づくり診断｜MBTI風", "tag": "#朗読役づくり診断", "types": [{"name": "場を照らす主人公役", "catch": "台本を開いた瞬間、空気が前を向く", "moment": "台本を開いて、最初の息を吸った直前。朝の光がページに落ちています。", "desc": "あなたは、場の中心に立って物語を前へ進める役で力を発揮するタイプです。決意の台詞や再会の場面で声に熱が乗り、聞く人も相手役も自然と前を向けます。普段は主人公や中心人物を任されやすく、好きなのも、気持ちをまっすぐ届ける場面ではないでしょうか。", "usual": "主人公・中心人物、決意や再会の場面", "like": "熱い宣言、みんなを引っ張る一言", "fit": "主人公、リーダー役。熱い相方役でも輝きます", "strengths": ["場面の推進力", "気持ちの分かりやすさ", "相手役を引き上げる熱"], "pitfalls": ["熱が続いて単調になる", "静かな場面でも声が大きくなる", "相手の間を待てなくなる"], "build": "一番熱い一言を場面に1つだけ決め、その前は少し抑えると、熱が際立ちます。息を吸う場所を台本に印しておくのもおすすめです。", "partner": "聞き役で支える相方役、静かに芯を通す主人公役と組むと、熱と静けさの対比が生まれます。", "plan": ["熱い一言を1つ選ぶ", "その前の台詞を小さく読む", "相手の反応を待つ間を置く", "録音して熱の置き場所を確かめる"], "art": {"bg1": "#fff3d6", "bg2": "#ffd9c2", "accent": "#e07a5f", "hair": "#6b4226", "cloth": "#d95f4b", "skin": "#f6cfae", "hairStyle": "short", "expr": "open", "scene": "sun", "x": 320}}, {"name": "静かに芯を通す主人公役", "catch": "小さな声に、譲れない芯がある", "moment": "相手の台詞を聞いて、目線を上げた瞬間。夕方の光が横顔をなでています。", "desc": "あなたは、大きな声ではなく、譲れない思いを静かに通す主人公役が合うタイプです。告白や決断の場面で、言葉少なでも気持ちの芯が伝わります。普段は落ち着いた中心人物を任されやすく、好きなのは、静かな場面で心が動く瞬間ではないでしょうか。", "usual": "落ち着いた主人公、告白・決断の場面", "like": "静かな場面で心が動く瞬間", "fit": "静かな主人公、芯のある相方役", "strengths": ["言葉の重み", "静かな場面の説得力", "芯のぶれなさ"], "pitfalls": ["声が小さく届きにくい", "感情の変化が見えにくい", "熱い場面で引いてしまう"], "build": "台詞の前に「何を譲れないか」を一文で決めておくと、静かな声でも芯が伝わります。目線を上げる場所を決めるのも効きます。", "partner": "場を照らす主人公役、空気を変える相方役と組むと、静けさがより際立ちます。", "plan": ["譲れない思いを一文で書く", "目線を上げる場所に印を付ける", "一番大事な言葉だけ少し強く読む", "相手の台詞を最後まで聞く"], "art": {"bg1": "#fdeeda", "bg2": "#e8c9d8", "accent": "#9b6bb5", "hair": "#3d2c4a", "cloth": "#7a5c9e", "skin": "#f2c9a8", "hairStyle": "long", "expr": "lookup", "scene": "dusk", "x": 300}}, {"name": "空気を変える相方役", "catch": "一言で、場の温度が変わる", "moment": "笑いながら台本を少し持ち上げて、相手へ声をかけた瞬間。", "desc": "あなたは、主人公の隣で場の空気を明るく変える相方役が合うタイプです。軽い一言やテンポのよい返しで、重い場面にも息継ぎを作れます。普段はムードメーカーや親友役を任されやすく、好きなのは、掛け合いで場が弾む瞬間ではないでしょうか。", "usual": "親友・ムードメーカー、掛け合いの場面", "like": "テンポよく返して場が弾む瞬間", "fit": "相方役、親友役、明るい案内役", "strengths": ["会話のテンポ", "場を和ませる力", "相手を引き出す返し"], "pitfalls": ["深刻な場面で軽く聞こえる", "笑いを取りに行きすぎる", "主人公より目立ってしまう"], "build": "明るい一言の後に、ふと素に戻る短い台詞を置くと、相方役に深さが出ます。笑いの置き場所は場面に1〜2か所で十分です。", "partner": "静かな観察者のような役、聞き役で支える相方役と組むと、明るさと静けさの掛け合いになります。", "plan": ["明るい一言を選ぶ", "素に戻る台詞に印を付ける", "相手の台詞の終わりを待つ", "テンポを変えて2回読む"], "art": {"bg1": "#e6f7e9", "bg2": "#fff3c9", "accent": "#4da66a", "hair": "#8a5a2b", "cloth": "#3f9e6e", "skin": "#f6cfae", "hairStyle": "wavy", "expr": "smile", "scene": "plant", "x": 340}}, {"name": "聞き役で支える相方役", "catch": "相手の言葉を、最後まで受け取る", "moment": "相手の声に耳を澄ませて、台本の端に小さく指を添えた瞬間。ランプの温かい光です。", "desc": "あなたは、相手の言葉を受け取って場を支える聞き役・相方役が合うタイプです。相槌や短い返しの温度で、相手役が安心して台詞を出せます。普段は相談相手や支える役を任されやすく、好きなのは、相手の本音がふと出る場面ではないでしょうか。", "usual": "相談相手・支える相方、打ち明け話の場面", "like": "相手の本音がふと出る場面", "fit": "聞き役、支える相方役、静かな語り手", "strengths": ["受け止める温度", "相手を引き出す間", "場の安心感"], "pitfalls": ["自分の台詞が弱く見える", "主張の場面で引いてしまう", "全員に寄り添って平板になる"], "build": "受け止める一言の後に、その役だけの小さな本音を1つ置くと、支える役にも輪郭が出ます。相槌の種類を3つ用意するのもおすすめです。", "partner": "場を照らす主人公役、対立を作るライバル役と組むと、相手の熱や張りを受け止める力が見えます。", "plan": ["相槌を3種類用意する", "役の小さな本音を1つ決める", "相手の間を数えて待つ", "短い返しに温度を乗せる"], "art": {"bg1": "#fdf0dd", "bg2": "#f3d9c8", "accent": "#c98a4b", "hair": "#5a3d2b", "cloth": "#b5763f", "skin": "#eec39e", "hairStyle": "bun", "expr": "listen", "scene": "lamp", "x": 285}}, {"name": "物語を引っ張る語り手役", "catch": "次の場面へ、聞く人を連れていく", "moment": "ページをめくりながら顔を上げて、次の場面へ案内する瞬間。スポットのような光です。", "desc": "あなたは、物語の流れを聞く人に届ける語り手役が合うタイプです。場面の転換や説明の台詞でも、次が気になる引きを作れます。普段はナレーションや進行役を任されやすく、好きなのは、物語が大きく動く転機の場面ではないでしょうか。", "usual": "語り手・進行役、場面転換の台詞", "like": "物語が大きく動く転機", "fit": "語り手、進行役、説明の多い役", "strengths": ["流れの分かりやすさ", "次を気にならせる引き", "場面転換の切り替え"], "pitfalls": ["説明が速くなりすぎる", "感情の場面が事務的になる", "間を置かず読み進めてしまう"], "build": "場面が変わる所で一度息を置き、声の温度を少し変えると、聞く人が迷いません。大事な情報の前は、ほんの少しゆっくり読むのがコツです。", "partner": "余韻を残す語り手役と分け合う、または主人公役と組むと、流れと感情の両方が届きます。", "plan": ["場面転換に印を付ける", "大事な情報の前で息を置く", "温度を変えて2回読む", "最後の一文をゆっくり読む"], "art": {"bg1": "#e3f0fb", "bg2": "#d8e6f7", "accent": "#4a7fb5", "hair": "#2f3a4a", "cloth": "#3f6ea5", "skin": "#f2c9a8", "hairStyle": "short", "expr": "open", "scene": "spot", "x": 360}}, {"name": "余韻を残す語り手役", "catch": "読み終わった後に、景色が残る", "moment": "窓辺で台本を半分閉じて、最後の景色を思い浮かべた瞬間。青い夕方の光です。", "desc": "あなたは、言葉の後に景色や余韻を残す語り手役が合うタイプです。比喩や静かな描写の台詞で、聞く人の記憶に場面を残せます。普段は回想や手紙の場面を任されやすく、好きなのは、読み終わった後に静けさが残る結末ではないでしょうか。", "usual": "回想・手紙・結末の語り", "like": "静けさが残る結末や描写", "fit": "余韻の語り手、手紙を読む役、回想の役", "strengths": ["余韻の美しさ", "景色と気持ちの結びつき", "記憶に残る一言"], "pitfalls": ["情報が伝わりにくくなる", "会話の場面で止まって見える", "詩的に寄りすぎて平板になる"], "build": "余韻の一言は場面の最後に置き、途中は具体的な言葉をはっきり読むと、美しさと分かりやすさが両立します。景色を1つ思い浮かべてから読むのも効きます。", "partner": "物語を引っ張る語り手役、場を照らす主人公役と組むと、熱の後に余韻が残ります。", "plan": ["場面の景色を1つ決める", "具体的な台詞をはっきり読む", "最後の一文だけゆっくり読む", "読み終わって2秒待つ"], "art": {"bg1": "#dfe9fb", "bg2": "#c9d4f2", "accent": "#6b7fc4", "hair": "#2c3550", "cloth": "#5b6fb0", "skin": "#eec39e", "hairStyle": "long", "expr": "closed", "scene": "window", "x": 315}}, {"name": "対立を作るライバル役", "catch": "静かな一言で、空気が張る", "moment": "振り返って台本を下ろし、相手を見据えた瞬間。斜めの影が場を分けています。", "desc": "あなたは、主人公と向き合って物語に張りを作るライバル役が合うタイプです。皮肉や静かな挑発の台詞で、場面に緊張と面白さが生まれます。普段は対立する役や訳ありの人物を任されやすく、好きなのは、言葉の裏に本音が隠れた掛け合いではないでしょうか。", "usual": "ライバル・対立する役、対決の場面", "like": "言葉の裏に本音が隠れた掛け合い", "fit": "ライバル役、訳ありの人物、皮肉の効く相方", "strengths": ["場面の緊張感", "言葉の裏の本音", "主人公を引き立てる力"], "pitfalls": ["嫌味だけに聞こえる", "本心が伝わらない", "真剣な場面で浮いてしまう"], "build": "挑発の一言の裏にある本音を決めておくと、ただの嫌味にならず人物に深さが出ます。一度だけ素直になる台詞を探すのもおすすめです。", "partner": "場を照らす主人公役、聞き役で支える相方役と組むと、対立と受け止めの対比が生きてきます。", "plan": ["役の本音を一文で書く", "挑発の台詞を静かに読む", "素直な一言に印を付ける", "相手との距離を声で変える"], "art": {"bg1": "#f7e3e3", "bg2": "#e6d3e8", "accent": "#b54a5e", "hair": "#241f2e", "cloth": "#8e3b52", "skin": "#f2c9a8", "hairStyle": "wavy", "expr": "serious", "scene": "shadow", "x": 345}}, {"name": "場を整える案内役", "catch": "迷わないように、道筋を照らす", "moment": "本棚の前で、しおりをそっと渡そうとした瞬間。整った光が手元を照らしています。", "desc": "あなたは、物語や場の道筋を整えて聞く人を迷わせない案内役が合うタイプです。説明や段取りの台詞が分かりやすく、読み合わせ全体が安定します。普段は進行や案内の役を任されやすく、好きなのは、仕組みや筋がきれいに通る場面ではないでしょうか。", "usual": "案内・進行役、説明や段取りの台詞", "like": "筋がきれいに通る場面", "fit": "案内役、進行役、筋を説明する役", "strengths": ["分かりやすさ", "場の安定感", "段取りの正確さ"], "pitfalls": ["事務的に聞こえる", "感情の場面で硬くなる", "正確さを優先して間が消える"], "build": "説明の台詞に、その役らしい小さな気遣いを1つ添えると、正確さに温度が加わります。大事な言葉の前で少し間を置くのもおすすめです。", "partner": "空気を変える相方役、物語を引っ張る語り手役と組むと、安定と弾みが両立します。", "plan": ["説明の要点に印を付ける", "気遣いの一言を探す", "大事な言葉の前で間を置く", "速さを変えて2回読む"], "art": {"bg1": "#e8f4ec", "bg2": "#fdf3d8", "accent": "#5a9e7a", "hair": "#4a3525", "cloth": "#4f8a6d", "skin": "#f6cfae", "hairStyle": "bun", "expr": "smile", "scene": "shelf", "x": 305}}], "questions": [["配役を決めるとき、手を挙げやすいのは？", [["主人公の熱い場面", 0], ["静かな主人公の告白場面", 1], ["明るい相方役", 2], ["語り手で全体を引っ張る役", 4]]], ["相手の台詞を聞いているとき、あなたは？", [["相槌や表情で受け止める", 3], ["自分の次の台詞の芯を確かめる", 1], ["場の空気を感じて返す準備をする", 2], ["物語の流れを頭で追う", 7]]], ["好きな台詞のタイプは？", [["決意をまっすぐ言う台詞", 0], ["景色と気持ちが重なる台詞", 5], ["皮肉の裏に本音がある台詞", 6], ["相手を安心させる短い台詞", 3]]], ["読み合わせで任されやすいのは？", [["進行や案内の役", 7], ["回想や手紙を読む役", 5], ["対立するライバル役", 6], ["みんなを引っ張る主人公", 0]]], ["練習のとき、まず何をする？", [["一番熱い一言を決める", 0], ["役の譲れない思いを決める", 1], ["場面転換と流れを確認する", 4], ["説明の要点に印を付ける", 7]]], ["重い場面が続いたとき、入れたいのは？", [["場を和ませる明るい一言", 2], ["静かな余韻の間", 5], ["相手を受け止める相槌", 3], ["緊張を高める静かな挑発", 6]]], ["台本を初めて読むとき、気になるのは？", [["景色や手紙の場面の空気", 5], ["掛け合いのテンポ", 2], ["物語の転機はどこか", 4], ["筋や仕組みの通り方", 7]]], ["声の出し方で得意なのは？", [["熱を乗せてまっすぐ届ける", 0], ["小さくても芯を通す", 1], ["明るくテンポよく返す", 2], ["静かに張りを作る", 6]]], ["結末の場面でやりたいのは？", [["みんなを前へ向かせる一言", 0], ["静けさが残る最後の語り", 5], ["相手の本音を受け取る場面", 3], ["道筋を整えて締める案内", 7]]], ["相手役と組むとき、大切なのは？", [["相手を引き上げる熱", 0], ["相手の言葉を最後まで聞くこと", 3], ["掛け合いの弾み", 2], ["対立の緊張感", 6]]], ["説明の多い台詞はどう読む？", [["次が気になる引きを作る", 4], ["要点が伝わるよう整える", 7], ["景色が浮かぶようゆっくり読む", 5], ["役の芯を込めて短く読む", 1]]], ["好きな場面の空気は？", [["次へ進む転機の空気", 4], ["夕方のように静かな空気", 1], ["笑いのある明るい空気", 2], ["張りつめた対決の空気", 6]]], ["台詞を覚える・読むときの工夫は？", [["息を吸う場所と転換に印を付ける", 4], ["目線を上げる場所を決める", 1], ["相槌の種類を用意する", 3], ["場面転換に印を付ける", 4]]], ["聞く人に残したいのは？", [["前へ進む勇気", 0], ["読み終わった後の景色", 5], ["安心して聞けた温度", 3], ["迷わずついてこられた分かりやすさ", 7]]], ["訳ありの人物を演じるなら？", [["皮肉で本音を隠す人物", 6], ["静かに芯を守る人物", 1], ["明るさでごまかす人物", 2], ["手紙に思いを残す人物", 5]]], ["読み合わせの場で、自然とやっているのは？", [["静かな張りを作る", 6], ["相手の様子を見て支える", 3], ["流れを整えて案内する", 7], ["次の場面へ引っ張る", 4]]], ["一番やってみたい役は？", [["物語を引っ張る語り手", 4], ["余韻を残す語り手", 5], ["対立を作るライバル", 6], ["場を整える案内役", 7]]], ["読み終わった後に言われたいのは？", [["次が気になった", 0], ["心に残った", 1], ["楽しかった", 2], ["相手の気持ちが伝わった", 3]]]], "stats": [12.6, 12.5, 12.6, 12.6, 11.7, 12.6, 12.7, 12.7], "axes": [[0.9, 0.6, 0.5, 0.9], [-0.7, 0.7, -0.6, 0.2], [0.9, 0.4, 0.9, 0.7], [-0.6, 0.9, 0.2, -0.4], [0.5, -0.3, -0.2, 0.8], [-0.8, 0.8, -0.4, -0.9], [0.2, -0.6, 0.3, 0.6], [-0.2, -0.8, -0.8, -0.2]], "axisLabels": [["外へ開く", "内へ深める"], ["気持ちで読む", "筋で読む"], ["その場の呼吸", "事前の設計"], ["場を動かす", "余韻を守る"]]};
+var current=0,answers=[],lock=false;
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n).toFixed(1)}
+function renderQuestion(){
+ var q=DATA.questions[current];
+ $("progress-label").textContent="質問 "+(current+1)+" / "+DATA.questions.length;
+ $("bar-fill").style.width=fmt(current/DATA.questions.length*100)+"%";
+ $("qtext").textContent=q[0];
+ $("back").disabled=current===0;
+ var box=$("opts");box.innerHTML="";
+ q[1].forEach(function(opt,i){
+  var b=document.createElement("button");b.type="button";b.className="opt"+(answers[current]===i?" selected":"");
+  b.setAttribute("aria-pressed",answers[current]===i?"true":"false");
+  b.innerHTML="<b>"+"ABCD"[i]+"</b>"+esc(opt[0]);
+  b.addEventListener("click",function(){
+   if(lock)return;lock=true;
+   answers[current]=i;
+   box.querySelectorAll(".opt").forEach(function(el,j){
+    el.classList.toggle("selected",j===i);
+    el.setAttribute("aria-pressed",j===i?"true":"false");
+   });
+   setTimeout(function(){
+    lock=false;
+    if(current<DATA.questions.length-1){current++;renderQuestion();}
+    else showResult();
+   },220);
+  });
+  box.appendChild(b);
+ });
+}
+$("back").addEventListener("click",function(){if(current>0&&!lock){current--;renderQuestion();}});
+function diagnose(){
+ var scores=DATA.types.map(function(){return 0});
+ answers.forEach(function(a,i){scores[DATA.questions[i][1][a][1]]+=1;});
+ var mx=Math.max.apply(null,scores);
+ var tied=[];scores.forEach(function(s,i){if(s===mx)tied.push(i);});
+ var h=2166136261;
+ answers.forEach(function(a,i){h^=(a+1)*(i+3);h=Math.imul(h,16777619)>>>0;});
+ var mainIdx=tied[h%tied.length];
+ var ranked=scores.map(function(s,i){return{i:i,s:s}}).sort(function(x,y){
+  if(y.s!==x.s)return y.s-x.s;
+  if(x.i===mainIdx)return -1;
+  if(y.i===mainIdx)return 1;
+  return x.i-y.i;
+ });
+ return{scores:scores,ranked:ranked,mainIdx:mainIdx};
+}
+function axisValues(scores){
+ var total=scores.reduce(function(a,b){return a+b},0)||1;
+ return DATA.axisLabels.map(function(_,k){
+  var v=0;scores.forEach(function(s,i){v+=s*DATA.axes[i][k];});
+  v=v/total;
+  var left=Math.max(0,Math.min(100,(v+1)/2*100));
+  return{left:left,right:100-left};
+ });
+}
+function list(items){return "<ul>"+items.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul>"}
+function illustration(t,idx){
+ var a=t.art,x=a.x;
+ var hair="";
+ if(a.hairStyle==="long")hair='<path d="M'+(x-52)+' 150 Q'+(x-58)+' 70 '+x+' 66 Q'+(x+58)+' 70 '+(x+52)+' 150 L'+(x+44)+' 238 Q'+(x+28)+' 226 '+(x+30)+' 160 L'+(x-30)+' 160 Q'+(x-28)+' 226 '+(x-44)+' 238 Z" fill="'+a.hair+'"/>';
+ else if(a.hairStyle==="bun")hair='<circle cx="'+x+'" cy="66" r="20" fill="'+a.hair+'"/><path d="M'+(x-50)+' 142 Q'+(x-54)+' 68 '+x+' 64 Q'+(x+54)+' 68 '+(x+50)+' 142 Q'+(x+34)+' 104 '+x+' 100 Q'+(x-34)+' 104 '+(x-50)+' 142 Z" fill="'+a.hair+'"/>';
+ else if(a.hairStyle==="wavy")hair='<path d="M'+(x-54)+' 168 Q'+(x-70)+' 96 '+(x-34)+' 72 Q'+(x-10)+' 52 '+(x+18)+' 64 Q'+(x+62)+' 74 '+(x+52)+' 132 Q'+(x+66)+' 168 '+(x+40)+' 190 Q'+(x+38)+' 140 '+(x+30)+' 112 Q'+x+' 92 '+(x-32)+' 112 Q'+(x-40)+' 150 '+(x-36)+' 192 Q'+(x-58)+' 188 '+(x-54)+' 168 Z" fill="'+a.hair+'"/>';
+ else hair='<path d="M'+(x-50)+' 140 Q'+(x-56)+' 66 '+x+' 62 Q'+(x+56)+' 66 '+(x+50)+' 140 Q'+(x+36)+' 98 '+(x+8)+' 96 Q'+(x-30)+' 94 '+(x-50)+' 140 Z" fill="'+a.hair+'"/>';
+ var eyes="",mouth="";
+ if(a.expr==="closed"){eyes='<path d="M'+(x-26)+' 140 Q'+(x-16)+' 146 '+(x-6)+' 140 M'+(x+6)+' 140 Q'+(x+16)+' 146 '+(x+26)+' 140" stroke="#4a3a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>';mouth='<path d="M'+(x-7)+' 162 Q'+x+' 168 '+(x+7)+' 162" stroke="#a05a4a" stroke-width="3" fill="none" stroke-linecap="round"/>';}
+ else if(a.expr==="lookup"){eyes='<circle cx="'+(x-16)+'" cy="136" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+16)+'" cy="136" r="4.5" fill="#3d2c2c"/><path d="M'+(x-27)+' 126 Q'+(x-16)+' 121 '+(x-5)+' 126 M'+(x+5)+' 126 Q'+(x+16)+' 121 '+(x+27)+' 126" stroke="#4a3a34" stroke-width="3" fill="none" stroke-linecap="round"/>';mouth='<ellipse cx="'+x+'" cy="164" rx="6" ry="7" fill="#a05a4a"/>';}
+ else if(a.expr==="serious"){eyes='<circle cx="'+(x-16)+'" cy="140" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+16)+'" cy="140" r="4.5" fill="#3d2c2c"/><path d="M'+(x-28)+' 128 L'+(x-5)+' 134 M'+(x+28)+' 128 L'+(x+5)+' 134" stroke="#4a3a34" stroke-width="3.5" stroke-linecap="round"/>';mouth='<path d="M'+(x-9)+' 166 Q'+x+' 162 '+(x+9)+' 166" stroke="#a05a4a" stroke-width="3" fill="none" stroke-linecap="round"/>';}
+ else if(a.expr==="listen"){eyes='<circle cx="'+(x-18)+'" cy="140" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+14)+'" cy="140" r="4.5" fill="#3d2c2c"/>';mouth='<path d="M'+(x-6)+' 163 Q'+x+' 168 '+(x+8)+' 162" stroke="#a05a4a" stroke-width="3" fill="none" stroke-linecap="round"/>';}
+ else if(a.expr==="smile"){eyes='<path d="M'+(x-27)+' 142 Q'+(x-16)+' 132 '+(x-5)+' 142 M'+(x+5)+' 142 Q'+(x+16)+' 132 '+(x+27)+' 142" stroke="#4a3a34" stroke-width="3.5" fill="none" stroke-linecap="round"/>';mouth='<path d="M'+(x-12)+' 160 Q'+x+' 174 '+(x+12)+' 160 Q'+x+' 166 '+(x-12)+' 160 Z" fill="#a05a4a"/>';}
+ else{eyes='<circle cx="'+(x-16)+'" cy="140" r="4.5" fill="#3d2c2c"/><circle cx="'+(x+16)+'" cy="140" r="4.5" fill="#3d2c2c"/>';mouth='<ellipse cx="'+x+'" cy="164" rx="8" ry="9" fill="#a05a4a"/>';}
+ var scene="";
+ if(a.scene==="sun")scene='<circle cx="540" cy="72" r="34" fill="#ffd66e" opacity=".9"/><g stroke="#f2b84b" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M540 18v-8M492 34l-8-8M588 34l8-8M486 78h-12M594 78h12"/></g><polygon points="500,60 640,0 640,360 430,360" fill="#fff2c4" opacity=".35"/>';
+ else if(a.scene==="dusk")scene='<circle cx="96" cy="238" r="42" fill="#f2a65a" opacity=".85"/><polygon points="60,220 360,360 120,360 0,300" fill="#f7c58f" opacity=".35"/>';
+ else if(a.scene==="plant")scene='<g><path d="M92 318 L104 262 h56 l12 56 Z" fill="#c97b5a"/><path d="M132 262 Q96 210 70 224 Q96 258 132 262 Q124 200 152 184 Q168 232 132 262 Q160 206 196 220 Q172 260 132 262" fill="#5da271"/></g><circle cx="540" cy="80" r="10" fill="#f2c94c"/><circle cx="572" cy="116" r="7" fill="#e07a9b"/><circle cx="516" cy="128" r="6" fill="#5aa9c9"/>';
+ else if(a.scene==="lamp")scene='<g><path d="M520 150 L552 92 h44 l32 58 Z" fill="#f2c94c"/><rect x="570" y="150" width="8" height="112" fill="#8a6a4a"/><ellipse cx="574" cy="272" rx="42" ry="10" fill="#8a6a4a"/><circle cx="574" cy="150" r="86" fill="#ffe9a8" opacity=".35"/></g>';
+ else if(a.scene==="spot")scene='<polygon points="320,0 180,360 470,360" fill="#fff6cf" opacity=".5"/><ellipse cx="325" cy="332" rx="150" ry="18" fill="#d9c9a8" opacity=".6"/>';
+ else if(a.scene==="window")scene='<g><rect x="452" y="42" width="132" height="196" rx="10" fill="#aebfe8"/><rect x="452" y="42" width="132" height="196" rx="10" fill="none" stroke="#6b7a99" stroke-width="8"/><path d="M518 42v196M452 140h132" stroke="#6b7a99" stroke-width="6"/><circle cx="548" cy="88" r="18" fill="#fff6cf"/><circle cx="486" cy="104" r="3" fill="#fff"/><circle cx="500" cy="190" r="3" fill="#fff"/><circle cx="556" cy="196" r="3" fill="#fff"/></g>';
+ else if(a.scene==="shadow")scene='<polygon points="640,0 640,360 300,360 470,0" fill="#4a3550" opacity=".28"/><polygon points="0,360 240,360 90,120 0,180" fill="#fff" opacity=".25"/>';
+ else if(a.scene==="shelf")scene='<g opacity=".9"><rect x="36" y="58" width="128" height="252" rx="8" fill="#a97c50"/><rect x="48" y="74" width="104" height="66" fill="#8a623e"/><rect x="48" y="152" width="104" height="66" fill="#8a623e"/><rect x="48" y="230" width="104" height="66" fill="#8a623e"/>'+
+  [0,1,2].map(function(r){var cols=["#c95f4b","#4a7fb5","#5da271","#e0a83e","#9b6bb5"];return cols.map(function(c,i){return '<rect x="'+(54+i*19)+'" y="'+(82+r*78)+'" width="14" height="52" rx="2" fill="'+c+'"/>';}).join("");}).join("")+'</g>';
+ var scriptRot=a.scene==="window"?10:(a.scene==="shadow"?-12:(a.scene==="spot"?-6:-3));
+ var script='<g transform="translate('+x+' 252) rotate('+scriptRot+')">'
+  +'<path d="M-86 -34 Q-42 -48 0 -34 L0 44 Q-42 30 -86 44 Z" fill="#fffdf4" stroke="#d8c9a8" stroke-width="2.5"/>'
+  +'<path d="M86 -34 Q42 -48 0 -34 L0 44 Q42 30 86 44 Z" fill="#fff8e8" stroke="#d8c9a8" stroke-width="2.5"/>'
+  +'<g stroke="#b9c4cc" stroke-width="3" stroke-linecap="round"><path d="M-70 -18 Q-38 -28 -14 -20M-70 -2 Q-38 -12 -14 -4M-70 14 Q-38 4 -14 12M14 -20 Q38 -28 70 -18M14 -4 Q38 -12 70 -2M14 12 Q38 4 62 10"/></g>'
+  +(a.scene==="shelf"?'<path d="M58 -40 h14 v58 l-7 -8 -7 8 Z" fill="#e07a9b"/>':"")
+  +'</g>';
+ return '<svg viewBox="0 0 640 360" role="img" aria-label="'+esc(t.name)+'のキャラクターイラスト。'+esc(t.moment)+'">'
+  +'<defs><linearGradient id="bg'+idx+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+a.bg1+'"/><stop offset="1" stop-color="'+a.bg2+'"/></linearGradient></defs>'
+  +'<rect width="640" height="360" fill="url(#bg'+idx+')"/>'
+  +'<path d="M70 360 L70 130 Q70 36 190 36 L450 36 Q570 36 570 130 L570 360 Z" fill="#ffffff" opacity=".28"/>'
+  +scene
+  +'<ellipse cx="'+x+'" cy="338" rx="150" ry="16" fill="#8a6a4a" opacity=".18"/>'
+  +'<path d="M'+(x-78)+' 360 Q'+(x-72)+' 224 '+(x-34)+' 196 Q'+x+' 182 '+(x+34)+' 196 Q'+(x+72)+' 224 '+(x+78)+' 360 Z" fill="'+a.cloth+'"/>'
+  +'<path d="M'+(x-34)+' 196 Q'+x+' 214 '+(x+34)+' 196 L'+(x+22)+' 228 Q'+x+' 240 '+(x-22)+' 228 Z" fill="#fff8ec" opacity=".9"/>'
+  +'<path d="M'+(x-58)+' 238 Q'+(x-96)+' 268 '+(x-72)+' 292 Q'+(x-44)+' 278 '+(x-36)+' 252 Z" fill="'+a.cloth+'"/>'
+  +'<path d="M'+(x+58)+' 238 Q'+(x+96)+' 268 '+(x+72)+' 292 Q'+(x+44)+' 278 '+(x+36)+' 252 Z" fill="'+a.cloth+'"/>'
+  +'<circle cx="'+x+'" cy="138" r="48" fill="'+a.skin+'"/>'
+  +hair+eyes+mouth
+  +'<ellipse cx="'+(x-32)+'" cy="158" rx="10" ry="6" fill="#f2a0a0" opacity=".55"/><ellipse cx="'+(x+32)+'" cy="158" rx="10" ry="6" fill="#f2a0a0" opacity=".55"/>'
+  +script
+  +'<circle cx="'+(x-78)+'" cy="282" r="13" fill="'+a.skin+'"/><circle cx="'+(x+78)+'" cy="282" r="13" fill="'+a.skin+'"/>'
+  +'<circle cx="86" cy="70" r="4" fill="'+a.accent+'" opacity=".6"/><circle cx="112" cy="96" r="3" fill="'+a.accent+'" opacity=".5"/><circle cx="560" cy="300" r="4" fill="'+a.accent+'" opacity=".5"/>'
+  +'</svg>';
+}
+function showResult(){
+ $("quiz").hidden=true;
+ var r=diagnose(),main=r.ranked[0],second=r.ranked[1],t=DATA.types[main.i],st=DATA.types[second.i];
+ var pct=DATA.stats[main.i];
+ try{localStorage.setItem("shiori-done-reading-role-premium",JSON.stringify({result:t.name,date:new Date().toISOString().slice(0,10)}));}catch(e){}
+ var shareText=DATA.title+"の結果は「"+t.name+"」（約"+fmt(pct)+"%）でした。"+t.catch+"。2番目は「"+st.name+"」。あなたはどの役？\nhttps://shiori-ho.github.io/reading-role-premium/\n#ほんおく事件簿 "+DATA.tag;
+ var bars=r.ranked.map(function(x){
+  var w=main.s?fmt(x.s/main.s*100):"0.0";
+  return '<div class="barrow"><span>'+esc(DATA.types[x.i].name)+'</span><span class="track"><i style="width:'+w+'%"></i></span><span>'+fmt(x.s)+'点</span></div>';
+ }).join("");
+ var axes=axisValues(r.scores).map(function(v,k){
+  return '<div class="axisrow"><div class="axislabels"><span>'+esc(DATA.axisLabels[k][0])+' '+fmt(v.left)+'%</span><span>'+fmt(v.right)+'% '+esc(DATA.axisLabels[k][1])+'</span></div><div class="axistrack"><i style="left:'+fmt(v.left)+'%"></i></div></div>';
+ }).join("");
+ var plan="<ol>"+t.plan.map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ol>";
+ $("result").innerHTML=
+ '<div class="result-card"><span class="done-badge">✓ やったよ</span>'+
+ '<p class="result-meta">📖 あなたの役は…</p>'+
+ '<p class="result-name">'+esc(t.name)+'</p><p class="catch">'+esc(t.catch)+'</p>'+
+ '<figure class="illust">'+illustration(t,main.i)+'<figcaption>'+esc(t.moment)+'</figcaption></figure>'+
+ '<p class="result-desc">'+esc(t.desc)+'</p>'+
+ '<div class="stats"><div class="pct">約'+fmt(pct)+'%</div><p>全回答パターンのうち、このタイプになる割合の目安です。100人いたら'+Math.round(pct)+'人くらい。世の中の人の割合ではありません。</p></div>'+
+ '<p class="small">これはMBTI風の娯楽診断で、公式診断ではありません。娯楽診断です。結果イラストは、このページ用に描いたSVGイラストです。</p></div>'+
+ '<div class="bars"><h3>あなたのタイプ配分</h3>'+bars+'<p>2番目に近いのは <strong>'+esc(st.name)+'</strong>（'+fmt(second.s)+'点）。'+esc(st.catch)+'。こちらも少し混ざっています。</p></div>'+
+ '<div class="bars"><h3>4つの軸（読み合わせ用・独自）</h3>'+axes+'</div>'+
+ '<div class="grid">'+
+ '<div class="mini"><h3>普段やりがちな役</h3><p>'+esc(t.usual)+'</p></div>'+
+ '<div class="mini"><h3>好きになりやすい役</h3><p>'+esc(t.like)+'</p></div>'+
+ '<div class="mini"><h3>合う役・試すと伸びる役</h3><p>'+esc(t.fit)+'</p></div>'+
+ '<div class="mini"><h3>強み</h3>'+list(t.strengths)+'</div>'+
+ '<div class="mini"><h3>つまずきやすい所</h3>'+list(t.pitfalls)+'</div>'+
+ '<div class="mini"><h3>役づくりのコツ</h3><p>'+esc(t.build)+'</p></div>'+
+ '<div class="mini"><h3>相性のいい組み方</h3><p>'+esc(t.partner)+'</p></div>'+
+ '<div class="mini"><h3>小さな練習プラン</h3>'+plan+'</div>'+
+ '</div>'+
+ '<div class="reco"><h3>あなたに合うかも</h3><div class="reco-list">'+
+ '<a class="reco-item" href="https://shiori-ho.github.io/dialogue-check/"><span class="tag">無料ツール</span><span class="name">セリフ口調チェック</span><span class="why">役ごとの語尾や一人称のばらつきを見るのに合うかも。</span></a>'+
+ '<a class="reco-item" href="https://shiorihondana.booth.pm/items/9306055"><span class="tag">¥0</span><span class="name">無料お試し版サンプル集</span><span class="why">まずは無料で、道具の相性を試せます。</span></a>'+
+ '</div></div>'+
+ '<div class="share-actions">'+
+ '<a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText+" @shiori_hondana")+'">Xでシェア</a>'+
+ '<a class="btn" target="_blank" rel="noopener" href="https://bsky.app/intent/compose?text='+encodeURIComponent(shareText+" @shiorihondana.bsky.social")+'">Blueskyでシェア</a>'+
+ '<button class="btn" type="button" id="share-other">その他のアプリでシェア</button>'+
+ '<button class="btn" type="button" id="share-copy">結果をコピーする</button></div>'+
+ '<div class="share-fallback" id="share-fallback" hidden><p>うまく開けないときは、長押しで選んでコピーしてね。</p><textarea readonly></textarea></div>'+
+ '<div class="actions"><button class="btn" type="button" id="retry">もう一度やる</button><a class="btn" href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></div>';
+ $("result").hidden=false;
+ function fallback(){var f=$("share-fallback");f.hidden=false;f.querySelector("textarea").value=shareText+" @shiori_hondana";}
+ $("share-copy").addEventListener("click",function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareText+" @shiori_hondana").then(function(){$("share-copy").textContent="コピーしました";},fallback);}
+  else fallback();
+ });
+ $("share-other").addEventListener("click",function(){
+  if(navigator.share){navigator.share({text:shareText+" @shiori_hondana"}).catch(function(e){if(e&&e.name!=="AbortError")fallback();});}
+  else fallback();
+ });
+ $("retry").addEventListener("click",function(){current=0;answers=[];$("result").hidden=true;$("quiz").hidden=false;renderQuestion();});
+}
+renderQuestion();
+</script>
+</body>
+</html>
