@@ -113,22 +113,35 @@ ta.value=shareText()+" @shiori_hondana";ta.focus();ta.select();
 async function copyText(){
 try{await navigator.clipboard.writeText(shareText()+" @shiori_hondana");alert('コピーしました')}catch(e){showFallback()}
 }
-function draw(useName){
-const name=document.getElementById('name').value.trim();
+function loadSaved(){try{const r=localStorage.getItem('shiori-done-omikuji-2027');return r?JSON.parse(r):null}catch(e){return null}}
+function compareText(prev){
+if(!prev||!prev.fortune)return '前回の記録はまだありません。次に引いたとき、今回と比べられます。';
+if(prev.fortune===current.fortune&&prev.title===current.title)return '前回（'+prev.date+'）も「'+prev.fortune+'・'+prev.title+'」でした。同じ結果です。';
+return '前回（'+prev.date+'）は「'+prev.fortune+'・'+prev.title+'」でした。今回は「'+current.fortune+'・'+current.title+'」に変わりました。';
+}
+function draw(useName,restore){
+const name=restore&&typeof restore.name==='string'?restore.name:document.getElementById('name').value.trim();
 const seed=useName&&name ? '2027:'+name : '2027:'+Date.now()+':'+Math.random();
-current=results[hashText(seed)%results.length];
+const idx=restore&&typeof restore.index==='number'&&results[restore.index]?restore.index:hashText(seed)%results.length;
+current=results[idx];
+const savedBefore=loadSaved();
+let prev=null;
+if(restore){prev=restore.prev||null}
+else if(savedBefore&&typeof savedBefore.index==='number'&&savedBefore.index!==idx){prev={date:savedBefore.date,fortune:savedBefore.fortune,title:savedBefore.title}}
+else if(savedBefore){prev=savedBefore.prev||null}
 const box=document.getElementById('result');
 box.hidden=false;
-box.innerHTML='<div class="result"><div>✓ やったよ</div><div class="fortune"></div><div class="title"></div><p class="text"></p><div class="grid"><div class="box"><strong>最初の1手</strong><br><span class="first"></span></div><div class="box"><strong>ラッキー道具</strong><br><a class="tool"></a></div><div class="box"><strong>小さなクエスト</strong><br><span class="quest"></span></div><div class="box"><strong>出現の決め方</strong><br>12種を同じ確率で引いています。この結果は12分の1です。</div></div><div class="share-actions"><a class="btn main" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button><button type="button" class="btn" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div></div>';
+box.innerHTML='<div class="result"><div>✓ やったよ</div><div class="fortune"></div><div class="title"></div><p class="text"></p><p class="compare"></p><div class="grid"><div class="box"><strong>最初の1手</strong><br><span class="first"></span></div><div class="box"><strong>ラッキー道具</strong><br><a class="tool"></a></div><div class="box"><strong>小さなクエスト</strong><br><span class="quest"></span></div><div class="box"><strong>出現の決め方</strong><br>12種を同じ確率で引いています。この結果は12分の1（8.3%）です。</div></div><div class="share-actions"><a class="btn main" id="share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a><a class="btn sky" id="share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a><button type="button" class="btn sky" id="share-other">その他のアプリでシェア</button><button type="button" class="btn" id="share-copy">結果をコピーする</button></div><div class="share-fallback" id="share-fallback" hidden><p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p><textarea readonly aria-label="シェア文"></textarea></div></div>';
 box.querySelector('.fortune').textContent=current.fortune;
 box.querySelector('.title').textContent=current.title;
 box.querySelector('.text').textContent=current.text;
+box.querySelector('.compare').textContent=compareText(prev);
 box.querySelector('.first').textContent=current.first;
 box.querySelector('.quest').textContent=current.quest;
 const tool=box.querySelector('.tool');
 tool.href=current.tool;
 tool.textContent=current.toolName;
-try{localStorage.setItem('shiori-done-omikuji-2027',JSON.stringify({result:current.fortune+'・'+current.title,date:new Date().toISOString().slice(0,10)}))}catch(e){}
+if(!restore){try{localStorage.setItem('shiori-done-omikuji-2027',JSON.stringify({result:current.fortune+'・'+current.title,date:new Date().toISOString().slice(0,10),index:idx,name:name,fortune:current.fortune,title:current.title,prev:prev}))}catch(e){}}
 document.getElementById('share-x').addEventListener('click',e=>{e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText()+" @shiori_hondana")});
 document.getElementById('share-bsky').addEventListener('click',e=>{e.currentTarget.href='https://bsky.app/intent/compose?text='+encodeURIComponent(shareText()+" @shiorihondana.bsky.social")});
 document.getElementById('share-other').addEventListener('click',()=>{
@@ -136,10 +149,11 @@ if(navigator.share){navigator.share({text:shareText()+" @shiori_hondana"}).catch
 else copyText();
 });
 document.getElementById('share-copy').addEventListener('click',copyText);
-box.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.getElementById('draw').addEventListener('click',e=>{if(e.detail)e.currentTarget.blur();draw(true)});
 document.getElementById('random').addEventListener('click',e=>{if(e.detail)e.currentTarget.blur();draw(false)});
+const savedInit=loadSaved();
+if(savedInit&&typeof savedInit.index==='number'){if(typeof savedInit.name==='string')document.getElementById('name').value=savedInit.name;draw(true,savedInit)}
 </script>
 </body>
 </html>
