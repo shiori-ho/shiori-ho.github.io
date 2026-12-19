@@ -1,0 +1,327 @@
+<!-- 更新：2026/12/19 11:39 -->
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="google" content="notranslate">
+<meta name="description" content="設定メモ1つを「誰が・何をして・何が変わる」場面の3行に変えて、短編の冒頭・題名・あらすじを点検する無料ツール。しおり｜本棚の奥の事件簿">
+<link rel="icon" href="data:,">
+<title>設定を場面に変える3行｜しおり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--pink-pale:#fff1f5;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
+body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 56px}
+header{padding:22px 6px 8px}
+.entrance-back{margin:0 0 10px}
+.entrance-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 18px;border:2px dashed #7fb6cc;border-radius:999px;background:rgba(255,255,255,.85);color:#3d4a57;text-decoration:none;font-weight:700;font-size:.95rem}
+.brandline{display:flex;gap:10px;flex-wrap:wrap}
+.brand{font-family:"Yomogi",cursive;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble)}
+.brand.pink{background:var(--pink-soft);border-color:#f2b8cc;color:#a04a68}
+h1{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:clamp(1.8rem,5.2vw,2.8rem);line-height:1.3;margin:16px 0 8px}
+.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
+.lead{max-width:42em;margin:0;color:var(--soft)}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:24px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8,0 14px 30px rgba(122,96,52,.08);padding:22px;margin-bottom:24px}
+.panel h2{font-family:"Zen Maru Gothic",sans-serif;font-size:1.22rem;margin:0 0 4px;display:flex;align-items:center;gap:9px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;flex:none;background:var(--sky);color:#fff;font-size:.95rem;border-radius:50% 46% 54% 48%/48% 54% 46% 52%}
+.sub{margin:0 0 16px;color:var(--soft);font-size:.92rem}
+label.field{display:block;margin-bottom:15px}
+.lab{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin-bottom:5px}
+.opt{font-size:.72rem;font-weight:700;color:#4a7d94;background:var(--sky-soft);border-radius:999px;padding:1px 9px;line-height:1.7}
+.hint{display:block;font-size:.82rem;color:var(--soft);font-weight:400}
+input[type="text"],textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #d9e6ec;border-radius:14px 16px 13px 17px/16px 13px 17px 14px;padding:10px 13px;min-height:46px;resize:vertical}
+input[type="text"]:focus,textarea:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px var(--sky-soft)}
+::placeholder{color:#a9b6c0}
+.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.sky{background:var(--sky-pale);border-color:#a8d4e8;color:#2f637c}
+.btn.pink{background:var(--pink-pale);border-color:#eda9c0;color:#8f3d5c}
+.example{background:var(--pink-pale);border:1.5px dashed #eda9c0;border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.example h3{font-family:"Zen Maru Gothic",sans-serif;margin:0 0 6px;font-size:1rem;color:#8f3d5c}
+.example p{margin:4px 0}
+.example .memo{color:var(--soft);font-size:.92rem}
+.lines{background:var(--sky-pale);border:2px solid #a8d4e8;border-radius:16px;padding:16px 18px;margin:16px 0}
+.lines ol{margin:0;padding-left:1.4em}
+.lines li{margin:6px 0;font-size:1.05rem;overflow-wrap:anywhere}
+.lines .empty-line{color:#9fb0bc}
+.progress-wrap{margin:10px 0 16px}
+.progress-bar{height:14px;background:#f1e6cf;border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#6db6d6,#e58bab);border-radius:999px;transition:width .25s ease}
+.progress-text{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin:6px 0 0}
+.check-group{margin:18px 0 6px}
+.check-group h3{font-family:"Zen Maru Gothic",sans-serif;font-size:1.05rem;margin:0 0 8px;color:#2f637c}
+.check-item{display:flex;gap:11px;align-items:flex-start;background:#fff;border:2px solid #e3edf2;border-radius:14px;padding:11px 14px;margin:0 0 9px;cursor:pointer;min-height:44px}
+.check-item input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#e07a9b}
+.check-item small{display:block;color:var(--soft)}
+.promise{margin:14px 0 0;font-size:.86rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
+.next-links{display:grid;gap:10px;margin-top:14px}
+.next-links a{display:flex;align-items:center;min-height:48px;padding:9px 16px;background:#fff;border:2px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700}
+.next-links a:hover{text-decoration:underline}
+.next-links small{display:block;color:var(--soft);font-weight:400}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.share-actions .btn{flex:1 1 42%;min-height:48px;padding:10px 12px;font-size:.95rem}
+.share-fallback{margin-top:12px;text-align:left}
+.share-fallback p{font-size:.9rem;margin:0 0 6px}
+.share-fallback textarea{min-height:104px;font-size:16px;line-height:1.5}
+@media(max-width:360px){.share-actions .btn{flex-basis:100%}}
+footer{margin-top:36px;text-align:center;color:var(--soft);font-size:.92rem}
+footer .hand{font-family:"Yomogi",cursive;font-size:1.02rem;color:#4a7d94}
+footer a{color:#2f637c;font-weight:700}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;padding:10px 22px;border-radius:999px;transition:opacity .2s ease,transform .2s ease;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="entrance-back"><a class="entrance-link" href="https://shiori-ho.github.io/">← ほんおくの棚へ戻る</a></div>
+<div class="brandline"><span class="brand">しおり</span><span class="brand pink">本棚の奥の事件簿</span></div>
+<h1>設定を<span class="hl">場面に変える3行</span></h1>
+<p class="lead">設定はあるのに、場面にならない。そんなメモを1つ選んで、「誰が・何をして・何が変わる」の3行にしてみましょう。あわせて、短編の入口（冒頭・題名・あらすじ）を点検する順番も置いておきます🔖</p>
+</header>
+
+<div class="layout">
+<div>
+<section class="panel" aria-labelledby="make-title">
+<h2 id="make-title"><span class="num">1</span>設定メモを場面の3行に</h2>
+<p class="sub">設定を増やす前に、まず1つの場面にしてみる点検です。短い言葉で大丈夫です。</p>
+
+<div class="example">
+<h3>作例（そのまま使える形）</h3>
+<p class="memo">設定メモ：雨の日だけ開く本屋。返却ポストに、借りた覚えのない本が入っている。</p>
+<p>1行目：店主の少女が、開店前に返却ポストを開ける。</p>
+<p>2行目：すると、10年前に亡くなった祖母の名前が貸出カードに残っている。</p>
+<p>3行目：少女はその本を棚に戻すか、祖母の部屋へ持っていくか迷う。</p>
+</div>
+
+<label class="field">
+<span class="lab">設定メモ</span>
+<span class="hint">世界観や仕組みを、そのまま貼って大丈夫です</span>
+<textarea id="in-memo" rows="3" placeholder="例：雨の日だけ開く本屋。返却ポストに、借りた覚えのない本が入っている"></textarea>
+</label>
+<label class="field">
+<span class="lab">誰が</span>
+<span class="hint">場面で動く人を1人だけ</span>
+<input type="text" id="in-who" placeholder="例：店主の少女" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">何をして</span>
+<span class="hint">手や体の動きが見える言葉で</span>
+<input type="text" id="in-action" placeholder="例：開店前に返却ポストを開ける" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">何が変わる（または困る）</span>
+<span class="hint">その動きのあと、状況がどうずれるか</span>
+<input type="text" id="in-change" placeholder="例：祖母の名前が貸出カードに残っている" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">次に迷うこと・気になること <span class="opt">任意</span></span>
+<span class="hint">3行目になります。空欄なら問いかけの形にします</span>
+<input type="text" id="in-next" placeholder="例：本を棚に戻すか、祖母の部屋へ持っていくか迷う" autocomplete="off">
+</label>
+
+<div class="lines" aria-live="polite">
+<ol>
+<li id="line-1"></li>
+<li id="line-2"></li>
+<li id="line-3"></li>
+</ol>
+</div>
+<button type="button" class="btn sky" id="copy-lines">場面の3行をコピーする</button>
+<p class="promise">入力内容はこのブラウザの中だけに保存します。外部に送信されません。開き直しても続きから使えます。</p>
+</section>
+
+<section class="panel" aria-labelledby="share-title">
+<h2 id="share-title"><span class="num">3</span>点検したことをシェア</h2>
+<p class="sub">3行の中身はシェア文に入れません。点検したことだけを置きます。</p>
+<div id="share-box">
+<div class="share-actions">
+<a class="btn pink share-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでシェア</a>
+<a class="btn sky share-bsky" href="https://bsky.app/intent/compose" target="_blank" rel="noopener">Blueskyでシェア</a>
+<button type="button" class="btn sky share-other">その他のアプリでシェア</button>
+<button type="button" class="btn pink share-copy">結果をコピーする</button>
+</div>
+<div class="share-fallback" hidden>
+<p>コピーできなかったので、シェア文をここに置きました。長押しで選んでコピーしてください。</p>
+<textarea readonly aria-label="シェア文"></textarea>
+</div>
+</div>
+</section>
+</div>
+
+<div>
+<section class="panel" aria-labelledby="check-title">
+<h2 id="check-title"><span class="num">2</span>短編の入口点検</h2>
+<p class="sub">読まれるかどうかを断定するものではなく、入口を見直す順番です。題名・あらすじ・冒頭1行を置いて、気になる所に印を付けましょう。</p>
+<label class="field">
+<span class="lab">題名 <span class="opt">任意</span></span>
+<input type="text" id="in-title" placeholder="例：雨の日の返却ポスト" autocomplete="off">
+</label>
+<label class="field">
+<span class="lab">あらすじ <span class="opt">任意</span></span>
+<textarea id="in-synopsis" rows="3" placeholder="例：雨の日だけ開く本屋で、店主の少女が借りた覚えのない本を見つける。"></textarea>
+</label>
+<label class="field">
+<span class="lab">冒頭1行 <span class="opt">任意</span></span>
+<input type="text" id="in-opening" placeholder="例：返却ポストの中で、知らない本が濡れていた。" autocomplete="off">
+</label>
+
+<div class="progress-wrap">
+<div class="progress-bar" role="progressbar" aria-label="入口点検の進み具合" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0" id="progress-bar">
+<div class="progress-fill" id="progress-fill"></div>
+</div>
+<p class="progress-text" id="progress-text" aria-live="polite">点検 0/9</p>
+</div>
+
+<div class="check-group">
+<h3>冒頭</h3>
+<label class="check-item"><input type="checkbox" data-check="opening-1"><span>誰が何をしている場面か、最初の数行で見える<small>説明より先に、手元の動きがあるか</small></span></label>
+<label class="check-item"><input type="checkbox" data-check="opening-2"><span>設定の説明が、場面の前に長く続いていない<small>仕組みの説明は、必要になった所で少しずつ</small></span></label>
+<label class="check-item"><input type="checkbox" data-check="opening-3"><span>続きで何が気になるか、1つ残っている<small>答えを全部出さず、問いを1つ置く</small></span></label>
+</div>
+<div class="check-group">
+<h3>題名</h3>
+<label class="check-item"><input type="checkbox" data-check="title-1"><span>題名だけ見て、場面や物が思い浮かぶ<small>抽象的な言葉だけになっていないか</small></span></label>
+<label class="check-item"><input type="checkbox" data-check="title-2"><span>本文で一番大事な物・場所・出来事が入っている<small>作例なら「返却ポスト」のような手がかり</small></span></label>
+<label class="check-item"><input type="checkbox" data-check="title-3"><span>声に出して読んで、言い間違えにくい<small>長さと音の並びを一度確かめる</small></span></label>
+</div>
+<div class="check-group">
+<h3>あらすじ</h3>
+<label class="check-item"><input type="checkbox" data-check="synopsis-1"><span>誰が・何をして・何が変わるかが入っている<small>上の場面の3行と並べて見比べる</small></span></label>
+<label class="check-item"><input type="checkbox" data-check="synopsis-2"><span>結末まで全部説明していない<small>最後の答えは伏せて、迷いや問いを残す</small></span></label>
+<label class="check-item"><input type="checkbox" data-check="synopsis-3"><span>設定の言葉より、人の動きが先に来ている<small>専門用語が並んだら、場面の言葉に置き換える</small></span></label>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="next-title">
+<h2 id="next-title"><span class="num">4</span>次の一手</h2>
+<p class="sub">点検で気になった所から、道具を選んでください。</p>
+<div class="next-links">
+<a href="../synopsis-maker/"><span>あらすじ3行メーカー<small>主人公・願い・障害から、あらすじ案を3つ作る</small></span></a>
+<a href="../title-maker/"><span>タイトル候補メーカー<small>キーワードから、型の違う題名候補を出す</small></span></a>
+<a href="https://shiorihondana.booth.pm/items/9306055"><span>無料お試し版サンプル集（BOOTH・¥0）<small>6商品から1シートずつ、まず試せる分</small></span></a>
+<a href="https://note.com/shiori_hondana/n/n8ddc84f7d657"><span>100円note「年末の原稿、最初の15分チェック」<small>止まった机を動かす3つの置き方</small></span></a>
+<a href="https://lin.ee/qgJoTh0r"><span>公式LINE「しおり｜本棚の奥の事件簿」<small>無料ツールや新着の案内を受け取る</small></span></a>
+</div>
+</section>
+</div>
+</div>
+
+<footer>
+<p class="hand">設定は、場面になって初めて動き出します。</p>
+<p><a href="https://shiori-ho.github.io/">ほかの診断・ツールを見る →</a></p>
+</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="shiori-done-setting-to-scene";
+var $=function(id){return document.getElementById(id);};
+var fields={memo:$("in-memo"),who:$("in-who"),action:$("in-action"),change:$("in-change"),next:$("in-next"),title:$("in-title"),synopsis:$("in-synopsis"),opening:$("in-opening")};
+var checks=Array.prototype.slice.call(document.querySelectorAll("[data-check]"));
+var toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
+function clean(s){return (s||"").trim().replace(/[。．\s]+$/,"");}
+function checkedCount(){return checks.filter(function(c){return c.checked;}).length;}
+function lines(){
+var who=clean(fields.who.value),action=clean(fields.action.value),change=clean(fields.change.value),next=clean(fields.next.value);
+var l1=(who&&action)?(who+"が、"+action+"。"):"";
+var l2=change?("すると、"+change+"。"):"";
+var l3=next?(next+"。"):(who?("その場面で、"+who+"は何を選ぶだろう。"):"");
+return [l1,l2,l3];
+}
+function render(){
+var ls=lines();
+var hints=["「誰が」と「何をして」を入れると、1行目ができます","「何が変わる」を入れると、2行目ができます","3行目は、迷いや問いを置く場所です"];
+ls.forEach(function(text,i){
+var el=$("line-"+(i+1));
+el.textContent=text||hints[i];
+el.classList.toggle("empty-line",!text);
+});
+var n=checkedCount();
+$("progress-fill").style.width=(n/checks.length*100)+"%";
+$("progress-bar").setAttribute("aria-valuenow",String(n));
+$("progress-text").textContent="点検 "+n+"/"+checks.length+(n===checks.length?"　入口の点検が一巡しました✏️":"");
+}
+function save(){
+var data={inputs:{},checks:{},result:"点検 "+checkedCount()+"/"+checks.length};
+Object.keys(fields).forEach(function(k){data.inputs[k]=fields[k].value;});
+checks.forEach(function(c){data.checks[c.getAttribute("data-check")]=c.checked;});
+try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+}
+function restore(){
+var raw=null;
+try{raw=localStorage.getItem(KEY);}catch(e){}
+if(!raw)return;
+var data=null;
+try{data=JSON.parse(raw);}catch(e){return;}
+if(!data||typeof data!=="object")return;
+if(data.inputs){Object.keys(fields).forEach(function(k){if(typeof data.inputs[k]==="string")fields[k].value=data.inputs[k];});}
+if(data.checks){checks.forEach(function(c){c.checked=!!data.checks[c.getAttribute("data-check")];});}
+}
+function copyText(text,msg){
+function fallback(){
+var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.top="0";ta.style.opacity="0";
+document.body.appendChild(ta);ta.focus();ta.select();
+try{ta.setSelectionRange(0,text.length);}catch(e){}
+var ok=false;try{ok=document.execCommand("copy");}catch(e){ok=false;}
+document.body.removeChild(ta);
+if(ok)toast(msg);else showShareFallback(text);
+}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){toast(msg);},fallback);
+}else{fallback();}
+}
+function showShareFallback(text){
+var box=document.querySelector("#share-box .share-fallback");
+if(!box)return;
+box.hidden=false;
+var ta=box.querySelector("textarea");
+if(ta){ta.value=text;}
+}
+function shareText(kind){
+var mention=(kind==="bsky")?"@shiorihondana.bsky.social":"@shiori_hondana";
+return "設定メモを「誰が・何をして・何が変わる」場面の3行に変えて、短編の入口を点検しました（"+checkedCount()+"/"+checks.length+"）。\nhttps://shiori-ho.github.io/setting-to-scene/\n#ほんおく事件簿 #短編 "+mention;
+}
+function wireShare(){
+var box=$("share-box");
+var x=box.querySelector(".share-x"),b=box.querySelector(".share-bsky"),o=box.querySelector(".share-other"),c=box.querySelector(".share-copy");
+if(x)x.addEventListener("click",function(){x.href="https://twitter.com/intent/tweet?text="+encodeURIComponent(shareText("x"));});
+if(b)b.addEventListener("click",function(){b.href="https://bsky.app/intent/compose?text="+encodeURIComponent(shareText("bsky"));});
+if(o)o.addEventListener("click",function(){
+var text=shareText("other");
+if(navigator.share){navigator.share({text:text}).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text,"シェア文をコピーしました");});}
+else{copyText(text,"シェア文をコピーしました");}
+});
+if(c)c.addEventListener("click",function(){copyText(shareText("copy"),"シェア文をコピーしました");});
+}
+Object.keys(fields).forEach(function(k){
+fields[k].addEventListener("input",function(){render();save();});
+});
+checks.forEach(function(c){
+c.addEventListener("change",function(){render();save();});
+});
+$("copy-lines").addEventListener("click",function(){
+var ls=lines().filter(Boolean);
+if(!ls.length){toast("まず「誰が」と「何をして」を入れてみてください");return;}
+copyText(ls.join("\n"),"場面の3行をコピーしました");
+});
+restore();
+render();
+wireShare();
+})();
+</script>
+</body>
+</html>
