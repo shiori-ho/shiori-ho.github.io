@@ -1,206 +1,118 @@
-<!-- 更新：2026/12/18 10:04 -->
+<!-- 更新：2026/12/24 11:18 -->
 <!doctype html>
 <html lang="ja" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
 <meta name="google" content="notranslate">
-<meta name="description" content="2027年の読書と創作を3×3のビンゴでゆるく楽しむ無料ツール。項目は書き換えでき、達成したら日付スタンプ、途中報告カードも作れます。しおり｜本棚の奥の事件簿">
-<link rel="icon" href="data:,">
-<title>2027年 読書／創作ビンゴ｜しおり</title>
-<meta property="og:title" content="2027年 読書／創作ビンゴ｜しおり" />
-<meta property="og:description" content="しおり｜本棚の奥の事件簿の無料創作ツール" />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://shiori-ho.github.io/bingo-2027/" />
-<meta property="og:image" content="https://shiori-ho.github.io/ogp/bingo-2027.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Yomogi&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<meta name="description" content="2027年の読書と創作を5×5のビンゴでゆるく楽しむ無料ツール。しおり｜本棚の奥の事件簿">
+<title>2027年 読書／創作ビンゴ（5×5）｜しおり</title>
+<meta property="og:title" content="2027年 読書／創作ビンゴ｜しおり">
+<meta property="og:description" content="しおり｜本棚の奥の事件簿の無料創作ツール">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shiori-ho.github.io/bingo-2027/">
+<meta property="og:image" content="https://shiori-ho.github.io/ogp/bingo-2027.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
-:root{--cream:#fff8ec;--paper:#fffdf7;--ink:#3d4a57;--soft:#6b7a88;--sky:#5aa9c9;--sky-soft:#dff2fa;--sky-pale:#eef8fc;--pink:#e07a9b;--pink-soft:#fde3ec;--gold:#c99a2e;--line:#e8dcc8;--wobble:255px 18px 225px 18px/18px 225px 18px 255px}
-body{margin:0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:16px;line-height:1.75;background:radial-gradient(circle,#f3e3c2 1.4px,transparent 1.5px) 0 0/26px 26px,var(--cream)}
-button{font:inherit;cursor:pointer;min-height:48px}
-.wrap{max-width:880px;margin:0 auto;padding:20px 18px 56px}
-.brand{font-family:"Yomogi",cursive;color:#4a7d94;background:var(--sky-soft);padding:2px 14px 4px;border:2px solid #a8d4e8;border-radius:var(--wobble);display:inline-block}
-h1{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.35;margin:16px 0 8px;letter-spacing:.02em}
-.hl{background:linear-gradient(transparent 62%,var(--pink-soft) 62%);padding:.05em .1em}
-.lead{color:var(--soft);max-width:42em;border-left:4px solid var(--pink);padding-left:14px}
-.panel{background:var(--paper);border:2px solid var(--line);border-top:6px solid var(--sky);border-radius:26px 30px 24px 32px/30px 24px 32px 26px;box-shadow:0 3px 0 #efe2c8;padding:22px;margin-top:24px}
-.panel.pink{border-top-color:var(--pink)}
-.notice{font-size:.92rem;color:var(--soft);background:var(--sky-pale);border:1.5px dashed #a8d4e8;border-radius:14px;padding:10px 13px}
-h2{font-family:"Zen Maru Gothic",sans-serif;margin:4px 0 10px;background:var(--sky-soft);border-left:8px solid var(--sky);border-radius:10px;padding:6px 14px}
-.panel.pink h2{background:var(--pink-soft);border-left-color:var(--pink)}
-label{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;margin:14px 0 6px}
-input[type=text]{width:100%;font:inherit;padding:11px 13px;border:2px solid #d9e6ec;border-radius:14px;background:#fff;color:var(--ink)}
-.radio{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #e8dcc8;border-radius:14px;padding:11px 14px;margin:9px 0;cursor:pointer;font-family:"Noto Sans JP",sans-serif;font-weight:400}
-.radio input{width:22px;height:22px;flex:none;margin-top:3px}
-.radio b{font-family:"Zen Maru Gothic",sans-serif}
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.cell{position:relative;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px 10px 10px;min-height:118px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:6px}
-.cell .item{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;line-height:1.5}
-.cell .stamp{display:none;align-self:flex-start;font-family:"Yomogi",cursive;color:#b84f72;border:2px solid var(--pink);border-radius:999px;padding:0 12px;transform:rotate(-4deg);background:#fff7fa}
-.cell.done{background:linear-gradient(160deg,#fff1f5,#eef8fc);border-color:var(--pink)}
-.cell.done .stamp{display:inline-block}
-.cell .edit{margin-top:auto;font-size:.78rem;color:var(--soft);text-decoration:underline}
-.progress{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.2rem;margin-top:16px}
-.btn{border:2px solid var(--ink);border-radius:var(--wobble);padding:8px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;margin:8px 6px 0 0}
-.btn.main{background:var(--pink);border-color:#b84f72;color:#fff}
-.btn.sky{background:var(--sky);border-color:#3d7d99;color:#fff}
-canvas{width:100%;height:auto;border:2px solid var(--line);border-radius:18px;background:#fffdf7;margin-top:14px}
-.share{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.share a,.share button{background:#fff;border:2px solid #a8d4e8;color:#4a7d94;border-radius:var(--wobble);padding:8px 18px;text-decoration:none;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;display:inline-flex;align-items:center;min-height:48px}
-textarea{width:100%;font:inherit;padding:11px 13px;border:2px solid #d9e6ec;border-radius:14px;background:#fff;color:var(--ink);min-height:84px}
-a{color:#3d7d99}
-footer{color:var(--soft);font-size:.9rem;margin-top:32px}
-@media(max-width:640px){.panel{padding:16px}.cell{min-height:104px;padding:10px 8px}.cell .item{font-size:.92rem}}
+body{margin:0;color:#3d4a57;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:#fff8ec;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 56px}
+.brand{color:#4a7d94;background:#dff2fa;padding:2px 14px;border:2px solid #a8d4e8;border-radius:999px;display:inline-block;font-weight:700}
+h1{font-size:clamp(1.6rem,6vw,2.5rem);line-height:1.35;margin:16px 0 8px}
+.lead{color:#6b7a88;border-left:4px solid #e07a9b;padding-left:14px}
+.board{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:20px}
+.cell{background:#fffdf7;border:2px solid #e8dcc8;border-radius:16px;min-height:104px;padding:10px 6px;font:inherit;font-weight:700;color:#3d4a57;cursor:pointer;word-break:break-all}
+.cell.done{background:#fde3ec;border-color:#e07a9b}
+.cell.free{background:#dff2fa;border-color:#5aa9c9;cursor:default}
+.progress{font-weight:900;font-size:1.15rem;margin-top:16px}
+.btn{border:2px solid #3d4a57;border-radius:999px;padding:8px 18px;font:inherit;font-weight:700;background:#fff;cursor:pointer;margin:8px 6px 0 0;min-height:48px}
+.btn.main{background:#e07a9b;border-color:#b84f72;color:#fff}
+canvas{width:100%;height:auto;border:2px solid #e8dcc8;border-radius:18px;background:#fff8ec;margin-top:14px}
+footer{color:#6b7a88;font-size:.9rem;margin-top:32px}
+@media(max-width:640px){.cell{min-height:82px;font-size:.8rem;padding:8px 4px}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <p><a href="../">← ほんおくの棚へ戻る</a></p>
 <span class="brand">しおり｜本棚の奥の事件簿</span>
-<h1>2027年<br><span class="hl">読書／創作ビンゴ</span></h1>
-<p class="lead">来年の読書と創作を、3×3の小さなビンゴでゆるく楽しむ道具です。全部埋まらなくても大丈夫。途中で「ここまでできた」を報告するのも、このビンゴの楽しみ方です。</p>
-<p class="notice">無料・登録不要です。項目とスタンプはこのブラウザの中だけに記録され、外部に送信されません。</p>
-
-<section class="panel">
-<h2>1. ビンゴの種類を選ぶ</h2>
-<label class="radio"><input type="radio" name="kind" value="reading" checked><span><b>読書ビンゴ</b>　積読から1冊、再読、短編集など</span></label>
-<label class="radio"><input type="radio" name="kind" value="creative"><span><b>創作ビンゴ</b>　短編を1本、書きかけを再開など</span></label>
-<label for="name">名前（任意・カードに入ります）</label>
-<input type="text" id="name" maxlength="24" placeholder="例：しおり">
-</section>
-
-<section class="panel pink">
-<h2>2. できたらマスを押してスタンプ</h2>
-<p class="notice">マスを押すと今日の日付でスタンプが付きます。もう一度押すと外れます。「書き換える」から項目を自分の言葉に変えられます。</p>
+<h1>2027年 読書／創作ビンゴ</h1>
+<p class="lead">5×5のビンゴです。真ん中はFREE。できたらマスを押して塗ってください。全部埋まらなくても大丈夫。途中報告も、このビンゴの楽しみ方です。</p>
+<p>無料・登録不要です。塗ったマスはこのブラウザの中だけに記録され、外部に送信されません。</p>
 <div class="board" id="board"></div>
 <p class="progress" id="progress"></p>
-<button type="button" class="btn" id="reset">項目を最初の9つに戻す</button>
-</section>
-
-<section class="panel">
-<h2>3. 途中報告カードを作る</h2>
-<p>今の進み具合を1枚のカード画像にできます。始めた日にも、途中の日にもどうぞ。</p>
-<button type="button" class="btn main" id="draw">カードを作る</button>
-<button type="button" class="btn sky" id="download" disabled>画像を保存する</button>
+<button type="button" class="btn" id="reset">塗ったマスを戻す</button>
+<h2>途中報告カードを作る</h2>
+<button type="button" class="btn main" id="draw45">4:5カードを作る</button>
+<button type="button" class="btn main" id="draw916">9:16カードを作る</button>
+<button type="button" class="btn" id="download" disabled>画像を保存する</button>
 <canvas id="card" width="1080" height="1350" aria-label="ビンゴカードのプレビュー"></canvas>
-<div class="share">
-<a id="share-x" href="#" target="_blank" rel="noopener">Xでシェア</a>
-<a id="share-bsky" href="#" target="_blank" rel="noopener">Blueskyでシェア</a>
-<button id="share-other" type="button">その他の方法でシェア</button>
-<button id="share-copy" type="button">シェア文をコピー</button>
-</div>
-<div id="share-fallback" hidden>
-<label for="share-text">シェア文</label>
-<textarea id="share-text" readonly></textarea>
-</div>
-<p><a href="../best-books-2026/">今年読んだ本ベスト3カードメーカー</a>／<a href="../omikuji-2027/">2027年 創作おみくじ</a>／<a href="../bookshelf-stocktake/">本棚の年末棚卸し＋積読シート</a></p>
 <p><a href="../">ほかの診断・ツールを見る →</a></p>
-</section>
-
 <footer>しおり｜本棚の奥の事件簿　#ほんおく事件簿<br>創作の道具の無料サンプル集も置いています：<a href="https://shiorihondana.booth.pm/items/9306055">BOOTH無料サンプル</a></footer>
 </main>
 <script>
+const ITEMS=["積読から1冊読む", "短編を1本仕上げる", "好きな本を再読する", "書きかけを再開する", "初めての作家を読む", "タイトル案を10個出す", "図書館で1冊借りる", "公募の要項を1つ読む", "読んだ本を3行で記録", "誰かに読んでもらう", "表紙買いを1冊する", "新しい設定を1つ作る", "FREE真ん中はおまけ", "おすすめを聞く", "感想を1つ送る", "作業机を整える", "短編集を1冊読む", "台詞を声に出す", "季節の本を読む", "あらすじを1行書く", "本棚を1段整える", "目標を1つ決める", "途中報告をする", "今年の一冊を決める", "作品を並べ直す"];
+const KEY='bingo-2027-5x5-v1';
+let done=new Set(JSON.parse(localStorage.getItem(KEY)||'[12]'));
+done.add(12);
 const $=id=>document.getElementById(id);
-const PRESETS={
-reading:['積読から1冊読む','好きな本を再読する','短編集を1冊読む','初めての作家を読む','図書館で1冊借りる','読んだ本を3行で記録する','誰かにおすすめを聞く','表紙買いを1冊する','今年の一冊を決める'],
-creative:['短編を1本仕上げる','書きかけを再開する','新しい設定を1つ作る','誰かに読んでもらう','公募の要項を1つ読む','タイトル案を10個出す','作業机を整える','感想を1つ送る','今年の作品を並べ直す']
-};
-const KEY='bingo-2027-v1';
-let state=JSON.parse(localStorage.getItem(KEY)||'null')||{kind:'reading',name:'',items:{},done:{}};
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function items(){return state.items[state.kind]||PRESETS[state.kind].slice()}
-function doneMap(){return state.done[state.kind]||{}}
-function today(){const d=new Date();return (d.getMonth()+1)+'/'+d.getDate()}
+function save(){localStorage.setItem(KEY,JSON.stringify([...done]))}
+function lines(){
+  const L=[];
+  for(let r=0;r<5;r++)L.push([0,1,2,3,4].map(c=>r*5+c));
+  for(let c=0;c<5;c++)L.push([0,1,2,3,4].map(r=>r*5+c));
+  L.push([0,6,12,18,24],[4,8,12,16,20]);
+  return L.filter(l=>l.every(i=>done.has(i))).length;
+}
 function render(){
-document.querySelectorAll('input[name=kind]').forEach(r=>r.checked=r.value===state.kind);
-$('name').value=state.name||'';
-const board=$('board');board.innerHTML='';
-const list=items(),done=doneMap();
-list.forEach((item,i)=>{
-const cell=document.createElement('button');cell.type='button';cell.className='cell'+(done[i]?' done':'');
-cell.innerHTML='<span class="item"></span><span class="stamp"></span><span class="edit">書き換える</span>';
-cell.querySelector('.item').textContent=item;
-cell.querySelector('.stamp').textContent=done[i]?('できた '+done[i]):'';
-cell.addEventListener('click',e=>{
-if(e.target.classList.contains('edit')){
-const next=prompt('このマスの項目を書き換えます',item);
-if(next&&next.trim()){const arr=items();arr[i]=next.trim().slice(0,40);state.items[state.kind]=arr;save();render();}
-return;
+  const board=$('board');board.innerHTML='';
+  ITEMS.forEach((item,i)=>{
+    const b=document.createElement('button');b.type='button';
+    b.className='cell'+(done.has(i)?' done':'')+(i===12?' free':'');
+    b.textContent=item;
+    b.addEventListener('click',()=>{if(i===12)return;done.has(i)?done.delete(i):done.add(i);save();render();});
+    board.appendChild(b);
+  });
+  const n=done.size,l=lines();
+  $('progress').textContent=n+' / 25 マス'+(l?'　ビンゴ '+l+'列！':'')+(n===25?'　全部そろいました。おつかれさまです。':'');
 }
-const d=doneMap();
-if(d[i])delete d[i];else d[i]=today();
-state.done[state.kind]=d;save();render();
-});
-board.appendChild(cell);
-});
-const n=Object.keys(done).length;
-const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].filter(l=>l.every(i=>done[i])).length;
-$('progress').textContent=n+' / 9 マス'+(lines?('　ビンゴ '+lines+'列！'):'')+(n===9?'　全部そろいました。おつかれさまです。':'');
+$('reset').addEventListener('click',()=>{done=new Set([12]);save();render();});
+function wrap(ctx,text,x,y,maxW,lh){
+  let line='',yy=y;
+  for(const ch of text){
+    if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh;}
+    else line+=ch;
+  }
+  if(line)ctx.fillText(line,x,yy);
 }
-document.querySelectorAll('input[name=kind]').forEach(r=>r.addEventListener('change',()=>{state.kind=r.value;save();render()}));
-$('name').addEventListener('input',()=>{state.name=$('name').value.trim();save()});
-$('reset').addEventListener('click',()=>{delete state.items[state.kind];save();render()});
-function wrapText(ctx,text,x,y,maxW,lh){
-let line='',yy=y;
-for(const ch of text){
-if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,yy);line=ch;yy+=lh;}
-else line+=ch;
+function draw(w,h){
+  const c=$('card');c.width=w;c.height=h;const ctx=c.getContext('2d');
+  ctx.fillStyle='#fff8ec';ctx.fillRect(0,0,w,h);
+  ctx.textAlign='center';ctx.fillStyle='#3d4a57';
+  ctx.font='800 68px serif';ctx.fillText('2027年 読書／創作ビンゴ',w/2,110);
+  ctx.font='700 34px sans-serif';ctx.fillStyle='#6b7a88';
+  ctx.fillText(done.size+' / 25 マス',w/2,172);
+  const margin=60,gap=16,cell=(w-margin*2-gap*4)/5;
+  const y0=(h-(cell*5+gap*4))/2+30;
+  ITEMS.forEach((item,i)=>{
+    const x=margin+(i%5)*(cell+gap),y=y0+Math.floor(i/5)*(cell+gap);
+    ctx.fillStyle=i===12?'#dff2fa':(done.has(i)?'#fde3ec':'#fffdf7');
+    ctx.strokeStyle=done.has(i)?'#e07a9b':'#e8dcc8';ctx.lineWidth=4;
+    ctx.beginPath();ctx.roundRect(x,y,cell,cell,22);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#3d4a57';ctx.font='700 30px sans-serif';
+    wrap(ctx,item,x+cell/2,y+cell/2-14,cell-36,40);
+  });
+  ctx.fillStyle='#6b7a88';ctx.font='700 30px sans-serif';
+  ctx.fillText('全部埋まらなくても大丈夫。途中報告も楽しみ方のひとつです。',w/2,h-92);
+  ctx.fillText('しおり｜本棚の奥の事件簿　#ほんおく事件簿',w/2,h-44);
+  $('download').disabled=false;
 }
-if(line)ctx.fillText(line,x,yy);
-return yy;
-}
-function draw(){
-const c=$('card'),ctx=c.getContext('2d');
-ctx.fillStyle='#fff8ec';ctx.fillRect(0,0,1080,1350);
-ctx.fillStyle='#f3e3c2';
-for(let x=26;x<1080;x+=52)for(let y=26;y<1350;y+=52){ctx.beginPath();ctx.arc(x,y,3,0,7);ctx.fill();}
-ctx.fillStyle='#3d4a57';ctx.textAlign='center';
-ctx.font='800 72px "Shippori Mincho",serif';
-ctx.fillText('2027年 '+(state.kind==='reading'?'読書':'創作')+'ビンゴ',540,140);
-ctx.font='700 34px "Zen Maru Gothic",sans-serif';ctx.fillStyle='#6b7a88';
-const done=doneMap(),n=Object.keys(done).length;
-ctx.fillText((state.name?state.name+'　':'')+n+' / 9 マス　'+new Date().getFullYear()+'/'+today(),540,205);
-const list=items(),size=300,gap=24,x0=(1080-size*3-gap*2)/2,y0=260;
-list.forEach((item,i)=>{
-const x=x0+(i%3)*(size+gap),y=y0+Math.floor(i/3)*(size+gap);
-ctx.fillStyle=done[i]?'#fde3ec':'#fffdf7';
-ctx.strokeStyle=done[i]?'#e07a9b':'#e8dcc8';ctx.lineWidth=5;
-ctx.beginPath();ctx.roundRect(x,y,size,size,28);ctx.fill();ctx.stroke();
-ctx.fillStyle='#3d4a57';ctx.font='700 40px "Zen Maru Gothic",sans-serif';
-wrapText(ctx,item,x+size/2,y+110,size-56,54);
-if(done[i]){
-ctx.save();ctx.translate(x+size/2,y+size-64);ctx.rotate(-0.07);
-ctx.strokeStyle='#e07a9b';ctx.lineWidth=4;ctx.fillStyle='#fff7fa';
-ctx.beginPath();ctx.roundRect(-110,-34,220,62,31);ctx.fill();ctx.stroke();
-ctx.fillStyle='#b84f72';ctx.font='42px "Yomogi",cursive';
-ctx.fillText('できた '+done[i],0,14);ctx.restore();
-}
-});
-ctx.fillStyle='#6b7a88';ctx.font='700 32px "Zen Maru Gothic",sans-serif';
-ctx.fillText('全部埋まらなくても大丈夫。途中報告も楽しみ方のひとつです。',540,1280);
-ctx.fillText('しおり｜本棚の奥の事件簿　#ほんおく事件簿',540,1330);
-$('download').disabled=false;
-}
-$('draw').addEventListener('click',draw);
+$('draw45').addEventListener('click',()=>draw(1080,1350));
+$('draw916').addEventListener('click',()=>draw(1080,1920));
 $('download').addEventListener('click',()=>{
-const a=document.createElement('a');a.download='bingo-2027.png';a.href=$('card').toDataURL('image/png');a.click();
+  const a=document.createElement('a');a.download='bingo-2027.png';a.href=$('card').toDataURL('image/png');a.click();
 });
-function shareText(){
-const done=doneMap(),n=Object.keys(done).length;
-return '2027年'+(state.kind==='reading'?'読書':'創作')+'ビンゴ、'+n+'/9マスまで来ました。全部埋まらなくても、途中報告が楽しい道具です。\nhttps://shiori-ho.github.io/bingo-2027/\n#ほんおく事件簿 #読書記録';
-}
-function showFallback(){$('share-fallback').hidden=false;const t=$('share-text');t.value=shareText();t.focus();t.select()}
-$('share-x').addEventListener('click',e=>{e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())});
-$('share-bsky').addEventListener('click',e=>{e.currentTarget.href='https://bsky.app/intent/compose?text='+encodeURIComponent(shareText())});
-$('share-other').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({text:shareText()})}catch(e){if(e.name!=='AbortError')showFallback()}}else showFallback()});
-$('share-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(shareText());alert('コピーしました')}catch(e){showFallback()}});
-render();draw();
+render();draw(1080,1350);
 </script>
 </body>
 </html>
